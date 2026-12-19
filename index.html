@@ -15,20 +15,23 @@
       background-color: #ffffff;
       color: #000000;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.55;
-      padding: 32px 40px 64px;
-      max-width: 980px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 28px 36px 64px;
+      max-width: 1240px;
+      margin: 0 auto;
     }
 
-    /* Top bar */
+    /* Header */
     header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       border-bottom: 1.5px solid #000000;
-      padding-bottom: 12px;
-      margin-bottom: 20px;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
     }
 
     h1 {
@@ -42,9 +45,14 @@
       color: #333333;
     }
 
-    /* Left-aligned hover dropdown */
+    /* Toolbar with left-aligned hover dropdown */
     nav.toolbar {
-      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .dropdown {
@@ -56,8 +64,8 @@
       background-color: #ffffff;
       color: #000000;
       border: 1px solid #000000;
-      padding: 8px 16px;
-      font-size: 14px;
+      padding: 7px 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -85,7 +93,7 @@
       background-color: #ffffff;
       border: 1px solid #000000;
       border-top: none;
-      z-index: 100;
+      z-index: 200;
     }
 
     .dropdown:hover .dropdown-menu,
@@ -94,8 +102,14 @@
     }
 
     .member-item {
-      padding: 10px 14px;
-      border-bottom: 1px solid #e0e0e0;
+      padding: 9px 14px;
+      border-bottom: 1px solid #e2e2e2;
+      cursor: pointer;
+      transition: background-color 0.1s ease;
+    }
+
+    .member-item:hover {
+      background-color: #f4f4f4;
     }
 
     .member-item:last-child {
@@ -106,103 +120,287 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
     }
 
     .member-name {
       font-weight: 700;
-      font-size: 14px;
-      color: #000000;
+      font-size: 13.5px;
     }
 
-    .member-tag {
-      font-size: 11px;
+    .badge {
+      font-size: 10.5px;
       border: 1px solid #000000;
-      padding: 1px 6px;
+      padding: 1px 5px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       white-space: nowrap;
     }
 
-    .member-tag.proposal {
+    .badge.proposal {
       border-style: dashed;
       color: #333333;
       border-color: #555555;
     }
 
-    .member-role {
-      font-size: 12.5px;
+    .badge.shared {
+      border-style: dotted;
       color: #222222;
-      margin-top: 3px;
+      border-color: #333333;
     }
 
-    /* Departments */
-    .section-label {
+    .member-role {
       font-size: 12px;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    /* Legend & Reset */
+    .map-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #222222;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .line-sample {
+      display: inline-block;
+      width: 22px;
+      height: 0;
+      border-top: 1.8px solid #000000;
+    }
+
+    .line-sample.dashed {
+      border-top: 1.5px dashed #444444;
+    }
+
+    .reset-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    /* Section Headers */
+    .section-label {
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 14px;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
       color: #000000;
     }
 
-    .dept-list {
+    /* Network Graph Container */
+    .network-wrapper {
+      position: relative;
+      border: 1px solid #000000;
+      padding: 20px 18px;
+      margin-bottom: 36px;
+      overflow-x: auto;
+    }
+
+    .network-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 200px 250px 1fr;
+      gap: 64px;
+      min-width: 860px;
+      z-index: 2;
+    }
+
+    .col-header {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #444444;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #cccccc;
+    }
+
+    .col-nodes {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 10px;
+    }
+
+    #col-members .col-nodes {
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    #col-depts .col-nodes {
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    #col-topics .col-nodes {
+      gap: 7px;
+    }
+
+    .node {
+      background-color: #ffffff;
+      border: 1px solid #000000;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-width 0.1s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .node.proposal {
+      border-style: dashed;
+    }
+
+    .node.active {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .node.active .node-sub,
+    .node.active .badge {
+      color: #e5e5e5;
+      border-color: #ffffff;
+    }
+
+    .node.connected {
+      border-width: 1.8px;
+      background-color: #ffffff;
+    }
+
+    .node.dimmed {
+      opacity: 0.16;
+    }
+
+    .node-title {
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .node-sub {
+      font-size: 11.5px;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .topic-node {
+      padding: 5px 9px;
+    }
+
+    .topic-node .node-title {
+      font-weight: 600;
+      font-size: 12.2px;
+    }
+
+    svg#network-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .edge {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 1.4;
+      opacity: 0.42;
+      transition: opacity 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .edge.support {
+      stroke: #444444;
+      stroke-width: 1.2;
+      stroke-dasharray: 4 4;
+      opacity: 0.35;
+    }
+
+    .edge.highlighted {
+      opacity: 1;
+      stroke-width: 2.1;
+    }
+
+    .edge.support.highlighted {
+      opacity: 0.95;
+      stroke-width: 1.6;
+      stroke: #000000;
+    }
+
+    .edge.dimmed {
+      opacity: 0.06;
+    }
+
+    .selection-bar {
+      font-size: 12.5px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #dddddd;
+      color: #222222;
+      min-height: 28px;
+    }
+
+    /* Detailed Scope Reference */
+    .dept-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px 28px;
     }
 
     .dept {
       border-top: 1px solid #000000;
-      padding-top: 12px;
+      padding-top: 10px;
     }
 
     .dept-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .dept-title {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
-      color: #000000;
     }
 
     .dept-status {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #333333;
     }
 
     .dept ul {
       list-style-type: disc;
-      padding-left: 20px;
+      padding-left: 18px;
     }
 
     .dept li {
-      margin-bottom: 4px;
-      color: #111111;
-    }
-
-    .sub-block {
-      margin-top: 8px;
-      padding-left: 12px;
-      border-left: 1px solid #000000;
-    }
-
-    .sub-block-title {
-      font-weight: 700;
-      font-size: 13.5px;
-      margin-bottom: 4px;
-    }
-
-    .note {
       font-size: 12.5px;
-      color: #333333;
-      margin-top: 6px;
+      margin-bottom: 3px;
+      color: #111111;
     }
   </style>
 </head>
@@ -219,135 +417,488 @@
         <span class="arrow">▼</span>
       </div>
       <div class="dropdown-menu">
-        <div class="member-item">
+        <div class="member-item" data-select="m-0s1">
           <div class="member-top">
             <span class="member-name">0s1</span>
-            <span class="member-tag">Team Captain</span>
+            <span class="badge">Team Captain</span>
           </div>
-          <div class="member-role">End-to-end vessel build, hull, mechanics &amp; system integration (task mapping in progress)</div>
+          <div class="member-role">Hull, Mechanics &amp; Fabrication (Full Lead)</div>
         </div>
-        <div class="member-item">
+        <div class="member-item" data-select="m-pasa">
           <div class="member-top">
             <span class="member-name">Paşa</span>
-            <span class="member-tag">Core Team</span>
+            <span class="badge">Core Team</span>
           </div>
-          <div class="member-role">Task mapping in progress</div>
+          <div class="member-role">Electronics &amp; Power Lead · AI Engineering (Shared Autonomy/Vision)</div>
         </div>
-        <div class="member-item">
+        <div class="member-item" data-select="m-iron">
           <div class="member-top">
             <span class="member-name">Iron</span>
-            <span class="member-tag">Core Team</span>
+            <span class="badge">Core Team</span>
           </div>
-          <div class="member-role">Task mapping in progress</div>
+          <div class="member-role">IT, Comms, Web &amp; Cybersecurity Lead · Shared Autonomy/Vision</div>
         </div>
-        <div class="member-item">
+        <div class="member-item" data-select="m-zeros">
           <div class="member-top">
             <span class="member-name">Zeros</span>
-            <span class="member-tag proposal">Proposal Stage</span>
+            <span class="badge proposal">Proposal Stage</span>
           </div>
           <div class="member-role">Management, Reporting &amp; Sponsorship</div>
         </div>
-        <div class="member-item">
+        <div class="member-item" data-select="m-feo">
           <div class="member-top">
             <span class="member-name">Feo</span>
-            <span class="member-tag proposal">Proposal Stage</span>
+            <span class="badge proposal">Proposal Stage</span>
           </div>
           <div class="member-role">Simulation &amp; Digital Twin</div>
         </div>
-        <div class="member-item">
+        <div class="member-item" data-select="m-timo">
           <div class="member-top">
             <span class="member-name">Timo</span>
-            <span class="member-tag proposal">Proposal Stage</span>
+            <span class="badge proposal">Proposal Stage</span>
           </div>
           <div class="member-role">3D Visualization &amp; Interactive Presentation</div>
         </div>
       </div>
     </div>
+
+    <div class="map-controls">
+      <span class="legend-item"><span class="line-sample"></span> Primary Lead</span>
+      <span class="legend-item"><span class="line-sample dashed"></span> Shared / Support</span>
+      <span class="legend-item"><span class="badge proposal">Dashed</span> Proposal Stage</span>
+      <button class="reset-btn" id="resetBtn" type="button">Reset View</button>
+    </div>
   </nav>
 
   <main>
-    <div class="section-label">Departments &amp; Scope</div>
+    <div class="section-label">Responsibility Network Map (Hover or Click Any Node)</div>
 
+    <div class="network-wrapper" id="networkWrapper">
+      <svg id="network-svg"></svg>
+
+      <div class="network-grid" id="networkGrid">
+        <!-- Column 1: Members -->
+        <div id="col-members">
+          <div class="col-header">Members</div>
+          <div class="col-nodes">
+            <div class="node" id="m-0s1" data-type="member">
+              <div class="node-title"><span>0s1</span><span class="badge">Captain</span></div>
+              <div class="node-sub">Vessel Build &amp; Mechanics</div>
+            </div>
+            <div class="node" id="m-pasa" data-type="member">
+              <div class="node-title"><span>Paşa</span><span class="badge">Core</span></div>
+              <div class="node-sub">Electronics, Power &amp; AI Eng.</div>
+            </div>
+            <div class="node" id="m-iron" data-type="member">
+              <div class="node-title"><span>Iron</span><span class="badge">Core</span></div>
+              <div class="node-sub">IT, Comms, Web &amp; Security</div>
+            </div>
+            <div class="node proposal" id="m-zeros" data-type="member">
+              <div class="node-title"><span>Zeros</span><span class="badge proposal">Proposal</span></div>
+              <div class="node-sub">Management &amp; Reporting</div>
+            </div>
+            <div class="node proposal" id="m-feo" data-type="member">
+              <div class="node-title"><span>Feo</span><span class="badge proposal">Proposal</span></div>
+              <div class="node-sub">Simulation &amp; Digital Twin</div>
+            </div>
+            <div class="node proposal" id="m-timo" data-type="member">
+              <div class="node-title"><span>Timo</span><span class="badge proposal">Proposal</span></div>
+              <div class="node-sub">3D Visuals &amp; Showcase</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Departments -->
+        <div id="col-depts">
+          <div class="col-header">Departments</div>
+          <div class="col-nodes">
+            <div class="node" id="d-hull" data-type="dept">
+              <div class="node-title">1. Hull, Mechanics &amp; Fab</div>
+              <div class="node-sub">Lead: 0s1</div>
+            </div>
+            <div class="node" id="d-elec" data-type="dept">
+              <div class="node-title">2. Electronics, Power &amp; Comms</div>
+              <div class="node-sub">Lead: Paşa · Support: Iron</div>
+            </div>
+            <div class="node" id="d-soft" data-type="dept">
+              <div class="node-title">3. Software, Autonomy &amp; Data</div>
+              <div class="node-sub">Shared: Paşa &amp; Iron</div>
+            </div>
+            <div class="node proposal" id="d-mgmt" data-type="dept">
+              <div class="node-title">4. Management &amp; Reporting</div>
+              <div class="node-sub">Candidate: Zeros (Proposal)</div>
+            </div>
+            <div class="node proposal" id="d-twin" data-type="dept">
+              <div class="node-title">5. Digital Twin &amp; Visuals</div>
+              <div class="node-sub">Candidates: Feo &amp; Timo</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Specific Topics -->
+        <div id="col-topics">
+          <div class="col-header">Specific Topics / Work Packages</div>
+          <div class="col-nodes">
+            <!-- Dept 1 -->
+            <div class="node topic-node" id="t-hull-cad" data-type="topic">
+              <div class="node-title"><span>Hull Form, Hydrostatics &amp; CAD</span></div>
+            </div>
+            <div class="node topic-node" id="t-prop-rudder" data-type="topic">
+              <div class="node-title"><span>Shrouded Propulsion, Rudder &amp; Fabrication</span></div>
+            </div>
+            <div class="node topic-node" id="t-seal-trials" data-type="topic">
+              <div class="node-title"><span>Waterproofing, LCG Balance &amp; Water Trials</span></div>
+            </div>
+
+            <!-- Dept 2 -->
+            <div class="node topic-node" id="t-power-esc" data-type="topic">
+              <div class="node-title"><span>Battery, Power Distribution &amp; ESC/Actuators</span></div>
+            </div>
+            <div class="node topic-node" id="t-killswitch" data-type="topic">
+              <div class="node-title"><span>Physical + Remote Main-Power Kill Switch</span></div>
+            </div>
+            <div class="node topic-node" id="t-comms" data-type="topic">
+              <div class="node-title"><span>Sub-GHz Comms, Telemetry &amp; Sensor Wiring</span><span class="badge shared">Shared</span></div>
+            </div>
+
+            <!-- Dept 3 -->
+            <div class="node topic-node" id="t-vision" data-type="topic">
+              <div class="node-title"><span>Onboard Computer Vision (RAL Buoy Detection)</span><span class="badge shared">Shared</span></div>
+            </div>
+            <div class="node topic-node" id="t-autonomy" data-type="topic">
+              <div class="node-title"><span>Autonomous Navigation &amp; Obstacle Avoidance</span><span class="badge shared">Shared</span></div>
+            </div>
+            <div class="node topic-node" id="t-gcs-web" data-type="topic">
+              <div class="node-title"><span>GCS, Web Systems, Cybersecurity &amp; USB .mp4 Logs</span></div>
+            </div>
+
+            <!-- Dept 4 -->
+            <div class="node topic-node proposal" id="t-reports" data-type="topic">
+              <div class="node-title"><span>t3kys Registration, TQR / CDR Reports &amp; Deadlines</span></div>
+            </div>
+            <div class="node topic-node proposal" id="t-budget" data-type="topic">
+              <div class="node-title"><span>Budget, Grants, Sponsorship &amp; Finals Logistics</span></div>
+            </div>
+
+            <!-- Dept 5 -->
+            <div class="node topic-node proposal" id="t-sim" data-type="topic">
+              <div class="node-title"><span>Course 1–3 Digital Twin &amp; 26 Mar CDR Sim Video</span></div>
+            </div>
+            <div class="node topic-node proposal" id="t-visuals" data-type="topic">
+              <div class="node-title"><span>3D Environment, Exterior Visuals &amp; Interactive Showcase</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="selection-bar" id="selectionBar">
+        Hover or click any member, department, or topic to trace its primary and shared connections.
+      </div>
+    </div>
+
+    <div class="section-label">Department Summary</div>
     <div class="dept-list">
       <section class="dept">
         <div class="dept-header">
           <div class="dept-title">1. Hull, Mechanics &amp; Fabrication</div>
-          <div class="dept-status">Point of Contact: To be mapped</div>
+          <div class="dept-status">Lead: 0s1 (Team Captain)</div>
         </div>
         <ul>
-          <li>Hull form, sizing, hydrostatics, and stability (≥ 75 × 75 × 30 cm, Sea State 2)</li>
-          <li>CAD modeling and structural design</li>
-          <li>Propulsion mounting (shrouded/nozzled propellers) and rudder mechanics</li>
-          <li>Fabrication (3D printing / composite), waterproofing, and towing point</li>
-          <li>Mechanical assembly, weight balance (LCG), and water trials</li>
+          <li>Full ownership of vessel hull, hydrostatics, CAD, and structural build.</li>
+          <li>Shrouded propulsion mounting, rudder mechanics, and towing point.</li>
+          <li>3D/composite fabrication, waterproofing, LCG balance, and water trials.</li>
         </ul>
       </section>
 
       <section class="dept">
         <div class="dept-header">
           <div class="dept-title">2. Electronics, Power &amp; Communications</div>
-          <div class="dept-status">Point of Contact: To be mapped</div>
+          <div class="dept-status">Lead: Paşa · Support: Iron</div>
         </div>
         <ul>
-          <li>Battery pack selection, power distribution, and voltage regulation</li>
-          <li>Motor drivers (ESC), servo, and actuator circuits</li>
-          <li>Safety: physical red on-board kill switch + remote main-power cut-off</li>
-          <li>Communications: channel-selectable sub-GHz RC &amp; telemetry (no 2.4 / 5.8 GHz, no LTE)</li>
-          <li>Sensor hardware integration (camera, GPS/RTK, IMU, LiDAR) and wiring</li>
+          <li>Battery pack, power distribution, motor drivers (ESC), and servos.</li>
+          <li>Physical red on-board switch + remote main-power kill switch.</li>
+          <li>Channel-selectable sub-GHz RC/telemetry (no 2.4/5.8 GHz, no LTE) &amp; sensor wiring.</li>
         </ul>
       </section>
 
       <section class="dept">
         <div class="dept-header">
           <div class="dept-title">3. Software, Autonomy &amp; Data</div>
-          <div class="dept-status">Point of Contact: To be mapped</div>
+          <div class="dept-status">Shared Node: Paşa &amp; Iron</div>
         </div>
         <ul>
-          <li>Onboard computer vision (buoy and RAL color/class detection)</li>
-          <li>Sensor fusion, localization, and local/obstacle/cost mapping</li>
-          <li>Autonomous navigation (waypoint tracking, obstacle avoidance, course transitions, kamikaze)</li>
-          <li>Ground Control Station (GCS) and live telemetry interface</li>
-          <li>Simulation integration and mandatory ≥ 1 Hz timestamped .mp4 USB data logging</li>
+          <li><strong>Shared (Paşa + Iron):</strong> Onboard RAL buoy detection, sensor fusion, mapping, and autonomous navigation.</li>
+          <li><strong>Iron (Lead):</strong> GCS interface, website, communication links, cybersecurity, and ≥ 1 Hz .mp4 USB logging.</li>
         </ul>
       </section>
 
       <section class="dept">
         <div class="dept-header">
           <div class="dept-title">4. Management, Reporting &amp; Sponsorship</div>
-          <div class="dept-status">Candidate: Zeros (Proposal Stage)</div>
+          <div class="dept-status">Zeros (Proposal Stage)</div>
         </div>
         <ul>
-          <li>t3kys.com registration, schedule tracking, and deadline management</li>
-          <li>TQR (05 Feb) and CDR (26 Mar) report coordination and formatting</li>
-          <li>Autonomy capability demo video assembly and submission (31 May)</li>
-          <li>Budget tracking, university/TUBITAK grants, and sponsorship outreach</li>
-          <li>Team meeting coordination, task follow-up, and Izmir finals logistics</li>
+          <li>t3kys.com registration, schedule tracking, TQR (05 Feb) &amp; CDR (26 Mar) coordination.</li>
+          <li>Autonomy demo video assembly (31 May), budget, grants, sponsorship, and finals logistics.</li>
         </ul>
       </section>
 
       <section class="dept">
         <div class="dept-header">
           <div class="dept-title">5. Digital Twin &amp; Visualization</div>
-          <div class="dept-status">Candidates: Feo &amp; Timo (Proposal Stage)</div>
+          <div class="dept-status">Feo &amp; Timo (Proposal Stage)</div>
         </div>
-        <div class="sub-block">
-          <div class="sub-block-title">Feo — Simulation &amp; Digital Twin (Proposal Stage)</div>
-          <ul>
-            <li>Build the digital twin of Courses 1–3 (including RAL-colored buoys) in Unreal Engine / simulation</li>
-            <li>Integrate autonomous mission scenarios with the software team</li>
-            <li>Deliver the mandatory 1–2 min simulation video for the 26 Mar CDR</li>
-          </ul>
-        </div>
-        <div class="sub-block">
-          <div class="sub-block-title">Timo — 3D Visualization &amp; Interactive Presentation (Proposal Stage)</div>
-          <ul>
-            <li>Prepare environment assets, lighting, materials, and visual details (scene work can start immediately; vessel visuals follow exterior CAD)</li>
-            <li>Design team visual identity (hull markings/logo, sponsorship and jury visuals)</li>
-            <li>Build the interactive showcase and presentation for competition finals</li>
-          </ul>
-        </div>
+        <ul>
+          <li><strong>Feo:</strong> Unreal Engine / digital twin for Courses 1–3 and 26 Mar CDR simulation video.</li>
+          <li><strong>Timo:</strong> Scene/environment visuals (can start immediately), exterior vessel visuals (after CAD), team identity, and finals showcase.</li>
+        </ul>
       </section>
     </div>
   </main>
+
+  <script>
+    // Graph edges: { from, to, kind: 'primary' | 'support' }
+    const edges = [
+      // Members -> Departments
+      { from: "m-0s1",   to: "d-hull",  kind: "primary" },
+      { from: "m-0s1",   to: "d-mgmt",  kind: "support" },
+      { from: "m-0s1",   to: "d-twin",  kind: "support" },
+
+      { from: "m-pasa",  to: "d-elec",  kind: "primary" },
+      { from: "m-pasa",  to: "d-soft",  kind: "support" },
+
+      { from: "m-iron",  to: "d-soft",  kind: "primary" },
+      { from: "m-iron",  to: "d-elec",  kind: "support" },
+      { from: "m-iron",  to: "d-twin",  kind: "support" },
+
+      { from: "m-zeros", to: "d-mgmt",  kind: "primary" },
+      { from: "m-feo",   to: "d-twin",  kind: "primary" },
+      { from: "m-timo",  to: "d-twin",  kind: "primary" },
+
+      // Departments -> Topics
+      { from: "d-hull", to: "t-hull-cad",    kind: "primary" },
+      { from: "d-hull", to: "t-prop-rudder", kind: "primary" },
+      { from: "d-hull", to: "t-seal-trials", kind: "primary" },
+
+      { from: "d-elec", to: "t-power-esc",   kind: "primary" },
+      { from: "d-elec", to: "t-killswitch",  kind: "primary" },
+      { from: "d-elec", to: "t-comms",       kind: "primary" },
+
+      { from: "d-soft", to: "t-vision",      kind: "primary" },
+      { from: "d-soft", to: "t-autonomy",    kind: "primary" },
+      { from: "d-soft", to: "t-gcs-web",     kind: "primary" },
+
+      { from: "d-mgmt", to: "t-reports",     kind: "primary" },
+      { from: "d-mgmt", to: "t-budget",      kind: "primary" },
+
+      { from: "d-twin", to: "t-sim",         kind: "primary" },
+      { from: "d-twin", to: "t-visuals",     kind: "primary" }
+    ];
+
+    // Fine-grained member <-> topic mapping so hovering/clicking a member highlights ONLY their relevant topics
+    const memberTopics = {
+      "m-0s1": {
+        primary: ["t-hull-cad", "t-prop-rudder", "t-seal-trials"],
+        support: ["t-reports", "t-visuals"]
+      },
+      "m-pasa": {
+        primary: ["t-power-esc", "t-killswitch", "t-comms"],
+        support: ["t-vision", "t-autonomy"]
+      },
+      "m-iron": {
+        primary: ["t-gcs-web"],
+        support: ["t-comms", "t-vision", "t-autonomy", "t-sim"]
+      },
+      "m-zeros": {
+        primary: ["t-reports", "t-budget"],
+        support: []
+      },
+      "m-feo": {
+        primary: ["t-sim"],
+        support: []
+      },
+      "m-timo": {
+        primary: ["t-visuals"],
+        support: []
+      }
+    };
+
+    const nodeDescriptions = {
+      "m-0s1": "0s1 (Team Captain) — Primary lead for all Hull, Mechanics & Fabrication work; collaborates on reporting and exterior CAD handoff to Timo.",
+      "m-pasa": "Paşa (Core Team · AI Engineering) — Primary lead for Electronics, Power & Kill Switch; co-develops Onboard Vision & Autonomous Navigation with Iron.",
+      "m-iron": "Iron (Core Team · Cybersecurity / IT) — Primary lead for GCS, Web, Cybersecurity & USB Logging; collaborates on Sub-GHz Comms, Vision, Autonomy & Simulation.",
+      "m-zeros": "Zeros (Proposal Stage) — Candidate lead for t3kys.com registration, TQR/CDR coordination, budget, grants, sponsorship & finals logistics.",
+      "m-feo": "Feo (Proposal Stage) — Candidate lead for Course 1–3 Digital Twin in Unreal Engine and the 26 Mar CDR simulation video.",
+      "m-timo": "Timo (Proposal Stage) — Candidate lead for 3D environment/exterior visuals, team identity & interactive showcase (scene work can start immediately)."
+    };
+
+    const svg = document.getElementById("network-svg");
+    const wrapper = document.getElementById("networkWrapper");
+    const selectionBar = document.getElementById("selectionBar");
+    const allNodes = Array.from(document.querySelectorAll(".node"));
+
+    let lockedId = null;
+
+    function drawEdges() {
+      const wrapRect = wrapper.getBoundingClientRect();
+      svg.setAttribute("width", wrapper.scrollWidth);
+      svg.setAttribute("height", wrapper.scrollHeight);
+      svg.innerHTML = "";
+
+      edges.forEach((e, idx) => {
+        const elFrom = document.getElementById(e.from);
+        const elTo = document.getElementById(e.to);
+        if (!elFrom || !elTo) return;
+
+        const r1 = elFrom.getBoundingClientRect();
+        const r2 = elTo.getBoundingClientRect();
+
+        const x1 = r1.right - wrapRect.left + wrapper.scrollLeft;
+        const y1 = r1.top + r1.height / 2 - wrapRect.top + wrapper.scrollTop;
+        const x2 = r2.left - wrapRect.left + wrapper.scrollLeft;
+        const y2 = r2.top + r2.height / 2 - wrapRect.top + wrapper.scrollTop;
+
+        const dx = Math.max(24, (x2 - x1) * 0.45);
+        const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.setAttribute("class", `edge ${e.kind}`);
+        path.dataset.from = e.from;
+        path.dataset.to = e.to;
+        path.dataset.kind = e.kind;
+        svg.appendChild(path);
+      });
+
+      if (lockedId) applyHighlight(lockedId);
+    }
+
+    function getConnectedSet(id) {
+      const el = document.getElementById(id);
+      if (!el) return { nodes: new Set(), activeEdges: new Set() };
+      const type = el.dataset.type;
+      const nodes = new Set([id]);
+      const activeEdges = new Set();
+
+      if (type === "member") {
+        const mt = memberTopics[id] || { primary: [], support: [] };
+        const allowedTopics = new Set([...mt.primary, ...mt.support]);
+
+        edges.forEach((e, i) => {
+          if (e.from === id) {
+            nodes.add(e.to);
+            activeEdges.add(i);
+          }
+        });
+        edges.forEach((e, i) => {
+          if (nodes.has(e.from) && allowedTopics.has(e.to)) {
+            nodes.add(e.to);
+            activeEdges.add(i);
+          }
+        });
+      } else if (type === "dept") {
+        edges.forEach((e, i) => {
+          if (e.from === id || e.to === id) {
+            nodes.add(e.from);
+            nodes.add(e.to);
+            activeEdges.add(i);
+          }
+        });
+      } else if (type === "topic") {
+        // Find parent dept
+        let parentDept = null;
+        edges.forEach((e, i) => {
+          if (e.to === id) {
+            parentDept = e.from;
+            nodes.add(e.from);
+            activeEdges.add(i);
+          }
+        });
+        // Find members mapped to this topic
+        Object.entries(memberTopics).forEach(([mId, mt]) => {
+          if (mt.primary.includes(id) || mt.support.includes(id)) {
+            nodes.add(mId);
+            edges.forEach((e, i) => {
+              if (e.from === mId && e.to === parentDept) {
+                activeEdges.add(i);
+              }
+            });
+          }
+        });
+      }
+
+      return { nodes, activeEdges };
+    }
+
+    function applyHighlight(id) {
+      if (!id) {
+        allNodes.forEach(n => n.classList.remove("active", "connected", "dimmed"));
+        svg.querySelectorAll(".edge").forEach(p => p.classList.remove("highlighted", "dimmed"));
+        selectionBar.textContent = "Hover or click any member, department, or topic to trace its primary and shared connections.";
+        return;
+      }
+
+      const { nodes, activeEdges } = getConnectedSet(id);
+      allNodes.forEach(n => {
+        n.classList.remove("active", "connected", "dimmed");
+        if (n.id === id) {
+          n.classList.add("active");
+        } else if (nodes.has(n.id)) {
+          n.classList.add("connected");
+        } else {
+          n.classList.add("dimmed");
+        }
+      });
+
+      const paths = svg.querySelectorAll(".edge");
+      paths.forEach((p, idx) => {
+        p.classList.remove("highlighted", "dimmed");
+        if (activeEdges.has(idx)) {
+          p.classList.add("highlighted");
+        } else {
+          p.classList.add("dimmed");
+        }
+      });
+
+      if (nodeDescriptions[id]) {
+        selectionBar.textContent = nodeDescriptions[id];
+      } else {
+        const title = document.getElementById(id).querySelector(".node-title").innerText.replace(/\s+/g, " ").trim();
+        selectionBar.textContent = `Selected: ${title}`;
+      }
+    }
+
+    allNodes.forEach(node => {
+      node.addEventListener("mouseenter", () => {
+        if (!lockedId) applyHighlight(node.id);
+      });
+      node.addEventListener("mouseleave", () => {
+        if (!lockedId) applyHighlight(null);
+      });
+      node.addEventListener("click", () => {
+        lockedId = (lockedId === node.id) ? null : node.id;
+        applyHighlight(lockedId);
+      });
+    });
+
+    // Clicking a member in the dropdown selects them on the network map
+    document.querySelectorAll(".member-item[data-select]").forEach(item => {
+      item.addEventListener("click", () => {
+        const targetId = item.dataset.select;
+        lockedId = targetId;
+        applyHighlight(targetId);
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      lockedId = null;
+      applyHighlight(null);
+    });
+
+    window.addEventListener("load", drawEdges);
+    window.addEventListener("resize", drawEdges);
+    setTimeout(drawEdges, 50);
+  </script>
 </body>
 </html>
