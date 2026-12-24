@@ -977,69 +977,64 @@
       .net-inspector { grid-template-columns: 1fr; }
     }
 
-    .ihop-box {
-      border: 1px solid var(--border);
-      background: #000000;
-      padding: 12px 14px;
+    .net-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 14px;
+      align-items: stretch;
       margin-bottom: 14px;
     }
-    .ihop-top {
+    .net-main-grid .net-canvas-box {
+      margin-bottom: 0;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
-    .ihop-title {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-    .ihop-toggle {
-      background: transparent;
+    .net-info-panel {
       border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      cursor: pointer;
+      background: #000000;
+      padding: 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .ihop-toggle:hover { border-color: #ffffff; color: #ffffff; }
-    .ihop-body {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .ihop-intro {
+    .net-info-intro {
       font-size: 12.5px;
-      color: var(--muted);
+      color: #ffffff;
       line-height: 1.5;
-      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    .ihop-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .net-info-blocks {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .ihop-col {
+    .net-info-block {
       border-left: 2px solid var(--border-strong);
-      padding: 2px 0 2px 10px;
+      padding: 1px 0 1px 10px;
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
     }
-    .ihop-col strong {
+    .net-info-block strong {
       display: block;
       font-family: var(--mono);
       font-size: 10.5px;
       color: #ffffff;
-      margin-bottom: 3px;
-      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+      letter-spacing: 0.03em;
     }
-    @media (max-width: 860px) {
-      .ihop-grid { grid-template-columns: 1fr; }
+    .net-pick-hint {
+      border: 1px dashed var(--border);
+      padding: 16px 18px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+    @media (max-width: 1120px) {
+      .net-main-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1164,15 +1159,15 @@
         netLegAct: "DEVAM EDİYOR",
         netLegPend: "BEKLİYOR",
         netLayers: ["01 · GÖVDE", "02 · YAPI & DONANIM", "03 · SİM & OTONOMİ", "04 · OPERASYON", "05 · TESLİMAT"],
-        ihopTitle: "IHOP & PWBS // TERSANE İŞ AKIŞI MANTIĞI",
-        ihopHide: "GİZLE",
-        ihopShow: "GÖSTER",
-        ihopIntro: "Japon ve Çin tersanelerinde gemileri tıkanmadan inşa etmek için kullanılan Ön Donatımlı Paralel Blok (IHOP / PWBS) yöntemini HuRV-1'e uyguluyoruz: kimse diğerinin tamamen bitmesini beklemez, arayüzler erken kilitlenir ve bloklar teslimat kapılarında birleşir.",
-        ihopCols: [
-          ["BLOK 1 · GÖVDE & ARAYÜZ (0s1)", "Ana boyut zarfı ve su geçirmez bölme ölçülerini erken dondurur."],
-          ["BLOK 2 · ÖN DONATIM (Paşa & Toad)", "Gövde üretimini beklemeden RF, güç kesici, YKİ ve otonomiyi tezgâhta çalıştırır."],
-          ["BLOK 3 · DİJİTAL İKİZ & KAPILAR (Timo, Feo, Zeros)", "Render, simülasyon, sentetik veri ve raporları paralel üretip TYR/KTR/Video kapılarında birleştirir."]
-        ]
+        infoHead: "INFO",
+        infoIntro: "Kimse diğerinin işinin bitmesini beklemez — herkes kendi bloğunu aynı anda geliştirmeye başlar. Takıldığın veya yardıma ihtiyacın olan her noktada ilgili takım arkadaşından doğrudan destek al.",
+        infoBlocks: [
+          ["01", "Blok 1 · Gövde & Mekanik (0s1)", "Ana boyut zarfını ve su geçirmez bölme arayüzünü dondurur."],
+          ["02", "Blok 2 · Ön Donatım / Masaüstü Test (Paşa & Toad)", "Gövde üretilmeden önce tezgâhta sub-GHz RF, çift güç kesici, YKİ ve 3-dosya USB log hattını çalışır hale getirir."],
+          ["03", "Blok 3 · Dijital İkiz & Görsel (Timo & Feo)", "Aynı anda Unreal Engine Parkur-1/2/3 simülasyonunu ve RAL sentetik veri setini üretip Toad'ı besler."],
+          ["04", "Birleştirme Kapıları (Zeros)", "Tüm blokları 2 hafta erken TYR → KTR → Yetkinlik Videosu → Final kapılarında birleştirir."]
+        ],
+        netPickHint: "DETAY İÇİN HARİTADAN BİR ÜYEYE VEYA TESLİMAT KAPISINA TIKLA — KİMİ BEKLEDİĞİNİ VE KİME TESLİM ETTİĞİNİ GÖR"
       },
       en: {
         navHome: "HOME // CALENDAR",
@@ -1223,15 +1218,15 @@
         netLegAct: "ACTIVE",
         netLegPend: "PENDING",
         netLayers: ["01 · HULL", "02 · CAD & HW", "03 · SIM & AI", "04 · OPS", "05 · GATES"],
-        ihopTitle: "IHOP & PWBS // SHIPYARD WORKFLOW LOGIC",
-        ihopHide: "HIDE",
-        ihopShow: "SHOW",
-        ihopIntro: "Adapted from Japanese & Chinese shipyard pre-outfitting (IHOP / PWBS): no department waits for another to finish from scratch—interfaces freeze early, parallel blocks build simultaneously, and everything merges at fixed competition gates.",
-        ihopCols: [
-          ["BLOCK 1 · HULL & INTERFACES (0s1)", "Freezes hull envelope and watertight bay dimensions early."],
-          ["BLOCK 2 · PRE-OUTFITTING (Paşa & Toad)", "Builds & tests RF, kill-switch, GCS, and autonomy on the bench before hull launch."],
-          ["BLOCK 3 · DIGITAL TWIN & GATES (Timo, Feo, Zeros)", "Produces renders, sim, synthetic data & reports in parallel to merge at TQR/CDR/Video gates."]
-        ]
+        infoHead: "INFO",
+        infoIntro: "Nobody waits for someone else to finish first — everyone starts building their block in parallel. Whenever you need help or input, reach out directly to your teammates.",
+        infoBlocks: [
+          ["01", "Block 1 · Hull & Mechanics (0s1)", "Freezes the main hull envelope and watertight bay interfaces."],
+          ["02", "Block 2 · Bench Pre-Outfitting (Paşa & Toad)", "Gets sub-GHz RF, dual kill-switch, GCS, and 3-file USB logging running on the bench before hull fabrication."],
+          ["03", "Block 3 · Digital Twin & Visuals (Timo & Feo)", "Builds the Unreal Courses 1–3 simulation and RAL synthetic dataset in parallel to feed Toad."],
+          ["04", "Integration Gates (Zeros)", "Merges all blocks 2 weeks early at the TQR → CDR → Demo Video → Finals gates."]
+        ],
+        netPickHint: "CLICK ANY MEMBER OR GATE NODE ABOVE TO INSPECT WHO THEY WAIT ON & WHO THEY DELIVER TO"
       }
     };
 
@@ -2317,34 +2312,69 @@
         <button class="filter-chip ${stageF === idx ? "active" : ""}" data-sf="${idx}">${lbl}</button>
       `).join("");
 
-      // Inspector content for selected node (default to logged-in user if member, else 0s1)
-      const activeNode = nodeMap[selId] || nodeMap["0s1"];
-      const activeCol = DEPT_COLORS[activeNode.dept];
-      const incoming = visibleEdges.filter(e => e.to === activeNode.id);
-      const outgoing = visibleEdges.filter(e => e.from === activeNode.id);
+      const infoBlocksHtml = t.infoBlocks.map(([dept, title, desc]) => `
+        <div class="net-info-block" style="border-left-color:${DEPT_COLORS[dept]};">
+          <strong>${title}</strong>${desc}
+        </div>
+      `).join("");
 
-      const renderDepList = (list, dir) => {
-        if (!list.length) return `<div class="dep-empty">${dir === "in" ? t.netNoIn : t.netNoOut}</div>`;
-        return `<ul class="dep-list">` + list.map(e => {
-          const peer = nodeMap[dir === "in" ? e.from : e.to];
-          const srcNode = nodeMap[e.from];
-          const col = DEPT_COLORS[srcNode.dept];
-          const st = getMemberStageStatus(e.from, e.stageIdx);
-          const stLbl = t.statusLabels[st];
-          return `
-            <li class="dep-item" style="border-left: 2px solid ${col};">
-              <div class="dep-top">
-                <span class="dep-peer"><span class="dept-dot" style="background:${col};"></span>${getNodeLabel(peer)}</span>
-                <span class="status-pill ${st}" style="cursor:default;">${stLbl}</span>
+      let inspectorHtml = `<div class="net-pick-hint">${t.netPickHint}</div>`;
+      if (selId && nodeMap[selId]) {
+        const activeNode = nodeMap[selId];
+        const activeCol = DEPT_COLORS[activeNode.dept];
+        const incoming = visibleEdges.filter(e => e.to === activeNode.id);
+        const outgoing = visibleEdges.filter(e => e.from === activeNode.id);
+
+        const renderDepList = (list, dir) => {
+          if (!list.length) return `<div class="dep-empty">${dir === "in" ? t.netNoIn : t.netNoOut}</div>`;
+          return `<ul class="dep-list">` + list.map(e => {
+            const peer = nodeMap[dir === "in" ? e.from : e.to];
+            const srcNode = nodeMap[e.from];
+            const col = DEPT_COLORS[srcNode.dept];
+            const st = getMemberStageStatus(e.from, e.stageIdx);
+            const stLbl = t.statusLabels[st];
+            return `
+              <li class="dep-item" style="border-left: 2px solid ${col};">
+                <div class="dep-top">
+                  <span class="dep-peer"><span class="dept-dot" style="background:${col};"></span>${getNodeLabel(peer)}</span>
+                  <span class="status-pill ${st}" style="cursor:default;">${stLbl}</span>
+                </div>
+                <div class="dep-desc">${e[state.lang]}</div>
+              </li>
+            `;
+          }).join("") + `</ul>`;
+        };
+
+        const isMemberNode = activeNode.type === "member";
+        const doneCnt = isMemberNode ? getMemberProgress(activeNode.id) : null;
+
+        inspectorHtml = `
+          <section class="net-inspector">
+            <div class="box">
+              <div class="block-head">${t.netInHead}</div>
+              ${renderDepList(incoming, "in")}
+            </div>
+
+            <div class="box strong net-center-box" style="border-top: 3px solid ${activeCol};">
+              <div>
+                <div class="block-head">${t.netSelHead}</div>
+                <div class="net-sel-title" style="color:${activeCol};">${getNodeLabel(activeNode)}</div>
+                <div class="net-sel-sub">${activeNode.sub[state.lang]}</div>
+                ${isMemberNode ? `
+                  <div class="net-sel-sub" style="margin-top:10px; color:#fff;">${doneCnt} / 5 ${t.statusLabels.done}</div>
+                  <div class="net-prog-bar"><div class="net-prog-fill" style="width:${(doneCnt/5)*100}%; background:${activeCol};"></div></div>
+                ` : ""}
               </div>
-              <div class="dep-desc">${e[state.lang]}</div>
-            </li>
-          `;
-        }).join("") + `</ul>`;
-      };
+              ${isMemberNode ? `<button class="btn-sm" id="netOpenProfBtn" data-mid="${activeNode.id}">${t.netOpenProfile}</button>` : ""}
+            </div>
 
-      const isMemberNode = activeNode.type === "member";
-      const doneCnt = isMemberNode ? getMemberProgress(activeNode.id) : null;
+            <div class="box">
+              <div class="block-head">${t.netOutHead}</div>
+              ${renderDepList(outgoing, "out")}
+            </div>
+          </section>
+        `;
+      }
 
       root.innerHTML = `
         <section class="cal-header">
@@ -2353,22 +2383,6 @@
             <p>${t.netSub}</p>
           </div>
           ${selId ? `<button class="btn-sm" id="netClearBtn">${t.netShowAll}</button>` : ""}
-        </section>
-
-        <section class="ihop-box">
-          <div class="ihop-top">
-            <span class="ihop-title">${t.ihopTitle}</span>
-            <button class="ihop-toggle" id="ihopToggleBtn">${state.ihopOpen ? t.ihopHide : t.ihopShow}</button>
-          </div>
-          ${state.ihopOpen ? `
-          <div class="ihop-body">
-            <p class="ihop-intro">${t.ihopIntro}</p>
-            <div class="ihop-grid">
-              <div class="ihop-col" style="border-left-color:${DEPT_COLORS["01"]};"><strong>${t.ihopCols[0][0]}</strong>${t.ihopCols[0][1]}</div>
-              <div class="ihop-col" style="border-left-color:${DEPT_COLORS["02"]};"><strong>${t.ihopCols[1][0]}</strong>${t.ihopCols[1][1]}</div>
-              <div class="ihop-col" style="border-left-color:${DEPT_COLORS["03"]};"><strong>${t.ihopCols[2][0]}</strong>${t.ihopCols[2][1]}</div>
-            </div>
-          </div>` : ""}
         </section>
 
         <div class="net-toolbar">
@@ -2380,48 +2394,25 @@
           </div>
         </div>
 
-        <div class="net-canvas-box">
-          <svg class="net-svg" viewBox="0 0 1120 470" role="img" aria-label="HuRV Neural Dependency Map">
-            <defs>${defsHtml}</defs>
-            ${layersHtml}
-            ${edgesHtml}
-            ${nodesHtml}
-          </svg>
-        </div>
-
-        <section class="net-inspector">
-          <div class="box">
-            <div class="block-head">${t.netInHead}</div>
-            ${renderDepList(incoming, "in")}
+        <section class="net-main-grid">
+          <div class="net-canvas-box">
+            <svg class="net-svg" viewBox="0 0 1120 470" role="img" aria-label="HuRV Master Plan Map">
+              <defs>${defsHtml}</defs>
+              ${layersHtml}
+              ${edgesHtml}
+              ${nodesHtml}
+            </svg>
           </div>
 
-          <div class="box strong net-center-box" style="border-top: 3px solid ${activeCol};">
-            <div>
-              <div class="block-head">${t.netSelHead}</div>
-              <div class="net-sel-title" style="color:${activeCol};">${getNodeLabel(activeNode)}</div>
-              <div class="net-sel-sub">${activeNode.sub[state.lang]}</div>
-              ${isMemberNode ? `
-                <div class="net-sel-sub" style="margin-top:10px; color:#fff;">${doneCnt} / 5 ${t.statusLabels.done}</div>
-                <div class="net-prog-bar"><div class="net-prog-fill" style="width:${(doneCnt/5)*100}%; background:${activeCol};"></div></div>
-              ` : ""}
-            </div>
-            ${isMemberNode ? `<button class="btn-sm" id="netOpenProfBtn" data-mid="${activeNode.id}">${t.netOpenProfile}</button>` : ""}
-          </div>
-
-          <div class="box">
-            <div class="block-head">${t.netOutHead}</div>
-            ${renderDepList(outgoing, "out")}
-          </div>
+          <aside class="net-info-panel">
+            <div class="block-head" style="margin-bottom:0;">${t.infoHead}</div>
+            <p class="net-info-intro">${t.infoIntro}</p>
+            <div class="net-info-blocks">${infoBlocksHtml}</div>
+          </aside>
         </section>
-      `;
 
-      const ihopBtn = document.getElementById("ihopToggleBtn");
-      if (ihopBtn) {
-        ihopBtn.onclick = () => {
-          state.ihopOpen = !state.ihopOpen;
-          renderNetworkView();
-        };
-      }
+        ${inspectorHtml}
+      `;
 
       root.querySelectorAll(".net-node").forEach(g => {
         g.onclick = () => {
@@ -2664,10 +2655,7 @@
 
     document.getElementById("navNetBtn").onclick = () => {
       state.view = "network";
-      if (!state.netSelected && state.user) {
-        const h = (state.user.email || "").split("@")[0].toLowerCase();
-        if (NET_NODES.some(n => n.id === h)) state.netSelected = h;
-      }
+      state.netSelected = null;
       renderSidebar();
       renderMain();
       if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
