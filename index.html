@@ -695,11 +695,7 @@
       <button class="brand-btn" id="homeBtn">HuRV <span>// TEKNOFEST 2027</span></button>
     </div>
     <div class="top-right">
-      <select class="role-select" id="roleSelect" title="Yetki Önizleme">
-        <option value="0s1">0s1 (YETKİLİ)</option>
-        <option value="zeros">ZEROS (YETKİLİ)</option>
-        <option value="member">ÜYE (SALT OKUNUR)</option>
-      </select>
+
       <div class="lang-toggle" role="group" aria-label="Language">
         <button class="lang-btn active" data-lang="tr">TR</button>
         <button class="lang-btn" data-lang="en">EN</button>
@@ -872,7 +868,11 @@
       { id: "e6", date: "2027-03-12", tag: "Feo", official: false, tr: "İç Teslim: KTR + Simülasyon Videosu", en: "Internal: CDR + Simulation Video" },
       { id: "e7", date: "2027-03-26", tag: "Tümü", official: true, tr: "RESMİ: KTR + Sim Videosu (17:00)", en: "OFFICIAL: CDR + Sim Video (17:00)" },
       { id: "e8", date: "2027-05-17", tag: "Paşa", official: false, tr: "İç Teslim: Yetkinlik Videosu Çekimi", en: "Internal: Autonomy Demo Shoot" },
-      { id: "e9", date: "2027-05-31", tag: "Tümü", official: true, tr: "RESMİ: Yetkinlik Videosu (17:00)", en: "OFFICIAL: Demo Video Deadline (17:00)" }
+      { id: "e5b", date: "2027-02-15", tag: "Tümü", official: true, tr: "RESMİ: TYR Sonuç İlanı", en: "OFFICIAL: TQR Results Announced" },
+      { id: "e7b", date: "2027-04-16", tag: "Tümü", official: true, tr: "RESMİ: KTR & Simülasyon Sonuçları", en: "OFFICIAL: CDR & Sim Results" },
+      { id: "e9", date: "2027-05-31", tag: "Tümü", official: true, tr: "RESMİ: Yetkinlik Videosu (17:00)", en: "OFFICIAL: Demo Video Deadline (17:00)" },
+      { id: "e10", date: "2027-06-07", tag: "Tümü", official: true, tr: "RESMİ: Finalist Takımlar İlanı", en: "OFFICIAL: Finalist Teams Announced" },
+      { id: "e11", date: "2027-07-01", tag: "Tümü", official: true, tr: "RESMİ: TEKNOFEST 2027 Final Ayı", en: "OFFICIAL: TEKNOFEST 2027 Finals Month" }
     ];
 
     // Local persistence (direct swap target for Firebase Firestore later)
@@ -913,11 +913,7 @@
     }
 
     function renderTopControls() {
-      const t = UI[state.lang];
-      const sel = document.getElementById("roleSelect");
-      Array.from(sel.options).forEach(opt => {
-        opt.textContent = t.roleOptions[opt.value];
-      });
+      // Reserved for Firebase Auth user badge once connected
     }
 
     function renderSidebar() {
@@ -1135,7 +1131,7 @@
 
       const addBarHtml = isEditor() ? `
         <div class="add-bar">
-          <input type="date" id="evDate" value="${state.selectedDate}" />
+          <input type="date" id="evDate" min="2026-12-01" max="2027-07-31" value="${state.selectedDate}" />
           <select id="evTag">
             <option value="0s1">@0s1</option>
             <option value="Paşa">@Paşa</option>
@@ -1173,13 +1169,24 @@
         ${addBarHtml}
       `;
 
-      document.getElementById("prevMonth").onclick = () => {
+      const isMinMonth = (state.calYear === 2026 && state.calMonth === 11);
+      const isMaxMonth = (state.calYear === 2027 && state.calMonth === 6);
+      const prevBtn = document.getElementById("prevMonth");
+      const nextBtn = document.getElementById("nextMonth");
+      prevBtn.disabled = isMinMonth;
+      nextBtn.disabled = isMaxMonth;
+      if (isMinMonth) prevBtn.style.opacity = "0.25";
+      if (isMaxMonth) nextBtn.style.opacity = "0.25";
+
+      prevBtn.onclick = () => {
+        if (isMinMonth) return;
         state.calMonth--;
         if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
         renderHomeCalendar();
       };
 
-      document.getElementById("nextMonth").onclick = () => {
+      nextBtn.onclick = () => {
+        if (isMaxMonth) return;
         state.calMonth++;
         if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
         renderHomeCalendar();
@@ -1244,10 +1251,7 @@
     document.getElementById("homeBtn").onclick = goHome;
     document.getElementById("navHomeBtn").onclick = goHome;
 
-    document.getElementById("roleSelect").onchange = (e) => {
-      state.role = e.target.value;
-      renderMain();
-    };
+
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.onclick = () => {
