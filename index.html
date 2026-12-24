@@ -7,13 +7,14 @@
   <style>
     :root {
       --bg: #000000;
-      --panel: #0A0A0A;
+      --panel: #080808;
+      --box: #050505;
       --ink: #FFFFFF;
-      --muted: #999999;
-      --dim: #555555;
+      --muted: #9A9A9A;
+      --dim: #5A5A5A;
       --line: #262626;
       --line-strong: #FFFFFF;
-      --sidebar-w: 270px;
+      --sidebar-w: 256px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,7 +23,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
@@ -33,7 +34,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 52px;
+      height: 50px;
       background: var(--bg);
       border-bottom: 1px solid var(--line);
       display: flex;
@@ -53,8 +54,8 @@
       background: transparent;
       color: var(--ink);
       border: 1px solid var(--line);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       cursor: pointer;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 14px;
@@ -102,13 +103,13 @@
     /* Collapsible Folder Sidebar */
     .sidebar {
       position: fixed;
-      top: 52px;
+      top: 50px;
       left: 0;
       bottom: 0;
       width: var(--sidebar-w);
       background: var(--panel);
       border-right: 1px solid var(--line);
-      padding: 18px 14px;
+      padding: 16px 12px;
       overflow-y: auto;
       transform: translateX(0);
       transition: transform 0.2s ease;
@@ -130,9 +131,7 @@
       margin-bottom: 10px;
     }
 
-    .folder {
-      margin-bottom: 6px;
-    }
+    .folder { margin-bottom: 6px; }
 
     .folder-trigger {
       width: 100%;
@@ -150,15 +149,8 @@
       letter-spacing: 0.04em;
     }
 
-    .folder-trigger:hover {
-      border-color: var(--line);
-    }
-
-    .folder-trigger .code {
-      font-weight: 700;
-      margin-right: 8px;
-    }
-
+    .folder-trigger:hover { border-color: var(--line); }
+    .folder-trigger .code { font-weight: 700; margin-right: 8px; }
     .folder-trigger .name {
       color: var(--muted);
       font-size: 11px;
@@ -167,16 +159,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .folder-trigger .arrow {
-      color: var(--dim);
-      font-size: 10px;
-      margin-left: 6px;
-    }
-
-    .folder.open .folder-trigger .arrow {
-      color: var(--ink);
-    }
+    .folder-trigger .arrow { color: var(--dim); font-size: 10px; margin-left: 6px; }
+    .folder.open .folder-trigger .arrow { color: var(--ink); }
 
     .folder-items {
       display: none;
@@ -184,10 +168,7 @@
       padding-left: 10px;
       border-left: 1px solid var(--line);
     }
-
-    .folder.open .folder-items {
-      display: block;
-    }
+    .folder.open .folder-items { display: block; }
 
     .member-btn {
       width: 100%;
@@ -202,17 +183,12 @@
       justify-content: space-between;
       align-items: center;
     }
-
-    .member-btn:hover {
-      color: var(--ink);
-    }
-
+    .member-btn:hover { color: var(--ink); }
     .member-btn.active {
       color: var(--bg);
       background: var(--ink);
       font-weight: 600;
     }
-
     .member-btn .tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 9.5px;
@@ -220,9 +196,9 @@
       text-transform: uppercase;
     }
 
-    /* Main Workspace */
+    /* Main Workspace - Wide Horizontal Grid */
     .main {
-      padding-top: 52px;
+      padding-top: 50px;
       padding-left: var(--sidebar-w);
       transition: padding-left 0.2s ease;
     }
@@ -232,25 +208,34 @@
     }
 
     .container {
-      max-width: 720px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 36px 24px 64px;
+      padding: 24px 28px 40px;
     }
 
-    /* Member Card */
+    /* Hero Strip */
     .hero {
-      display: grid;
-      grid-template-columns: 104px 1fr;
-      gap: 22px;
+      display: flex;
       align-items: center;
-      padding-bottom: 24px;
-      border-bottom: 1.5px solid var(--line-strong);
-      margin-bottom: 28px;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--line-strong);
+      background: var(--box);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
 
     .logo-box {
-      width: 104px;
-      height: 104px;
+      width: 82px;
+      height: 82px;
       border: 1px solid var(--line);
       overflow: hidden;
       background: #111111;
@@ -259,6 +244,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
       color: var(--dim);
+      flex-shrink: 0;
     }
 
     .logo-box img {
@@ -270,39 +256,69 @@
 
     .dept-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .member-title {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 6px;
+      line-height: 1.05;
+      margin-bottom: 4px;
     }
 
     .member-sub {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
     }
 
-    /* Sections */
-    .block {
-      margin-bottom: 30px;
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      letter-spacing: 0.05em;
+    }
+
+    /* Middle 2-Column Side-by-Side Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      background: var(--box);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .box.strong {
+      border: 1px solid var(--ink);
     }
 
     .block-head {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 14px;
     }
@@ -310,15 +326,15 @@
     .list {
       list-style: none;
       display: grid;
-      gap: 10px;
+      gap: 11px;
     }
 
     .list li {
       display: grid;
-      grid-template-columns: 16px 1fr;
+      grid-template-columns: 14px 1fr;
       gap: 8px;
-      font-size: 14px;
-      color: #E2E2E2;
+      font-size: 13.5px;
+      color: #DDDDDD;
     }
 
     .list .mark {
@@ -326,106 +342,101 @@
       color: var(--muted);
     }
 
+    .box.strong .list .mark {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
     .list strong {
       color: var(--ink);
       font-weight: 600;
     }
 
-    /* Red lines box (stark monochrome) */
-    .redlines {
-      border: 1px solid var(--ink);
-      padding: 16px 18px;
+    /* Bottom Horizontal 5-Column Roadmap Grid */
+    .roadmap-wrap {
+      border: 1px solid var(--line);
+      background: var(--box);
+      padding: 18px 20px;
+    }
+
+    .roadmap-grid {
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
     }
 
-    .redline-item {
-      font-size: 13.5px;
-      color: #E5E5E5;
-      display: grid;
-      grid-template-columns: 14px 1fr;
-      gap: 8px;
-    }
-
-    .redline-item .mark {
-      font-family: ui-monospace, monospace;
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .redline-item strong {
-      color: var(--ink);
-    }
-
-    /* Delivery Roadmap Table */
-    .roadmap {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    .roadmap th {
-      text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 0 10px 10px 0;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .roadmap td {
-      padding: 12px 10px 12px 0;
+    .rm-card {
+      border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      vertical-align: top;
-      color: #E2E2E2;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .roadmap tr:last-child td {
-      border-bottom: none;
+    .rm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
     }
 
     .rm-stage {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--ink);
+    }
+
+    .rm-official {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: var(--dim);
       white-space: nowrap;
     }
 
     .rm-window {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--ink);
-      white-space: nowrap;
     }
 
-    .rm-official {
-      display: block;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 2px;
+    .rm-desc {
+      font-size: 12.5px;
+      color: #CCCCCC;
+      line-height: 1.4;
     }
 
     .placeholder-box {
       border: 1px dashed var(--line);
-      padding: 28px 20px;
+      padding: 36px 20px;
       text-align: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
       color: var(--muted);
     }
 
+    /* Responsive breakpoints */
+    @media (max-width: 1080px) {
+      .roadmap-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 760px) {
       .main { padding-left: 0; }
-      .sidebar {
-        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.85);
-      }
-      .hero { grid-template-columns: 80px 1fr; gap: 16px; }
-      .logo-box { width: 80px; height: 80px; }
-      .member-title { font-size: 24px; }
-      .roadmap th:nth-child(1), .roadmap td:nth-child(1) { width: 22%; }
+      .sidebar { box-shadow: 12px 0 40px rgba(0, 0, 0, 0.85); }
+      .container { padding: 18px 16px 36px; }
+      .roadmap-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -459,10 +470,6 @@
         tasksHead: "01 / GÖREVLERİN",
         redlinesHead: "02 / KIRMIZI ÇİZGİLER & DİKKAT",
         roadmapHead: "03 / TESLİMAT YOL HARİTASI (TAKIM İÇİ HEDEF)",
-        colStage: "Aşama",
-        colWindow: "Hedef Zaman",
-        colDeliverable: "Senden Beklenen Çıktı",
-        officialPrefix: "Resmi",
         pendingText: "Şablon onaylandıktan ve bu departmanın logosu seçildikten sonra doldurulacak."
       },
       en: {
@@ -470,10 +477,6 @@
         tasksHead: "01 / YOUR RESPONSIBILITIES",
         redlinesHead: "02 / RED LINES & CONSTRAINTS",
         roadmapHead: "03 / DELIVERY ROADMAP (INTERNAL TARGET)",
-        colStage: "Stage",
-        colWindow: "Target Window",
-        colDeliverable: "Expected Deliverable",
-        officialPrefix: "Official",
         pendingText: "Will be populated once the template is approved and this department's logo is attached."
       }
     };
@@ -493,6 +496,10 @@
               tr: "Takım Kaptanı · Gövde, Hidrodinamik & Mekanik",
               en: "Team Captain · Hull, Hydrodynamics & Mechanics"
             },
+            specs: {
+              tr: ["MİN 75×75×30 CM", "< 50 KG", "SEA STATE 2"],
+              en: ["MIN 75×75×30 CM", "< 50 KG", "SEA STATE 2"]
+            },
             tasks: {
               tr: [
                 ["HuRV-1 Ana Gövde", "2027 şartnamesine tam uyan gövde formu, hidrostatik, stabilite ve CFD doğrulaması."],
@@ -509,32 +516,32 @@
             },
             redlines: {
               tr: [
-                ["Boyut Zarfı", "Gövde en az 75×75×30 cm, mast dâhil en fazla 150×200×200 cm, toplam ağırlık < 50 kg. DALGA (70×25×10,5 cm) yarışma şartnamesinin altındadır, yalnızca erken testbed olabilir."],
-                ["Sızdırmazlık & Deniz", "Sea State 2 ve yağmur altında sıfır su alma zorunlu. 31 Mayıs yetkinlik videosunda kapaklar açılıp su girişi olmadığı kanıtlanacak."],
-                ["Zorunlu İşaretleme", "İskele, sancak ve kıçta gövde ölçüsünün en az yarısı boyutta HuRV yazısı + temsil edilen tüm üniversite adları."],
-                ["Yetki Sınırı", "Su altı hidrodinamik form, ağırlık merkezi ve yapısal mukavemetin son onayı yalnızca 0s1'dedir."]
+                ["Boyut Zarfı", "Gövde en az 75×75×30 cm, mast dâhil en fazla 150×200×200 cm, ağırlık < 50 kg. DALGA (70×25×10,5 cm) yarışmaya giremez, yalnızca erken testbed olur."],
+                ["Sızdırmazlık & Deniz", "Sea State 2 ve yağmurda sıfır su alma zorunlu. Mayıs videosunda kapaklar açılıp su girişi olmadığı kanıtlanacak."],
+                ["Zorunlu İşaretleme", "İskele, sancak ve kıçta gövde ölçüsünün en az yarısı boyutta HuRV + tüm üniversite adları."],
+                ["Yetki Sınırı", "Su altı hidrodinamik form, ağırlık merkezi ve yapısal mukavemetin tek son onayı 0s1'dedir."]
               ],
               en: [
-                ["Dimension Envelope", "Hull min 75×75×30 cm, max 150×200×200 cm (incl. mast), total weight < 50 kg. DALGA (70×25×10.5 cm) is below spec and serves only as an early testbed."],
-                ["Waterproofing & Sea", "Must operate in Sea State 2 and rain with zero water ingress; hull covers must be opened on camera in the May demo video."],
-                ["Mandatory Markings", "HuRV team name on port, starboard, and stern (>= 50% of hull dimensions) plus all represented university names."],
+                ["Dimension Envelope", "Hull min 75×75×30 cm, max 150×200×200 cm (incl. mast), weight < 50 kg. DALGA (70×25×10.5 cm) is below spec—early testbed only."],
+                ["Waterproofing & Sea", "Must operate in Sea State 2 and rain with zero water ingress; hull covers open on camera in May demo video."],
+                ["Mandatory Markings", "HuRV team name on port, starboard, and stern (>= 50% hull size) plus all represented university names."],
                 ["Design Authority", "Final sign-off on underwater hull geometry, center of gravity (LCG/VCG), and structural integrity rests solely with 0s1."]
               ]
             },
             roadmap: {
               tr: [
-                ["Başvuru", "Aralık Sonu", "10.01", "HuRV-1 gövde tipi (katamaran/monohull) ve ana boyut zarfının dondurulması; T3 KYS kaydı."],
-                ["TQR", "Ocak 3. Hafta", "05.02", "Gövde formu, hidrostatik hesaplar, ağırlık bütçesi, itki seçimi ve mekanik yerleşim bölümleri."],
-                ["CDR", "Mart Başı", "26.03", "Kesin CAD, CFD/stabilite doğrulaması, sızdırmazlık/üretim planı ve simülasyon için kilitli 3B model."],
-                ["Yetkinlik Videosu", "Mayıs Ortası", "31.05", "Üretilmiş HuRV-1 gövdesinin su testi; kapaklar açıldığında sıfır su girişi kanıtı."],
-                ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (tezgâh üstü itki testi dâhil), 15 dk jüri sunumu ve 3 parkurda saha yönetimi."]
+                ["Başvuru", "Aralık Sonu", "10.01", "HuRV-1 gövde tipi ve ana boyut zarfının dondurulması; T3 KYS kaydı."],
+                ["TQR", "Ocak 3. Hafta", "05.02", "Gövde formu, hidrostatik, ağırlık bütçesi, itki seçimi ve mekanik yerleşim."],
+                ["CDR", "Mart Başı", "26.03", "Kesin CAD, CFD/stabilite doğrulaması, üretim planı ve kilitli 3B model."],
+                ["Video", "Mayıs Ortası", "31.05", "Üretilmiş HuRV-1 su testi; kapak açılışında sıfır su girişi kanıtı."],
+                ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (itki testi), 15 dk sunum ve 3 parkurda saha yönetimi."]
               ],
               en: [
-                ["Application", "Late December", "10 Jan", "Freeze HuRV-1 hull type (catamaran/monohull) and main dimension envelope; T3 KYS registration."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Hull geometry, hydrostatics, weight budget, propulsion selection, and mechanical layout sections."],
-                ["CDR", "Early March", "26 Mar", "Final CAD, CFD/stability verification, waterproofing/build plan, and locked 3D model for simulation."],
-                ["Demo Video", "Mid May", "31 May", "Water trials of fabricated HuRV-1 hull; uninterrupted proof of zero water ingress when covers open."],
-                ["Finals", "July 2027", "Jul 27", "Technical inspection (incl. bench-top propulsion test), 15-min jury presentation, and field lead."]
+                ["Apply", "Late Dec", "10 Jan", "Freeze HuRV-1 hull type and main dimension envelope; T3 KYS registration."],
+                ["TQR", "Mid–Late Jan", "05 Feb", "Hull geometry, hydrostatics, weight budget, propulsion & mechanical layout."],
+                ["CDR", "Early March", "26 Mar", "Final CAD, CFD/stability verification, build plan & locked 3D model."],
+                ["Video", "Mid May", "31 May", "Water trials of fabricated HuRV-1; proof of zero water ingress on camera."],
+                ["Finals", "July 2027", "Jul 27", "Technical inspection (propulsion test), 15-min presentation & field lead."]
               ]
             }
           }
@@ -635,11 +642,13 @@
       if (!member.ready) {
         root.innerHTML = `
           <section class="hero">
-            <div class="logo-box">${dept.code}</div>
-            <div>
-              <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
-              <h1 class="member-title">${member.label}</h1>
-              <p class="member-sub">${member.tag[state.lang]}</p>
+            <div class="hero-left">
+              <div class="logo-box">${dept.code}</div>
+              <div>
+                <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
+                <h1 class="member-title">${member.label}</h1>
+                <p class="member-sub">${member.tag[state.lang]}</p>
+              </div>
             </div>
           </section>
           <div class="placeholder-box">${t.pendingText}</div>
@@ -647,55 +656,57 @@
         return;
       }
 
+      const specsHtml = member.specs[state.lang]
+        .map(s => `<span class="spec-pill">${s}</span>`)
+        .join("");
+
       const tasksHtml = member.tasks[state.lang]
         .map(([k, v]) => `<li><span class="mark">—</span><span><strong>${k}:</strong> ${v}</span></li>`)
         .join("");
 
       const redlinesHtml = member.redlines[state.lang]
-        .map(([k, v]) => `<div class="redline-item"><span class="mark">!</span><span><strong>${k}:</strong> ${v}</span></div>`)
+        .map(([k, v]) => `<li><span class="mark">!</span><span><strong>${k}:</strong> ${v}</span></li>`)
         .join("");
 
       const roadmapHtml = member.roadmap[state.lang]
         .map(([stage, win, off, desc]) => `
-          <tr>
-            <td class="rm-stage">${stage}</td>
-            <td class="rm-window">${win}<span class="rm-official">${t.officialPrefix}: ${off}</span></td>
-            <td>${desc}</td>
-          </tr>
+          <div class="rm-card">
+            <div class="rm-top">
+              <span class="rm-stage">${stage}</span>
+              <span class="rm-official">${off}</span>
+            </div>
+            <div class="rm-window">${win}</div>
+            <div class="rm-desc">${desc}</div>
+          </div>
         `).join("");
 
       root.innerHTML = `
         <section class="hero">
-          <div class="logo-box"><img src="${member.logo}" alt="HuRV ${dept.code}" /></div>
-          <div>
-            <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
-            <h1 class="member-title">${member.label}</h1>
-            <p class="member-sub">${member.role[state.lang]}</p>
+          <div class="hero-left">
+            <div class="logo-box"><img src="${member.logo}" alt="HuRV ${dept.code}" /></div>
+            <div>
+              <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
+              <h1 class="member-title">${member.label}</h1>
+              <p class="member-sub">${member.role[state.lang]}</p>
+            </div>
+          </div>
+          <div class="hero-specs">${specsHtml}</div>
+        </section>
+
+        <section class="two-col">
+          <div class="box">
+            <div class="block-head">${t.tasksHead}</div>
+            <ul class="list">${tasksHtml}</ul>
+          </div>
+          <div class="box strong">
+            <div class="block-head">${t.redlinesHead}</div>
+            <ul class="list">${redlinesHtml}</ul>
           </div>
         </section>
 
-        <section class="block">
-          <div class="block-head">${t.tasksHead}</div>
-          <ul class="list">${tasksHtml}</ul>
-        </section>
-
-        <section class="block">
-          <div class="block-head">${t.redlinesHead}</div>
-          <div class="redlines">${redlinesHtml}</div>
-        </section>
-
-        <section class="block">
+        <section class="roadmap-wrap">
           <div class="block-head">${t.roadmapHead}</div>
-          <table class="roadmap">
-            <thead>
-              <tr>
-                <th>${t.colStage}</th>
-                <th>${t.colWindow}</th>
-                <th>${t.colDeliverable}</th>
-              </tr>
-            </thead>
-            <tbody>${roadmapHtml}</tbody>
-          </table>
+          <div class="roadmap-grid">${roadmapHtml}</div>
         </section>
       `;
     }
