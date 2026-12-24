@@ -830,6 +830,152 @@
       padding: 4px 0;
     }
     body.locked .topbar, body.locked .sidebar, body.locked .main { visibility: hidden; }
+
+    /* Neural Master Plan Map */
+    .net-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .net-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .net-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .leg-line {
+      width: 22px;
+      height: 0;
+      border-top: 2px solid #ffffff;
+      display: inline-block;
+    }
+    .leg-line.active { border-top-style: dashed; }
+    .leg-line.pending { border-top: 1px dashed rgba(255,255,255,0.35); }
+    .net-canvas-box {
+      border: 1px solid var(--border);
+      background: #000000;
+      padding: 12px 10px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .net-svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .net-edge {
+      fill: none;
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
+    }
+    @keyframes netFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .net-edge.flowing {
+      animation: netFlow 1.35s linear infinite;
+    }
+    .net-node {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+    .net-node:hover .node-rect {
+      stroke-width: 2;
+    }
+    .net-inspector {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr 1.2fr;
+      gap: 14px;
+    }
+    .dep-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .dep-item {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .dep-peer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .dept-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dep-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .dep-empty {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 6px 0;
+    }
+    .net-center-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .net-sel-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .net-sel-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .net-prog-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.12);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .net-prog-fill {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    @media (max-width: 960px) {
+      .net-inspector { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body class="locked">
@@ -868,6 +1014,7 @@
     <div class="sidebar-top">
       <button class="nav-item" id="navHomeBtn"><span id="navHomeText">HOME // CALENDAR</span><span>⌂</span></button>
       <button class="nav-item" id="navSpecBtn"><span id="navSpecText">SPEC SUMMARY</span><span>§</span></button>
+      <button class="nav-item" id="navNetBtn"><span id="navNetText">MASTER PLAN</span><span>◈</span></button>
       <div class="sidebar-label" id="sidebarLabel">DEPARTMENTS</div>
       <div id="folderTree"></div>
     </div>
@@ -906,6 +1053,7 @@
       tr: {
         navHome: "ANA EKRAN // TAKVİM",
         navSpec: "ŞARTNAME ÖZETİ",
+        navNet: "BÜYÜK PLAN // AĞ",
         sidebarLabel: "DEPARTMANLAR",
         quickLinksTitle: "HIZLI LİNKLER",
         tasksHead: "01 / GÖREVLERİN",
@@ -936,11 +1084,26 @@
         loginBtn: "GİRİŞ YAP",
         loggingIn: "GİRİŞ YAPILIYOR...",
         authFoot: "KAPALI EKİP ERİŞİMİ · HESAP İÇİN 0s1 İLE İLETİŞİME GEÇ",
-        authErrBad: "Kullanıcı adı veya şifre hatalı."
+        authErrBad: "Kullanıcı adı veya şifre hatalı.",
+        netTitle: "Büyük Plan // Sinir Ağı Haritası",
+        netSub: "Kimin işi kimi bekliyor, kimden çıkan çıktı kime gidiyor — Firestore durumlarına canlı bağlı",
+        netInHead: "← KİMİ BEKLİYOR (GİRDİ)",
+        netOutHead: "→ KİME TESLİM EDİYOR (ÇIKTI)",
+        netSelHead: "SEÇİLİ DÜĞÜM",
+        netOpenProfile: "PROFİLİ AÇ →",
+        netShowAll: "TÜM AĞI GÖSTER",
+        netNoIn: "Ön bağımlılık yok — doğrudan başlangıç düğümü.",
+        netNoOut: "Nihai yarışma teslimat kapısı.",
+        netStages: ["TÜMÜ", "TYR (05.02)", "KTR (26.03)", "VİDEO (31.05)", "FİNAL (Tem 27)"],
+        netLegDone: "TAMAMLANDI",
+        netLegAct: "DEVAM EDİYOR",
+        netLegPend: "BEKLİYOR",
+        netLayers: ["01 · GÖVDE", "02 · YAPI & DONANIM", "03 · SİM & OTONOMİ", "04 · OPERASYON", "05 · TESLİMAT"]
       },
       en: {
         navHome: "HOME // CALENDAR",
         navSpec: "SPEC SUMMARY",
+        navNet: "MASTER PLAN // NET",
         sidebarLabel: "DEPARTMENTS",
         quickLinksTitle: "QUICK LINKS",
         tasksHead: "01 / YOUR RESPONSIBILITIES",
@@ -971,7 +1134,21 @@
         loginBtn: "SIGN IN",
         loggingIn: "SIGNING IN...",
         authFoot: "CLOSED CREW ACCESS · CONTACT 0s1 FOR CREDENTIALS",
-        authErrBad: "Invalid username or password."
+        authErrBad: "Invalid username or password.",
+        netTitle: "Master Plan // Neural Dependency Map",
+        netSub: "Who is waiting on whom & where every handoff flows — live-synced to Firestore statuses",
+        netInHead: "← WAITING ON (INCOMING)",
+        netOutHead: "→ DELIVERS TO (OUTGOING)",
+        netSelHead: "SELECTED NODE",
+        netOpenProfile: "OPEN PROFILE →",
+        netShowAll: "SHOW FULL NETWORK",
+        netNoIn: "No upstream blocker — primary starting node.",
+        netNoOut: "Final competition milestone gate.",
+        netStages: ["ALL", "TQR (05 Feb)", "CDR (26 Mar)", "VIDEO (31 May)", "FINALS (Jul 27)"],
+        netLegDone: "DONE",
+        netLegAct: "ACTIVE",
+        netLegPend: "PENDING",
+        netLayers: ["01 · HULL", "02 · CAD & HW", "03 · SIM & AI", "04 · OPS", "05 · GATES"]
       }
     };
 
@@ -1581,6 +1758,51 @@
       }
     ];
 
+
+    const DEPT_COLORS = {
+      "01": "#9D7BFF",
+      "02": "#C6F116",
+      "03": "#85A3C6",
+      "04": "#D27D7B",
+      "MS": "#FFFFFF"
+    };
+
+    const NET_NODES = [
+      { id: "0s1",    type: "member", dept: "01", label: "0s1",   sub: { tr: "Gövde & Mekanik", en: "Hull & Mech" },      x: 105, y: 245 },
+      { id: "timo",   type: "member", dept: "03", label: "Timo",  sub: { tr: "3B & Render", en: "3D & Renders" },         x: 325, y: 125 },
+      { id: "pasa",   type: "member", dept: "02", label: "Paşa",  sub: { tr: "Elektronik & Saha", en: "HW & Field" },     x: 325, y: 365 },
+      { id: "feo",    type: "member", dept: "03", label: "Feo",   sub: { tr: "Simülasyon", en: "Simulation" },            x: 555, y: 125 },
+      { id: "toad",   type: "member", dept: "02", label: "Toad",  sub: { tr: "Otonomi & AI", en: "Autonomy & AI" },       x: 555, y: 365 },
+      { id: "zeros",  type: "member", dept: "04", label: "Zeros", sub: { tr: "T3 KYS & Ops", en: "T3 KYS & Ops" },        x: 785, y: 245 },
+      { id: "ms_tyr", type: "gate",   dept: "MS", label: "TYR",   labelEn: "TQR",   sub: { tr: "05 Şub", en: "05 Feb" },  x: 1015, y: 80,  stageIdx: 1 },
+      { id: "ms_ktr", type: "gate",   dept: "MS", label: "KTR",   labelEn: "CDR",   sub: { tr: "26 Mar", en: "26 Mar" },  x: 1015, y: 190, stageIdx: 2 },
+      { id: "ms_vid", type: "gate",   dept: "MS", label: "VİDEO", labelEn: "VIDEO", sub: { tr: "31 May", en: "31 May" },  x: 1015, y: 300, stageIdx: 3 },
+      { id: "ms_fin", type: "gate",   dept: "MS", label: "FİNAL", labelEn: "FINAL", sub: { tr: "Tem 27", en: "Jul 27" },  x: 1015, y: 410, stageIdx: 4 }
+    ];
+
+    const NET_EDGES = [
+      { from: "0s1",   to: "timo",   stageIdx: 1, tr: "HuRV-1 baz gövde CAD & boyut zarfı", en: "HuRV-1 base hull CAD & envelope" },
+      { from: "0s1",   to: "feo",    stageIdx: 1, tr: "Gövde ölçüleri & hidrodinamik parametreler", en: "Hull dimensions & hydrodynamic params" },
+      { from: "0s1",   to: "pasa",   stageIdx: 1, tr: "Su geçirmez bölme & fiziksel güç kesici yeri", en: "Watertight bay & physical kill-switch mount" },
+      { from: "pasa",  to: "0s1",    stageIdx: 1, tr: "Elektronik ağırlık & batarya ölçü bütçesi", en: "Electronics weight & battery volume budget" },
+      { from: "timo",  to: "feo",    stageIdx: 2, tr: "Optimize 3B HuRV-1 üst yapı mesh'i", en: "Optimized 3D HuRV-1 superstructure mesh" },
+      { from: "timo",  to: "zeros",  stageIdx: 1, tr: "3 görünüş, patlatılmış render & sponsorluk görseli", en: "3-view, exploded renders & sponsor visuals" },
+      { from: "feo",   to: "toad",   stageIdx: 2, tr: "RAL 3020/1026/9005/2004/6037 sentetik veri seti", en: "RAL 3020/1026/9005/2004/6037 synthetic dataset" },
+      { from: "pasa",  to: "toad",   stageIdx: 2, tr: "Görev bilgisayarı, sensör & sub-GHz telemetri", en: "Mission computer, sensors & sub-GHz link" },
+      { from: "toad",  to: "feo",    stageIdx: 2, tr: "Otonomi & Parkur-1/2/3 kontrol akışı (KTR sim)", en: "Autonomy & Courses 1–3 logic (CDR sim)" },
+      { from: "toad",  to: "pasa",   stageIdx: 3, tr: "YKİ yazılımı, jüri USB yükleyici & 3-dosya log", en: "GCS software, jury USB loader & 3-file logger" },
+      { from: "0s1",   to: "zeros",  stageIdx: 1, tr: "TYR/KTR gövde, stabilite & CFD bölümleri", en: "TQR/CDR hull, stability & CFD sections" },
+      { from: "pasa",  to: "zeros",  stageIdx: 1, tr: "TYR/KTR elektronik, RF planı & çift güç kesici", en: "TQR/CDR electronics, RF plan & dual kill-switch" },
+      { from: "feo",   to: "zeros",  stageIdx: 2, tr: "1–2 dk zorunlu KTR simülasyon videosu", en: "Mandatory 1–2 min CDR simulation video" },
+      { from: "zeros", to: "ms_tyr", stageIdx: 1, tr: "TYR T3 KYS yüklemesi & maddi destek (05.02)", en: "TQR T3 KYS upload & financial support (05 Feb)" },
+      { from: "zeros", to: "ms_ktr", stageIdx: 2, tr: "KTR (≤30 sayfa) + sim videosu & kadro kilidi (26.03)", en: "CDR (≤30p) + sim video & roster lock (26 Mar)" },
+      { from: "pasa",  to: "ms_vid", stageIdx: 3, tr: "3 bölmeli su testi, güç kesme & kuru kapak çekimi", en: "3-pane water trial, kill-switch & dry hatch shoot" },
+      { from: "zeros", to: "ms_vid", stageIdx: 3, tr: "YouTube Liste Dışı Yetkinlik Videosu (31.05)", en: "YouTube Unlisted Autonomy Demo Video (31 May)" },
+      { from: "0s1",   to: "ms_fin", stageIdx: 4, tr: "Teknik kontrol (itki testi) & 15 dk jüri sunumu", en: "Tech inspection (thrust) & 15-min jury pitch" },
+      { from: "pasa",  to: "ms_fin", stageIdx: 4, tr: "Kapalı çadır YKİ & 20 dk USB veri teslimi", en: "Blind-tent GCS & 20-min USB log handover" },
+      { from: "zeros", to: "ms_fin", stageIdx: 4, tr: "Final lojistik, saha kiti & 3 dk intikal takibi", en: "Finals logistics, field kit & 3-min arrival" }
+    ];
+
     const DEFAULT_EVENTS = [
       { id: "e1", date: "2026-12-28", tag: "0s1", official: false, tr: "HuRV-1 ana boyut & gövde tipi kilidi", en: "Lock HuRV-1 hull type & dimensions" },
       { id: "e2", date: "2026-12-30", tag: "Zeros", official: false, tr: "T3 KYS takım kaydı & belgeler", en: "T3 KYS registration & certificates" },
@@ -1611,7 +1833,9 @@
       calYear: 2026,
       calMonth: 11,
       calFilter: "ALL",
-      selectedDate: "2026-12-24"
+      selectedDate: "2026-12-24",
+      netSelected: null,
+      netStageFilter: 0
     };
 
     const isEditor = () => !!state.user && EDITOR_EMAILS.includes((state.user.email || "").toLowerCase());
@@ -1688,8 +1912,10 @@
       const t = UI[state.lang];
       document.getElementById("navHomeText").textContent = t.navHome;
       document.getElementById("navSpecText").textContent = t.navSpec;
+      document.getElementById("navNetText").textContent = t.navNet;
       document.getElementById("navHomeBtn").classList.toggle("active", state.view === "home");
       document.getElementById("navSpecBtn").classList.toggle("active", state.view === "spec");
+      document.getElementById("navNetBtn").classList.toggle("active", state.view === "network");
       document.getElementById("sidebarLabel").textContent = t.sidebarLabel;
 
       const tree = document.getElementById("folderTree");
@@ -1869,6 +2095,265 @@
       `;
     }
 
+
+    function getMemberStageStatus(memberId, stageIdx) {
+      const key = `${memberId}_stage_${stageIdx}`;
+      return savedStatuses[key] || (stageIdx === 0 ? "in_progress" : "pending");
+    }
+
+    function getMemberProgress(memberId) {
+      let done = 0;
+      for (let i = 0; i < 5; i++) {
+        if (getMemberStageStatus(memberId, i) === "done") done++;
+      }
+      return done;
+    }
+
+    function getNodeLabel(node) {
+      if (node.type === "gate" && state.lang === "en" && node.labelEn) return node.labelEn;
+      return node.label;
+    }
+
+    function renderNetworkView() {
+      const t = UI[state.lang];
+      const root = document.getElementById("root");
+      const selId = state.netSelected;
+      const stageF = state.netStageFilter; // 0 = all, 1..4 = specific milestone
+
+      const nodeMap = {};
+      NET_NODES.forEach(n => { nodeMap[n.id] = n; });
+
+      // Filter edges by stage if active
+      const visibleEdges = NET_EDGES.filter(e => stageF === 0 || e.stageIdx === stageF);
+
+      // Build SVG defs for colored arrowheads
+      const markerColors = [
+        ["01", DEPT_COLORS["01"]],
+        ["02", DEPT_COLORS["02"]],
+        ["03", DEPT_COLORS["03"]],
+        ["04", DEPT_COLORS["04"]],
+        ["MS", DEPT_COLORS["MS"]],
+        ["DIM", "rgba(255,255,255,0.22)"]
+      ];
+      const defsHtml = markerColors.map(([k, col]) => `
+        <marker id="arr_${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${col}" />
+        </marker>
+      `).join("");
+
+      // Layer column headers
+      const layerXs = [105, 325, 555, 785, 1015];
+      const layersHtml = t.netLayers.map((lbl, idx) => `
+        <text x="${layerXs[idx]}" y="22" text-anchor="middle" fill="rgba(255,255,255,0.34)" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">${lbl}</text>
+      `).join("");
+
+      // Edges SVG
+      const edgesHtml = visibleEdges.map((e) => {
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        const st = getMemberStageStatus(e.from, e.stageIdx);
+        const deptColor = DEPT_COLORS[a.dept] || "#ffffff";
+        const isConnected = !selId || e.from === selId || e.to === selId;
+
+        const wA = a.type === "gate" ? 56 : 74;
+        const wB = b.type === "gate" ? 56 : 74;
+        let x1, y1, x2, y2, d;
+
+        if (a.x < b.x) {
+          x1 = a.x + wA; y1 = a.y;
+          x2 = b.x - wB - 4; y2 = b.y;
+          const dx = Math.max(44, (x2 - x1) * 0.48);
+          d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+        } else if (a.x > b.x) {
+          // Feedback edge (e.g. pasa -> 0s1): arc smoothly below
+          x1 = a.x - wA; y1 = a.y + 16;
+          x2 = b.x + wB + 4; y2 = b.y + 20;
+          const midX = (x1 + x2) / 2;
+          const bowY = Math.max(y1, y2) + 54;
+          d = `M ${x1} ${y1} Q ${midX} ${bowY}, ${x2} ${y2}`;
+        } else {
+          // Same column vertical handoff (e.g. feo <-> toad)
+          const goingDown = a.y < b.y;
+          const offsetX = goingDown ? -22 : 22;
+          x1 = a.x + offsetX; y1 = goingDown ? a.y + 30 : a.y - 30;
+          x2 = b.x + offsetX; y2 = goingDown ? b.y - 34 : b.y + 34;
+          const bowX = x1 + (goingDown ? -38 : 38);
+          const midY = (y1 + y2) / 2;
+          d = `M ${x1} ${y1} Q ${bowX} ${midY}, ${x2} ${y2}`;
+        }
+
+        const strokeColor = isConnected ? (st === "pending" && !selId ? "rgba(255,255,255,0.22)" : deptColor) : "rgba(255,255,255,0.07)";
+        const markerKey = isConnected ? (st === "pending" && !selId ? "DIM" : a.dept) : "DIM";
+        const strokeWidth = isConnected ? (selId ? 2.2 : (st === "done" ? 2.0 : st === "in_progress" ? 1.8 : 1.1)) : 1;
+        const dash = st === "done" ? "" : (st === "in_progress" ? "7 5" : "3 5");
+        const opacity = isConnected ? (st === "pending" && selId ? 0.65 : 0.95) : 0.25;
+        const flowCls = (st === "in_progress" && isConnected) ? "flowing" : "";
+
+        return `<path class="net-edge ${flowCls}" d="${d}" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="${opacity}" marker-end="url(#arr_${markerKey})" />`;
+      }).join("");
+
+      // Nodes SVG
+      const nodesHtml = NET_NODES.map(n => {
+        const col = DEPT_COLORS[n.dept];
+        const isSel = selId === n.id;
+        const isNeighbor = !selId || isSel || visibleEdges.some(e => (e.from === selId && e.to === n.id) || (e.to === selId && e.from === n.id));
+        const op = isNeighbor ? 1 : 0.28;
+
+        if (n.type === "gate") {
+          const w = 112, h = 50;
+          const x = n.x - w / 2, y = n.y - h / 2;
+          return `
+            <g class="net-node" data-nid="${n.id}" opacity="${op}">
+              <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" fill="#000000" stroke="${isSel ? "#ffffff" : "rgba(255,255,255,0.45)"}" stroke-width="${isSel ? 2.2 : 1.1}" />
+              <text x="${n.x}" y="${n.y - 3}" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1">${getNodeLabel(n)}</text>
+              <text x="${n.x}" y="${n.y + 13}" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="9.5">${n.sub[state.lang]}</text>
+            </g>
+          `;
+        }
+
+        const w = 148, h = 60;
+        const x = n.x - w / 2, y = n.y - h / 2;
+        const doneCount = getMemberProgress(n.id);
+        const progW = Math.round(((w - 20) * doneCount) / 5);
+        return `
+          <g class="net-node" data-nid="${n.id}" opacity="${op}">
+            <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" fill="#000000" stroke="${isSel ? col : "rgba(255,255,255,0.38)"}" stroke-width="${isSel ? 2.4 : 1.1}" />
+            <rect x="${x}" y="${y}" width="4" height="${h}" fill="${col}" />
+            <text x="${x + 14}" y="${y + 22}" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">${n.label}</text>
+            <text x="${x + w - 10}" y="${y + 21}" text-anchor="end" fill="${col}" font-family="ui-monospace, monospace" font-size="10" font-weight="700">${doneCount}/5</text>
+            <text x="${x + 14}" y="${y + 38}" fill="rgba(255,255,255,0.58)" font-family="ui-monospace, monospace" font-size="9.5">${n.sub[state.lang]}</text>
+            <rect x="${x + 14}" y="${y + 47}" width="${w - 24}" height="3" fill="rgba(255,255,255,0.12)" />
+            <rect x="${x + 14}" y="${y + 47}" width="${progW}" height="3" fill="${col}" />
+          </g>
+        `;
+      }).join("");
+
+      // Stage filter bar
+      const stageBarHtml = t.netStages.map((lbl, idx) => `
+        <button class="filter-chip ${stageF === idx ? "active" : ""}" data-sf="${idx}">${lbl}</button>
+      `).join("");
+
+      // Inspector content for selected node (default to logged-in user if member, else 0s1)
+      const activeNode = nodeMap[selId] || nodeMap["0s1"];
+      const activeCol = DEPT_COLORS[activeNode.dept];
+      const incoming = visibleEdges.filter(e => e.to === activeNode.id);
+      const outgoing = visibleEdges.filter(e => e.from === activeNode.id);
+
+      const renderDepList = (list, dir) => {
+        if (!list.length) return `<div class="dep-empty">${dir === "in" ? t.netNoIn : t.netNoOut}</div>`;
+        return `<ul class="dep-list">` + list.map(e => {
+          const peer = nodeMap[dir === "in" ? e.from : e.to];
+          const srcNode = nodeMap[e.from];
+          const col = DEPT_COLORS[srcNode.dept];
+          const st = getMemberStageStatus(e.from, e.stageIdx);
+          const stLbl = t.statusLabels[st];
+          return `
+            <li class="dep-item" style="border-left: 2px solid ${col};">
+              <div class="dep-top">
+                <span class="dep-peer"><span class="dept-dot" style="background:${col};"></span>${getNodeLabel(peer)}</span>
+                <span class="status-pill ${st}" style="cursor:default;">${stLbl}</span>
+              </div>
+              <div class="dep-desc">${e[state.lang]}</div>
+            </li>
+          `;
+        }).join("") + `</ul>`;
+      };
+
+      const isMemberNode = activeNode.type === "member";
+      const doneCnt = isMemberNode ? getMemberProgress(activeNode.id) : null;
+
+      root.innerHTML = `
+        <section class="cal-header">
+          <div class="cal-title-group">
+            <h1>${t.netTitle}</h1>
+            <p>${t.netSub}</p>
+          </div>
+          ${selId ? `<button class="btn-sm" id="netClearBtn">${t.netShowAll}</button>` : ""}
+        </section>
+
+        <div class="net-toolbar">
+          <div class="filter-bar" style="margin-bottom:0;">${stageBarHtml}</div>
+          <div class="net-legend">
+            <span class="net-leg-item"><span class="leg-line"></span>${t.netLegDone}</span>
+            <span class="net-leg-item"><span class="leg-line active"></span>${t.netLegAct}</span>
+            <span class="net-leg-item"><span class="leg-line pending"></span>${t.netLegPend}</span>
+          </div>
+        </div>
+
+        <div class="net-canvas-box">
+          <svg class="net-svg" viewBox="0 0 1120 470" role="img" aria-label="HuRV Neural Dependency Map">
+            <defs>${defsHtml}</defs>
+            ${layersHtml}
+            ${edgesHtml}
+            ${nodesHtml}
+          </svg>
+        </div>
+
+        <section class="net-inspector">
+          <div class="box">
+            <div class="block-head">${t.netInHead}</div>
+            ${renderDepList(incoming, "in")}
+          </div>
+
+          <div class="box strong net-center-box" style="border-top: 3px solid ${activeCol};">
+            <div>
+              <div class="block-head">${t.netSelHead}</div>
+              <div class="net-sel-title" style="color:${activeCol};">${getNodeLabel(activeNode)}</div>
+              <div class="net-sel-sub">${activeNode.sub[state.lang]}</div>
+              ${isMemberNode ? `
+                <div class="net-sel-sub" style="margin-top:10px; color:#fff;">${doneCnt} / 5 ${t.statusLabels.done}</div>
+                <div class="net-prog-bar"><div class="net-prog-fill" style="width:${(doneCnt/5)*100}%; background:${activeCol};"></div></div>
+              ` : ""}
+            </div>
+            ${isMemberNode ? `<button class="btn-sm" id="netOpenProfBtn" data-mid="${activeNode.id}">${t.netOpenProfile}</button>` : ""}
+          </div>
+
+          <div class="box">
+            <div class="block-head">${t.netOutHead}</div>
+            ${renderDepList(outgoing, "out")}
+          </div>
+        </section>
+      `;
+
+      root.querySelectorAll(".net-node").forEach(g => {
+        g.onclick = () => {
+          const nid = g.dataset.nid;
+          state.netSelected = (state.netSelected === nid) ? null : nid;
+          renderNetworkView();
+        };
+      });
+
+      root.querySelectorAll("[data-sf]").forEach(btn => {
+        btn.onclick = () => {
+          state.netStageFilter = Number(btn.dataset.sf);
+          renderNetworkView();
+        };
+      });
+
+      const clearBtn = document.getElementById("netClearBtn");
+      if (clearBtn) {
+        clearBtn.onclick = () => {
+          state.netSelected = null;
+          renderNetworkView();
+        };
+      }
+
+      const openProfBtn = document.getElementById("netOpenProfBtn");
+      if (openProfBtn) {
+        openProfBtn.onclick = () => {
+          const mid = openProfBtn.dataset.mid;
+          const found = findMember(mid);
+          if (found) {
+            state.view = "member";
+            state.openFolder = found.dept.code;
+            state.activeMemberId = mid;
+            renderSidebar();
+            renderMain();
+          }
+        };
+      }
+    }
+
     function renderHomeCalendar() {
       const t = UI[state.lang];
       const root = document.getElementById("root");
@@ -2045,6 +2530,7 @@
     function renderMain() {
       if (state.view === "home") renderHomeCalendar();
       else if (state.view === "spec") renderSpecView();
+      else if (state.view === "network") renderNetworkView();
       else renderMemberView();
     }
 
@@ -2063,6 +2549,17 @@
 
     document.getElementById("navSpecBtn").onclick = () => {
       state.view = "spec";
+      renderSidebar();
+      renderMain();
+      if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
+    };
+
+    document.getElementById("navNetBtn").onclick = () => {
+      state.view = "network";
+      if (!state.netSelected && state.user) {
+        const h = (state.user.email || "").split("@")[0].toLowerCase();
+        if (NET_NODES.some(n => n.id === h)) state.netSelected = h;
+      }
       renderSidebar();
       renderMain();
       if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
