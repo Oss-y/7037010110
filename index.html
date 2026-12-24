@@ -700,7 +700,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
       <button class="nav-item" id="navHomeBtn"><span id="navHomeText">ANA EKRAN // TAKVİM</span><span>⌂</span></button>
-      <button class="nav-item" id="navSpecBtn"><span id="navSpecText">00 // ŞARTNAME ÖZETİ</span><span>§</span></button>
+      <button class="nav-item" id="navSpecBtn"><span id="navSpecText">ŞARTNAME ÖZETİ</span><span>§</span></button>
       <div class="sidebar-label" id="sidebarLabel">DEPARTMANLAR</div>
       <div id="folderTree"></div>
     </div>
@@ -719,7 +719,7 @@
     const UI = {
       tr: {
         navHome: "ANA EKRAN // TAKVİM",
-        navSpec: "00 // ŞARTNAME ÖZETİ",
+        navSpec: "ŞARTNAME ÖZETİ",
         sidebarLabel: "DEPARTMANLAR",
         quickLinksTitle: "HIZLI LİNKLER",
         tasksHead: "01 / GÖREVLERİN",
@@ -739,12 +739,12 @@
         addTaskPlaceholder: "Yeni görev / not yaz...",
         addBtn: "EKLE",
         daysUnit: "GÜN",
-        specTitle: "00 // TEKNOFEST 2027 İDA Şartname Özeti (V1.0)",
-        specSub: "Tüm ekibin ortak uyması gereken 6 sert kural — hızlı referans"
+        specTitle: "Şartname Özeti // TEKNOFEST 2027 İDA (V1.0)",
+        specSub: "Yasaklar, elenme tuzakları, ceza puanları ve tüm kritik şartname limitleri"
       },
       en: {
         navHome: "HOME // CALENDAR",
-        navSpec: "00 // SPEC SUMMARY",
+        navSpec: "SPEC SUMMARY",
         sidebarLabel: "DEPARTMENTS",
         quickLinksTitle: "QUICK LINKS",
         tasksHead: "01 / YOUR RESPONSIBILITIES",
@@ -764,8 +764,8 @@
         addTaskPlaceholder: "Add new task / note...",
         addBtn: "ADD",
         daysUnit: "DAYS",
-        specTitle: "00 // TEKNOFEST 2027 USV Spec Summary (V1.0)",
-        specSub: "6 hard competition rules shared across all departments — quick reference"
+        specTitle: "Spec Summary // TEKNOFEST 2027 USV (V1.0)",
+        specSub: "Prohibitions, elimination traps, penalties & hard competition limits"
       }
     };
 
@@ -778,109 +778,193 @@
 
     const COUNTDOWN_TARGETS = [
       { date: "2027-01-10", tr: "Başvuru (Resmi)", en: "Application (Official)", subTr: "10 Oca 2027", subEn: "10 Jan 2027" },
-      { date: "2027-01-22", tr: "TYR İç Teslim", en: "TQR Internal", subTr: "Resmi: 05 Şub", subEn: "Official: 05 Feb" },
-      { date: "2027-03-12", tr: "KTR + Sim İç Teslim", en: "CDR + Sim Internal", subTr: "Resmi: 26 Mar", subEn: "Official: 26 Mar" },
-      { date: "2027-05-17", tr: "Video İç Teslim", en: "Demo Internal", subTr: "Resmi: 31 May", subEn: "Official: 31 May" }
+      { date: "2027-01-22", tr: "TYR · Teknik Yeterlilik (İç)", en: "TQR · Tech. Qualification (Int.)", subTr: "Resmi: 05 Şub", subEn: "Official: 05 Feb" },
+      { date: "2027-03-12", tr: "KTR · Kritik Tasarım + Sim (İç)", en: "CDR · Critical Design + Sim (Int.)", subTr: "Resmi: 26 Mar", subEn: "Official: 26 Mar" },
+      { date: "2027-05-17", tr: "Yetkinlik Videosu (İç)", en: "Autonomy Demo Video (Int.)", subTr: "Resmi: 31 May", subEn: "Official: 31 May" }
     ];
 
     const SPEC_CARDS = {
       tr: [
         {
-          head: "01 / Boyut, Ağırlık & Deniz",
+          head: "01 / Boyut, Ağırlık & Deniz Koşulları",
+          critical: false,
           items: [
-            ["Minimum Boyut", "Gövde ölçüleri 75 × 75 × 30 cm'den küçük olamaz."],
-            ["Maksimum Boyut", "Mast dâhil tüm bileşenler 150 × 200 × 200 cm."],
-            ["Ağırlık & Deniz", "Tüm faydalı yükler dâhil < 50 kg; Sea State 2 ve yağmurda çalışma."]
+            ["Minimum Boyut", "Gövde 75 × 75 × 30 cm'den küçük olamaz (aksi halde yarışmaya alınmaz)."],
+            ["Maksimum Boyut", "Mast dâhil tüm bileşenler en fazla 150 × 200 × 200 cm; ağırlık < 50 kg."],
+            ["Deniz & Yağmur", "Sea State 2 (dâhil) ve yağmur altında kesintisiz çalışma; sensör koruması zorunlu."],
+            ["Motor & İHA", "İçten yanmalı motor YASAK. Opsiyonel İHA < 5 kg; sırası gelmeden uçuş YASAK."]
           ]
         },
         {
-          head: "02 / Frekans & RF Kuralları",
+          head: "02 / Yasaklı RF Bantları & Haberleşme",
+          critical: true,
           items: [
-            ["Yasak Bantlar", "2,4–2,8 GHz, 5,15–5,85 GHz ve 4G/LTE kesinlikle YASAK."],
-            ["Wi-Fi & Görüntü", "Tüm gömülü PC/laptop Wi-Fi kapalı; kıyıya görüntü aktarımı YASAK."],
-            ["Seçilebilir Kanal", "Telemetri & RC seçilebilir kanallı olacak (Jüri kanal atar)."]
+            ["Yasak Bantlar (-55)", "2,4–2,8 GHz, 5,15–5,85 GHz ve 4G/LTE (İDA, YKİ, RC, RTK-GPS dâhil) YASAK."],
+            ["Wi-Fi & Görüntü", "Tüm gömülü PC/laptop dahili Wi-Fi'ı kapalı; kıyıya görüntü/FPV aktarımı YASAK."],
+            ["Araç Üzeri İşleme", "Tüm otonomi, görüntü işleme ve sensör yazılımları yalnızca İDA üzerinde çalışır."],
+            ["Aktif Yarış (-150)", "Seçilebilir kanal zorunlu. Başka takım yarışırken RF açmak -150 puan ceza."]
           ]
         },
         {
-          head: "03 / Güvenlik & Güç Kesme",
+          head: "03 / Güvenlik, Güç Kesici & Mekanik",
+          critical: true,
           items: [
-            ["Çift Kill-Switch", "Gövde üstü kırmızı fiziksel anahtar + uzaktan güç kesme zorunlu."],
-            ["Sinyal Yetmez", "Motor ve aktüatör gücü elektriksel olarak tamamen kesilmelidir."],
-            ["Mekanik Güvenlik", "Pervane nozul/el koruması, keskin köşesiz gövde, en az 1 çeki noktası."]
+            ["Çift Güç Kesici", "Gövde üstü kırmızı fiziksel anahtar + YKİ/RC uzaktan güç kesme zorunlu."],
+            ["Sinyal Kesmek Yetmez", "Sadece PWM/sinyal kesilmesi geçersiz; motor ve aktüatör gücü tamamen kesilmeli."],
+            ["Mekanik & Batarya", "Pervane nozul/el koruma kafesi, keskin köşesiz gövde, ≥1 çeki noktası, su geçirmez batarya."],
+            ["Zorunlu İşaretleme", "İskele, sancak, kıçta ≥%50 boyutta HuRV + temsil edilen tüm üniversite adları."]
           ]
         },
         {
-          head: "04 / Şamandıralar & Parkurlar",
+          head: "04 / Takım, Uygunluk & Saha Kuralları",
+          critical: false,
           items: [
-            ["Sınır / Engel", "Armut tipi Ø30×50 cm — Kırmızı (RAL 3020) / Sarı (RAL 1026)."],
-            ["Hedef (Parkur-3)", "Ø640×950 mm — RAL 9005 (Siyah), RAL 2004 (Turuncu), RAL 6037 (Yeşil)."],
-            ["Ödül Şartı", "Parkur-1 (80) ve Parkur-2 (120) tamamlanmadan sıralamaya girilemez."]
+            ["Öğrenci Şartı", "T3 KYS üyeleri aktif yükseköğretim öğrencisi olmalı (ıslak imzalı belge; mezun kaydedilemez)."],
+            ["Kadro Kilidi", "3–15 üye, maks 1 danışman. Üye ekleme/çıkarma ve kaptan değişikliği son gün 26.03.2027."],
+            ["6 Kişi & Çadır Kuralı", "Alana maks 6 kişi (4 suya indirme + 2 kapalı çadır). İki grup birbiriyle iletişim KURAMAZ."],
+            ["İntikal & İtiraz", "Çağrıdan sonra 3 dk içinde teknik kontrole gelinmezse -5 puan. En fazla 2 itiraz hakkı."]
           ]
         },
         {
-          head: "05 / Rapor & Video Sınırları",
+          head: "05 / Rapor & Video Elenme Tuzakları",
+          critical: true,
           items: [
-            ["KTR (26.03)", "Kesin maks 30 sayfa (kapak/kaynakça dâhil) + 1–2 dk simülasyon videosu."],
-            ["Yetkinlik (31.05)", "YouTube Liste Dışı, 2–5 dk, ≥720p, kesintisiz tek çekim, 3 bölmeli ekran."],
-            ["İşaretleme", "İskele, sancak, kıçta ≥%50 boyutta HuRV + tüm üniversite adları."]
+            ["TYR (05.02 · 17:00)", "Teknik Yeterlilik Raporu yüklemeyen ön elemede elenir; maddi destek için zorunlu."],
+            ["KTR (26.03 · 17:00)", "Kritik Tasarım Raporu kapak/kaynakça dâhil KESİN maks 30 sayfa (aşarsa değerlendirilmez) + 1–2 dk simülasyon videosu."],
+            ["Yetkinlik (31.05 · 17:00)", "Sadece YouTube (Liste Dışı), 2–5 dk, ≥720p, kesintisiz tek çekim, 3 bölmeli ekran."],
+            ["Video Elenme Sebebi", "Link bozuksa, başka platformdaysa veya kapak açıp sıfır su + güç kesme yoksa ELENME."]
           ]
         },
         {
-          head: "06 / USB Veri & Ceza Puanları",
+          head: "06 / Görev Akışı & Komut Yasakları",
+          critical: true,
           items: [
-            ["20 dk USB Teslimi", "3 dosya (≥1 Hz): .mp4 kamera (box'lı), .mp4 telemetri, yerel harita."],
-            ["Ağır RF Cezaları", "Başka takım yarışırken RF açma -150 puan; yasak frekans -55 puan."],
-            ["Diğer Cezalar", "Eksik veri dosyası -5, 3 dk geç intikal -5, deniz kirliliği -20 puan."]
+            ["Jüri USB Yükleme", "Koordinatlar (dd.ddddddd) jüri USB'si ile verilir; yükleme sırasında kod çalıştırılamaz."],
+            ["Kablolu Başlatma Yok", "Görev/hareket başlatma komutu yalnızca kablosuz verilir; kablolu başlatma YASAK."],
+            ["Müdahale Yasağı (-50)", "İDA harekete geçtikten sonra acil durdurma hariç YKİ/RC komutu YASAK (diskalifiye riski)."],
+            ["Atölye RF Yasağı", "Atölye çadırında test için dahi yasaklı bant veya aktif yarış sırasında RF açmak YASAK."]
+          ]
+        },
+        {
+          head: "07 / Şamandıralar, Parkurlar & Puanlama",
+          critical: false,
+          items: [
+            ["Parkur-1 (80 Puan)", "Kırmızı armut sınır şamandıraları (Ø30×50 cm, RAL 3020). Sabit şamandıra sayısına kod yazma."],
+            ["Parkur-2 (120 Puan)", "Sarı armut engel şamandıraları (Ø30×50 cm, RAL 1026). P1 ve P2 bitmeden ödül sıralaması yok."],
+            ["Parkur-3 (100 Puan)", "Hedefler Ø640×950 mm: RAL 9005 (Siyah), RAL 2004 (Turuncu), RAL 6037 (Yeşil). Yanlış temas 60→15→5→2→1."],
+            ["Süre & Geçiş", "KTR 15 puan · Parkur süresi 20 dk · Parkurlar arası geçiş tamamen otomatik."]
+          ]
+        },
+        {
+          head: "08 / 20 Dk Zorunlu USB Veri Teslimi",
+          critical: false,
+          items: [
+            ["Süre & USB", "İDA sudan çıktıktan sonra 20 dk içinde takımın KENDİ USB belleğiyle teslim (eksik dosya -5 puan)."],
+            ["Dosya 1 (Kamera)", "İşlenmiş .mp4 (≥1 Hz, zaman damgalı, bounding box + sınıf etiketli) + her sensöre ayrı .mp4."],
+            ["Dosya 2 (Telemetri)", "Zaman damgalı telemetri kaydı .mp4 (≥1 Hz)."],
+            ["Dosya 3 (Harita)", "Yerel / maliyet / engel haritası kaydı (≥1 Hz)."]
+          ]
+        },
+        {
+          head: "09 / Ceza Puanları & Diskalifiye Özeti",
+          critical: true,
+          items: [
+            ["-150 / -55 Puan", "Başka takım yarışırken RF açma -150; herhangi bir koşulda yasaklı RF bandı -55 puan."],
+            ["-50 Puan / Diskalifiye", "Görev, komut, görüntü aktarımı veya parkur kuralı ihlali (Jüri diskalifiye edebilir)."],
+            ["-20 / -10 / -5 Puan", "Deniz kirliliği -20; pas hakkı -10 (maks 1); eksik USB dosyası -5; 3 dk geç intikal -5."],
+            ["Etik İhlal", "Jüri takdirinde ceza puanı + En İyi Takım Ruhu ödülü adaylığından çıkarma."]
           ]
         }
       ],
       en: [
         {
-          head: "01 / Dimensions, Weight & Sea",
+          head: "01 / Dimensions, Weight & Sea State",
+          critical: false,
           items: [
-            ["Minimum Size", "Hull dimensions must not be smaller than 75 × 75 × 30 cm."],
-            ["Maximum Size", "Overall envelope incl. mast must not exceed 150 × 200 × 200 cm."],
-            ["Weight & Sea", "< 50 kg incl. all payloads; Sea State 2 (inclusive) and rain operation."]
+            ["Minimum Size", "Hull must not be smaller than 75 × 75 × 30 cm (otherwise ineligible to compete)."],
+            ["Maximum Size", "Overall envelope incl. mast ≤ 150 × 200 × 200 cm; weight < 50 kg incl. payloads."],
+            ["Sea & Rain", "Must operate in Sea State 2 (inclusive) and rain; sensor weatherproofing is mandatory."],
+            ["Engine & UAV", "Internal combustion engines BANNED. Optional UAV < 5 kg; flying out of turn BANNED."]
           ]
         },
         {
-          head: "02 / Frequency & RF Rules",
+          head: "02 / Prohibited RF Bands & Comms",
+          critical: true,
           items: [
-            ["Prohibited Bands", "2.4–2.8 GHz, 5.15–5.85 GHz, and 4G/LTE cellular are strictly BANNED."],
-            ["Wi-Fi & Video", "All onboard/laptop Wi-Fi disabled; zero image/video transfer to shore."],
-            ["Selectable Channel", "Telemetry & RC modules must support selectable channels (jury assigned)."]
+            ["Banned Bands (-55)", "2.4–2.8 GHz, 5.15–5.85 GHz & 4G/LTE BANNED across all systems (USV, GCS, RC, RTK-GPS)."],
+            ["Wi-Fi & Video", "All onboard/laptop internal Wi-Fi disabled; zero image/video/FPV transmission to shore."],
+            ["Onboard Compute", "All autonomy, computer vision, and sensor processing must run strictly onboard the USV."],
+            ["Active Run (-150)", "Selectable frequency channels mandatory. Transmitting during another team's run = -150 pts."]
           ]
         },
         {
-          head: "03 / Safety & Power Cut-Off",
+          head: "03 / Safety, Kill-Switch & Mechanics",
+          critical: true,
           items: [
-            ["Dual Kill-Switch", "Physical red on-board switch + remote cut-off via GCS or RC."],
-            ["True Power Cut", "Cutting PWM signal alone is insufficient—motor power must cut completely."],
-            ["Hull & Prop Safety", "Shrouded prop guards, rounded hull edges, at least 1 towing point."]
+            ["Dual Kill-Switch", "Physical red on-board switch + remote power cut-off via GCS or RC mandatory."],
+            ["True Power Cut", "Cutting PWM/signal alone is invalid—actual motor & actuator power must be severed."],
+            ["Hull & Battery", "Shrouded propeller guards, rounded hull edges, ≥1 towing point, watertight battery bay."],
+            ["Mandatory Markings", "HuRV on port, starboard & stern (≥50% hull size) + all represented university names."]
           ]
         },
         {
-          head: "04 / Buoys & Courses",
+          head: "04 / Team, Eligibility & Field Rules",
+          critical: false,
           items: [
-            ["Boundary / Obstacle", "Pear-shaped Ø30×50 cm — Red (RAL 3020) / Yellow (RAL 1026)."],
-            ["Targets (Course-3)", "Ø640×950 mm — RAL 9005 (Black), RAL 2004 (Orange), RAL 6037 (Green)."],
-            ["Ranking Rule", "Completing Course-1 (80 pts) & Course-2 (120 pts) is mandatory for awards."]
+            ["Student Rule", "Official T3 KYS members must be active higher-ed students (wet-signed proof; no graduates)."],
+            ["Roster Lock", "3–15 members, max 1 advisor. Final deadline for roster or captain changes: 26.03.2027."],
+            ["6-Member & Tent Rule", "Max 6 in area (4 deploy USV + 2 in blind tent). Zero communication allowed between groups."],
+            ["Arrival & Objections", ">3 min late to technical inspection = -5 pts. Maximum 2 official objections per team."]
           ]
         },
         {
-          head: "05 / Report & Video Caps",
+          head: "05 / Report & Video Elimination Traps",
+          critical: true,
           items: [
-            ["CDR (26 Mar)", "Hard max 30 pages (incl. cover & refs) + 1–2 min simulation video."],
-            ["Demo Video (31 May)", "YouTube Unlisted, 2–5 min, ≥720p, uninterrupted 3-pane split screen."],
-            ["Markings", "HuRV on port, starboard & stern (≥50% hull size) + all university names."]
+            ["TQR (05 Feb · 17:00)", "Technical Qualification Report mandatory to pass pre-elimination & request financial support."],
+            ["CDR (26 Mar · 17:00)", "Critical Design Report HARD MAX 30 pages (incl. cover & refs — exceeding = NOT evaluated) + 1–2 min sim video."],
+            ["Demo (31 May · 17:00)", "YouTube Unlisted ONLY, 2–5 min, ≥720p, uninterrupted single take, 3-pane split screen."],
+            ["Instant Elimination", "Broken link, non-YouTube host, or missing hull-open dry check & kill-switch test = ELIMINATED."]
           ]
         },
         {
-          head: "06 / USB Logs & Penalties",
+          head: "06 / Mission Flow & Command Bans",
+          critical: true,
           items: [
-            ["20-Min USB Handover", "3 files (≥1 Hz): .mp4 camera (boxes), .mp4 telemetry, local/cost map."],
-            ["Heavy RF Penalties", "Transmitting during another team's run -150 pts; banned band -55 pts."],
-            ["Other Penalties", "Missing log file -5 pts, >3 min late arrival -5 pts, sea pollution -20 pts."]
+            ["Jury USB Upload", "Mission coordinates (dd.ddddddd) via jury USB; no code execution during upload stage."],
+            ["No Wired Start", "Mission/motion start command must be wireless only; wired start is BANNED."],
+            ["No Intervention (-50)", "Once moving, zero GCS/RC commands allowed except emergency cut-off (-50 pts / DQ risk)."],
+            ["Workshop RF Ban", "Using banned bands in workshop tent or powering RF during an active run is BANNED."]
+          ]
+        },
+        {
+          head: "07 / Buoys, Courses & Scoring",
+          critical: false,
+          items: [
+            ["Course-1 (80 pts)", "Red pear boundary buoys (Ø30×50 cm, RAL 3020). Never hardcode a fixed buoy count."],
+            ["Course-2 (120 pts)", "Yellow pear obstacle buoys (Ø30×50 cm, RAL 1026). Completing C1 & C2 mandatory for awards."],
+            ["Course-3 (100 pts)", "Targets Ø640×950 mm: RAL 9005 (Black), RAL 2004 (Orange), RAL 6037 (Green). Wrong hit drops 60→15→5→2→1."],
+            ["Duration & Flow", "CDR = 15 pts · 20-min run limit · Automatic transitions between courses."]
+          ]
+        },
+        {
+          head: "08 / Mandatory 20-Min USB Logs",
+          critical: false,
+          items: [
+            ["Window & Drive", "Submit on team's OWN USB within 20 min of USV retrieval (-5 pts per missing file)."],
+            ["File 1 (Camera)", "Processed .mp4 (≥1 Hz, timestamped, bounding boxes + class labels) + separate .mp4 per sensor."],
+            ["File 2 (Telemetry)", "Timestamped telemetry .mp4 (≥1 Hz)."],
+            ["File 3 (Map)", "Local / cost / obstacle map log (≥1 Hz)."]
+          ]
+        },
+        {
+          head: "09 / Penalties & Disqualification",
+          critical: true,
+          items: [
+            ["-150 / -55 pts", "Transmitting while another team competes (-150); using a prohibited RF band (-55)."],
+            ["-50 pts / DQ", "Mission, command, transmission, or course rule violation (Jury may disqualify)."],
+            ["-20 / -10 / -5 pts", "Sea pollution (-20); skip right (-10, max 1); missing USB file (-5); >3 min late (-5)."],
+            ["Unethical Conduct", "Jury-set penalty + disqualification from Best Team Spirit award nomination."]
           ]
         }
       ]
@@ -936,15 +1020,15 @@
             roadmap: {
               tr: [
                 ["Başvuru", "Aralık Sonu", "10.01", "HuRV-1 gövde tipi ve ana boyut zarfının dondurulması; T3 KYS kaydı."],
-                ["TYR", "Ocak 3. Hafta", "05.02", "Gövde formu, hidrostatik, ağırlık bütçesi, itki seçimi ve mekanik yerleşim."],
-                ["KTR", "Mart Başı", "26.03", "Kesin CAD, CFD/stabilite doğrulaması, üretim planı ve kilitli 3B model."],
+                ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: gövde formu, hidrostatik, ağırlık bütçesi, itki ve mekanik yerleşim."],
+                ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin CAD, CFD/stabilite doğrulaması, üretim planı ve kilitli 3B model."],
                 ["Video", "Mayıs Ortası", "31.05", "Üretilmiş HuRV-1 su testi; kapak açılışında sıfır su girişi kanıtı."],
                 ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (itki testi), 15 dk sunum ve 3 parkurda saha yönetimi."]
               ],
               en: [
                 ["Apply", "Late Dec", "10 Jan", "Freeze HuRV-1 hull type and main dimension envelope; T3 KYS registration."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Hull geometry, hydrostatics, weight budget, propulsion & mechanical layout."],
-                ["CDR", "Early March", "26 Mar", "Final CAD, CFD/stability verification, build plan & locked 3D model."],
+                ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: hull form, hydrostatics, weight budget, propulsion & layout."],
+                ["CDR", "Early March", "26 Mar", "Critical Design Report: final CAD, CFD/stability verification, build plan & locked 3D model."],
                 ["Video", "Mid May", "31 May", "Water trials of fabricated HuRV-1; proof of zero water ingress on camera."],
                 ["Finals", "July 2027", "Jul 27", "Technical inspection (propulsion test), 15-min presentation & field lead."]
               ]
@@ -985,11 +1069,11 @@
       { id: "e1", date: "2026-12-28", tag: "0s1", official: false, tr: "HuRV-1 ana boyut & gövde tipi kilidi", en: "Lock HuRV-1 hull type & dimensions" },
       { id: "e2", date: "2026-12-30", tag: "Zeros", official: false, tr: "T3 KYS takım kaydı & belgeler", en: "T3 KYS registration & certificates" },
       { id: "e3", date: "2027-01-10", tag: "Tümü", official: true, tr: "RESMİ: Yarışma Başvuru Son Günü", en: "OFFICIAL: Application Deadline" },
-      { id: "e4", date: "2027-01-22", tag: "Tümü", official: false, tr: "İç Teslim: TYR Bölümleri (-2 hafta)", en: "Internal: TQR Sections (-2 weeks)" },
-      { id: "e5", date: "2027-02-05", tag: "Tümü", official: true, tr: "RESMİ: TYR Teslimi (17:00)", en: "OFFICIAL: TQR Submission (17:00)" },
+      { id: "e4", date: "2027-01-22", tag: "Tümü", official: false, tr: "İç Teslim: TYR — Teknik Yeterlilik Raporu (-2 hf)", en: "Internal: TQR — Technical Qualification Report (-2w)" },
+      { id: "e5", date: "2027-02-05", tag: "Tümü", official: true, tr: "RESMİ: TYR — Teknik Yeterlilik Raporu (17:00)", en: "OFFICIAL: TQR — Technical Qualification Report (17:00)" },
       { id: "e5b", date: "2027-02-15", tag: "Tümü", official: true, tr: "RESMİ: TYR Sonuç İlanı", en: "OFFICIAL: TQR Results Announced" },
-      { id: "e6", date: "2027-03-12", tag: "Feo", official: false, tr: "İç Teslim: KTR + Simülasyon Videosu", en: "Internal: CDR + Simulation Video" },
-      { id: "e7", date: "2027-03-26", tag: "Tümü", official: true, tr: "RESMİ: KTR + Sim Videosu (17:00)", en: "OFFICIAL: CDR + Sim Video (17:00)" },
+      { id: "e6", date: "2027-03-12", tag: "Feo", official: false, tr: "İç Teslim: KTR — Kritik Tasarım + Sim Videosu", en: "Internal: CDR — Critical Design + Sim Video" },
+      { id: "e7", date: "2027-03-26", tag: "Tümü", official: true, tr: "RESMİ: KTR — Kritik Tasarım + Sim Videosu (17:00)", en: "OFFICIAL: CDR — Critical Design + Sim Video (17:00)" },
       { id: "e7b", date: "2027-04-16", tag: "Tümü", official: true, tr: "RESMİ: KTR & Simülasyon Sonuçları", en: "OFFICIAL: CDR & Sim Results" },
       { id: "e8", date: "2027-05-17", tag: "Paşa", official: false, tr: "İç Teslim: Yetkinlik Videosu Çekimi", en: "Internal: Autonomy Demo Shoot" },
       { id: "e9", date: "2027-05-31", tag: "Tümü", official: true, tr: "RESMİ: Yetkinlik Videosu (17:00)", en: "OFFICIAL: Demo Video Deadline (17:00)" },
@@ -999,7 +1083,7 @@
 
     const savedStatuses = JSON.parse(localStorage.getItem("hurv_statuses") || "{}");
     const savedNotes = JSON.parse(localStorage.getItem("hurv_notes") || "{}");
-    let calendarEvents = JSON.parse(localStorage.getItem("hurv_cal_events") || "null") || DEFAULT_EVENTS;
+    let calendarEvents = JSON.parse(localStorage.getItem("hurv_cal_events_v2") || "null") || DEFAULT_EVENTS;
 
     let state = {
       lang: "tr",
@@ -1208,7 +1292,7 @@
       const cardsHtml = SPEC_CARDS[state.lang].map(c => {
         const lis = c.items.map(([k, v]) => `<li><span class="mark">—</span><span><strong>${k}:</strong> ${v}</span></li>`).join("");
         return `
-          <div class="box">
+          <div class="box ${c.critical ? "strong" : ""}">
             <div class="block-head">${c.head}</div>
             <ul class="list">${lis}</ul>
           </div>
@@ -1374,7 +1458,7 @@
       root.querySelectorAll(".cal-ev-del").forEach(btn => {
         btn.onclick = () => {
           calendarEvents = calendarEvents.filter(e => e.id !== btn.dataset.del);
-          localStorage.setItem("hurv_cal_events", JSON.stringify(calendarEvents));
+          localStorage.setItem("hurv_cal_events_v2", JSON.stringify(calendarEvents));
           renderHomeCalendar();
         };
       });
@@ -1385,7 +1469,7 @@
         const text = document.getElementById("evText").value.trim();
         if (!date || !text) return;
         calendarEvents.push({ id: "e_" + Date.now(), date, tag, official: false, tr: text, en: text });
-        localStorage.setItem("hurv_cal_events", JSON.stringify(calendarEvents));
+        localStorage.setItem("hurv_cal_events_v2", JSON.stringify(calendarEvents));
         const [y, m] = date.split("-").map(Number);
         state.calYear = y;
         state.calMonth = m - 1;
