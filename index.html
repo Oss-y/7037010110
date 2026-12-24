@@ -976,6 +976,71 @@
     @media (max-width: 960px) {
       .net-inspector { grid-template-columns: 1fr; }
     }
+
+    .ihop-box {
+      border: 1px solid var(--border);
+      background: #000000;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .ihop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ihop-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .ihop-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .ihop-toggle:hover { border-color: #ffffff; color: #ffffff; }
+    .ihop-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .ihop-intro {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .ihop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .ihop-col {
+      border-left: 2px solid var(--border-strong);
+      padding: 2px 0 2px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .ihop-col strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #ffffff;
+      margin-bottom: 3px;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 860px) {
+      .ihop-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body class="locked">
@@ -1098,7 +1163,16 @@
         netLegDone: "TAMAMLANDI",
         netLegAct: "DEVAM EDİYOR",
         netLegPend: "BEKLİYOR",
-        netLayers: ["01 · GÖVDE", "02 · YAPI & DONANIM", "03 · SİM & OTONOMİ", "04 · OPERASYON", "05 · TESLİMAT"]
+        netLayers: ["01 · GÖVDE", "02 · YAPI & DONANIM", "03 · SİM & OTONOMİ", "04 · OPERASYON", "05 · TESLİMAT"],
+        ihopTitle: "IHOP & PWBS // TERSANE İŞ AKIŞI MANTIĞI",
+        ihopHide: "GİZLE",
+        ihopShow: "GÖSTER",
+        ihopIntro: "Japon ve Çin tersanelerinde gemileri tıkanmadan inşa etmek için kullanılan Ön Donatımlı Paralel Blok (IHOP / PWBS) yöntemini HuRV-1'e uyguluyoruz: kimse diğerinin tamamen bitmesini beklemez, arayüzler erken kilitlenir ve bloklar teslimat kapılarında birleşir.",
+        ihopCols: [
+          ["BLOK 1 · GÖVDE & ARAYÜZ (0s1)", "Ana boyut zarfı ve su geçirmez bölme ölçülerini erken dondurur."],
+          ["BLOK 2 · ÖN DONATIM (Paşa & Toad)", "Gövde üretimini beklemeden RF, güç kesici, YKİ ve otonomiyi tezgâhta çalıştırır."],
+          ["BLOK 3 · DİJİTAL İKİZ & KAPILAR (Timo, Feo, Zeros)", "Render, simülasyon, sentetik veri ve raporları paralel üretip TYR/KTR/Video kapılarında birleştirir."]
+        ]
       },
       en: {
         navHome: "HOME // CALENDAR",
@@ -1148,7 +1222,16 @@
         netLegDone: "DONE",
         netLegAct: "ACTIVE",
         netLegPend: "PENDING",
-        netLayers: ["01 · HULL", "02 · CAD & HW", "03 · SIM & AI", "04 · OPS", "05 · GATES"]
+        netLayers: ["01 · HULL", "02 · CAD & HW", "03 · SIM & AI", "04 · OPS", "05 · GATES"],
+        ihopTitle: "IHOP & PWBS // SHIPYARD WORKFLOW LOGIC",
+        ihopHide: "HIDE",
+        ihopShow: "SHOW",
+        ihopIntro: "Adapted from Japanese & Chinese shipyard pre-outfitting (IHOP / PWBS): no department waits for another to finish from scratch—interfaces freeze early, parallel blocks build simultaneously, and everything merges at fixed competition gates.",
+        ihopCols: [
+          ["BLOCK 1 · HULL & INTERFACES (0s1)", "Freezes hull envelope and watertight bay dimensions early."],
+          ["BLOCK 2 · PRE-OUTFITTING (Paşa & Toad)", "Builds & tests RF, kill-switch, GCS, and autonomy on the bench before hull launch."],
+          ["BLOCK 3 · DIGITAL TWIN & GATES (Timo, Feo, Zeros)", "Produces renders, sim, synthetic data & reports in parallel to merge at TQR/CDR/Video gates."]
+        ]
       }
     };
 
@@ -1835,7 +1918,8 @@
       calFilter: "ALL",
       selectedDate: "2026-12-24",
       netSelected: null,
-      netStageFilter: 0
+      netStageFilter: 0,
+      ihopOpen: true
     };
 
     const isEditor = () => !!state.user && EDITOR_EMAILS.includes((state.user.email || "").toLowerCase());
@@ -2271,6 +2355,22 @@
           ${selId ? `<button class="btn-sm" id="netClearBtn">${t.netShowAll}</button>` : ""}
         </section>
 
+        <section class="ihop-box">
+          <div class="ihop-top">
+            <span class="ihop-title">${t.ihopTitle}</span>
+            <button class="ihop-toggle" id="ihopToggleBtn">${state.ihopOpen ? t.ihopHide : t.ihopShow}</button>
+          </div>
+          ${state.ihopOpen ? `
+          <div class="ihop-body">
+            <p class="ihop-intro">${t.ihopIntro}</p>
+            <div class="ihop-grid">
+              <div class="ihop-col" style="border-left-color:${DEPT_COLORS["01"]};"><strong>${t.ihopCols[0][0]}</strong>${t.ihopCols[0][1]}</div>
+              <div class="ihop-col" style="border-left-color:${DEPT_COLORS["02"]};"><strong>${t.ihopCols[1][0]}</strong>${t.ihopCols[1][1]}</div>
+              <div class="ihop-col" style="border-left-color:${DEPT_COLORS["03"]};"><strong>${t.ihopCols[2][0]}</strong>${t.ihopCols[2][1]}</div>
+            </div>
+          </div>` : ""}
+        </section>
+
         <div class="net-toolbar">
           <div class="filter-bar" style="margin-bottom:0;">${stageBarHtml}</div>
           <div class="net-legend">
@@ -2314,6 +2414,14 @@
           </div>
         </section>
       `;
+
+      const ihopBtn = document.getElementById("ihopToggleBtn");
+      if (ihopBtn) {
+        ihopBtn.onclick = () => {
+          state.ihopOpen = !state.ihopOpen;
+          renderNetworkView();
+        };
+      }
 
       root.querySelectorAll(".net-node").forEach(g => {
         g.onclick = () => {
