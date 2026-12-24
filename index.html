@@ -1,904 +1,721 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Team Group</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HuRV // 2027 Crew Portal</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #000000;
+      --panel: #0A0A0A;
+      --ink: #FFFFFF;
+      --muted: #999999;
+      --dim: #555555;
+      --line: #262626;
+      --line-strong: #FFFFFF;
+      --sidebar-w: 270px;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: #ffffff;
-      color: #000000;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 13.5px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
-      padding: 28px 36px 64px;
-      max-width: 1240px;
-      margin: 0 auto;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
-    header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1.5px solid #000000;
-      padding-bottom: 10px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .team-name-meta {
-      font-size: 13px;
-      color: #333333;
-    }
-
-    /* Toolbar with left-aligned hover dropdown */
-    nav.toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .dropdown {
-      position: relative;
-      display: inline-block;
-    }
-
-    .dropdown-trigger {
-      background-color: #ffffff;
-      color: #000000;
-      border: 1px solid #000000;
-      padding: 7px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      user-select: none;
-    }
-
-    .dropdown-trigger .arrow {
-      font-size: 10px;
-      transition: transform 0.15s ease;
-    }
-
-    .dropdown:hover .dropdown-trigger .arrow,
-    .dropdown:focus-within .dropdown-trigger .arrow {
-      transform: rotate(180deg);
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      min-width: 340px;
-      background-color: #ffffff;
-      border: 1px solid #000000;
-      border-top: none;
-      z-index: 200;
-    }
-
-    .dropdown:hover .dropdown-menu,
-    .dropdown:focus-within .dropdown-menu {
-      display: block;
-    }
-
-    .member-item {
-      padding: 9px 14px;
-      border-bottom: 1px solid #e2e2e2;
-      cursor: pointer;
-      transition: background-color 0.1s ease;
-    }
-
-    .member-item:hover {
-      background-color: #f4f4f4;
-    }
-
-    .member-item:last-child {
-      border-bottom: none;
-    }
-
-    .member-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .member-name {
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-
-    .badge {
-      font-size: 10.5px;
-      border: 1px solid #000000;
-      padding: 1px 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-
-    .badge.proposal {
-      border-style: dashed;
-      color: #333333;
-      border-color: #555555;
-    }
-
-    .badge.shared {
-      border-style: dotted;
-      color: #222222;
-      border-color: #333333;
-    }
-
-    .member-role {
-      font-size: 12px;
-      color: #333333;
-      margin-top: 2px;
-    }
-
-    /* Legend & Reset */
-    .map-controls {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12px;
-      color: #222222;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .line-sample {
-      display: inline-block;
-      width: 22px;
-      height: 0;
-      border-top: 1.8px solid #000000;
-    }
-
-    .line-sample.dashed {
-      border-top: 1.5px dashed #444444;
-    }
-
-    .reset-btn {
-      background: #ffffff;
-      color: #000000;
-      border: 1px solid #000000;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .reset-btn:hover {
-      background: #000000;
-      color: #ffffff;
-    }
-
-    /* Section Headers */
-    .section-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-bottom: 10px;
-      color: #000000;
-    }
-
-    /* Network Graph Container */
-    .network-wrapper {
-      position: relative;
-      border: 1px solid #000000;
-      padding: 20px 18px;
-      margin-bottom: 36px;
-      overflow-x: auto;
-    }
-
-    .network-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: 200px 250px 1fr;
-      gap: 64px;
-      min-width: 860px;
-      z-index: 2;
-    }
-
-    .col-header {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #444444;
-      margin-bottom: 10px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #cccccc;
-    }
-
-    .col-nodes {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    #col-members .col-nodes {
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    #col-depts .col-nodes {
-      gap: 24px;
-      margin-top: 8px;
-    }
-
-    #col-topics .col-nodes {
-      gap: 7px;
-    }
-
-    .node {
-      background-color: #ffffff;
-      border: 1px solid #000000;
-      padding: 7px 10px;
-      cursor: pointer;
-      transition: opacity 0.15s ease, border-width 0.1s ease, background-color 0.15s ease;
-      user-select: none;
-    }
-
-    .node.proposal {
-      border-style: dashed;
-    }
-
-    .node.active {
-      background-color: #000000;
-      color: #ffffff;
-    }
-
-    .node.active .node-sub,
-    .node.active .badge {
-      color: #e5e5e5;
-      border-color: #ffffff;
-    }
-
-    .node.connected {
-      border-width: 1.8px;
-      background-color: #ffffff;
-    }
-
-    .node.dimmed {
-      opacity: 0.16;
-    }
-
-    .node-title {
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .node-sub {
-      font-size: 11.5px;
-      color: #333333;
-      margin-top: 2px;
-    }
-
-    .topic-node {
-      padding: 5px 9px;
-    }
-
-    .topic-node .node-title {
-      font-weight: 600;
-      font-size: 12.2px;
-    }
-
-    svg#network-svg {
-      position: absolute;
+    /* Top Bar */
+    .topbar {
+      position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .edge {
-      fill: none;
-      stroke: #000000;
-      stroke-width: 1.4;
-      opacity: 0.42;
-      transition: opacity 0.15s ease, stroke-width 0.15s ease;
-    }
-
-    .edge.support {
-      stroke: #444444;
-      stroke-width: 1.2;
-      stroke-dasharray: 4 4;
-      opacity: 0.35;
-    }
-
-    .edge.highlighted {
-      opacity: 1;
-      stroke-width: 2.1;
-    }
-
-    .edge.support.highlighted {
-      opacity: 0.95;
-      stroke-width: 1.6;
-      stroke: #000000;
-    }
-
-    .edge.dimmed {
-      opacity: 0.06;
-    }
-
-    .selection-bar {
-      font-size: 12.5px;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid #dddddd;
-      color: #222222;
-      min-height: 28px;
-    }
-
-    /* Detailed Scope Reference */
-    .dept-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px 28px;
-    }
-
-    .dept {
-      border-top: 1px solid #000000;
-      padding-top: 10px;
-    }
-
-    .dept-header {
+      right: 0;
+      height: 52px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
+      padding: 0 18px;
+      z-index: 40;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-btn {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .menu-btn:hover { border-color: var(--ink); }
+
+    .brand {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand span { color: var(--muted); }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    /* Collapsible Folder Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 52px;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 18px 14px;
+      overflow-y: auto;
+      transform: translateX(0);
+      transition: transform 0.2s ease;
+      z-index: 30;
+    }
+
+    body.sidebar-closed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 0 6px 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+
+    .folder {
       margin-bottom: 6px;
     }
 
-    .dept-title {
-      font-size: 14.5px;
+    .folder-trigger {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      padding: 8px 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .folder-trigger:hover {
+      border-color: var(--line);
+    }
+
+    .folder-trigger .code {
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .folder-trigger .name {
+      color: var(--muted);
+      font-size: 11px;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folder-trigger .arrow {
+      color: var(--dim);
+      font-size: 10px;
+      margin-left: 6px;
+    }
+
+    .folder.open .folder-trigger .arrow {
+      color: var(--ink);
+    }
+
+    .folder-items {
+      display: none;
+      margin: 4px 0 8px 14px;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+    }
+
+    .folder.open .folder-items {
+      display: block;
+    }
+
+    .member-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 8px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .member-btn:hover {
+      color: var(--ink);
+    }
+
+    .member-btn.active {
+      color: var(--bg);
+      background: var(--ink);
+      font-weight: 600;
+    }
+
+    .member-btn .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      opacity: 0.65;
+      text-transform: uppercase;
+    }
+
+    /* Main Workspace */
+    .main {
+      padding-top: 52px;
+      padding-left: var(--sidebar-w);
+      transition: padding-left 0.2s ease;
+    }
+
+    body.sidebar-closed .main {
+      padding-left: 0;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Member Card */
+    .hero {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1.5px solid var(--line-strong);
+      margin-bottom: 28px;
+    }
+
+    .logo-box {
+      width: 104px;
+      height: 104px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: #111111;
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dept-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .member-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .member-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .block {
+      margin-bottom: 30px;
+    }
+
+    .block-head {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 8px;
+      font-size: 14px;
+      color: #E2E2E2;
+    }
+
+    .list .mark {
+      font-family: ui-monospace, monospace;
+      color: var(--muted);
+    }
+
+    .list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Red lines box (stark monochrome) */
+    .redlines {
+      border: 1px solid var(--ink);
+      padding: 16px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .redline-item {
+      font-size: 13.5px;
+      color: #E5E5E5;
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 8px;
+    }
+
+    .redline-item .mark {
+      font-family: ui-monospace, monospace;
+      color: var(--ink);
       font-weight: 700;
     }
 
-    .dept-status {
-      font-size: 11.5px;
-      color: #333333;
+    .redline-item strong {
+      color: var(--ink);
     }
 
-    .dept ul {
-      list-style-type: disc;
-      padding-left: 18px;
+    /* Delivery Roadmap Table */
+    .roadmap {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
     }
 
-    .dept li {
-      font-size: 12.5px;
-      margin-bottom: 3px;
-      color: #111111;
+    .roadmap th {
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 10px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .roadmap td {
+      padding: 12px 10px 12px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: #E2E2E2;
+    }
+
+    .roadmap tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rm-stage {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .rm-window {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .rm-official {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .placeholder-box {
+      border: 1px dashed var(--line);
+      padding: 28px 20px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .main { padding-left: 0; }
+      .sidebar {
+        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.85);
+      }
+      .hero { grid-template-columns: 80px 1fr; gap: 16px; }
+      .logo-box { width: 80px; height: 80px; }
+      .member-title { font-size: 24px; }
+      .roadmap th:nth-child(1), .roadmap td:nth-child(1) { width: 22%; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Team Group</h1>
-    <div class="team-name-meta">Team Name: TBD &nbsp;|&nbsp; TEKNOFEST Mavi Vatan 2027 (USV)</div>
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-btn" id="menuToggle" aria-label="Menu">≡</button>
+      <div class="brand">HuRV <span>// TEKNOFEST 2027 USV</span></div>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="tr">TR</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
   </header>
 
-  <nav class="toolbar" aria-label="Team Navigation">
-    <div class="dropdown" tabindex="0">
-      <div class="dropdown-trigger">
-        <span>Team Members</span>
-        <span class="arrow">▼</span>
-      </div>
-      <div class="dropdown-menu">
-        <div class="member-item" data-select="m-0s1">
-          <div class="member-top">
-            <span class="member-name">0s1</span>
-            <span class="badge">Team Captain</span>
-          </div>
-          <div class="member-role">Hull, Mechanics &amp; Fabrication (Full Lead)</div>
-        </div>
-        <div class="member-item" data-select="m-pasa">
-          <div class="member-top">
-            <span class="member-name">Paşa</span>
-            <span class="badge">Core Team</span>
-          </div>
-          <div class="member-role">Electronics &amp; Power Lead · AI Engineering (Shared Autonomy/Vision)</div>
-        </div>
-        <div class="member-item" data-select="m-iron">
-          <div class="member-top">
-            <span class="member-name">Iron</span>
-            <span class="badge">Core Team</span>
-          </div>
-          <div class="member-role">IT, Comms, Web &amp; Cybersecurity Lead · Shared Autonomy/Vision</div>
-        </div>
-        <div class="member-item" data-select="m-zeros">
-          <div class="member-top">
-            <span class="member-name">Zeros</span>
-            <span class="badge proposal">Proposal Stage</span>
-          </div>
-          <div class="member-role">Management, Reporting &amp; Sponsorship</div>
-        </div>
-        <div class="member-item" data-select="m-feo">
-          <div class="member-top">
-            <span class="member-name">Feo</span>
-            <span class="badge proposal">Proposal Stage</span>
-          </div>
-          <div class="member-role">Simulation &amp; Digital Twin</div>
-        </div>
-        <div class="member-item" data-select="m-timo">
-          <div class="member-top">
-            <span class="member-name">Timo</span>
-            <span class="badge proposal">Proposal Stage</span>
-          </div>
-          <div class="member-role">3D Visualization &amp; Interactive Presentation</div>
-        </div>
-      </div>
-    </div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-label" id="sidebarLabel">DEPARTMANLAR</div>
+    <div id="folderTree"></div>
+  </aside>
 
-    <div class="map-controls">
-      <span class="legend-item"><span class="line-sample"></span> Primary Lead</span>
-      <span class="legend-item"><span class="line-sample dashed"></span> Shared / Support</span>
-      <span class="legend-item"><span class="badge proposal">Dashed</span> Proposal Stage</span>
-      <button class="reset-btn" id="resetBtn" type="button">Reset View</button>
-    </div>
-  </nav>
-
-  <main>
-    <div class="section-label">Responsibility Network Map (Hover or Click Any Node)</div>
-
-    <div class="network-wrapper" id="networkWrapper">
-      <svg id="network-svg"></svg>
-
-      <div class="network-grid" id="networkGrid">
-        <!-- Column 1: Members -->
-        <div id="col-members">
-          <div class="col-header">Members</div>
-          <div class="col-nodes">
-            <div class="node" id="m-0s1" data-type="member">
-              <div class="node-title"><span>0s1</span><span class="badge">Captain</span></div>
-              <div class="node-sub">Vessel Build &amp; Mechanics</div>
-            </div>
-            <div class="node" id="m-pasa" data-type="member">
-              <div class="node-title"><span>Paşa</span><span class="badge">Core</span></div>
-              <div class="node-sub">Electronics, Power &amp; AI Eng.</div>
-            </div>
-            <div class="node" id="m-iron" data-type="member">
-              <div class="node-title"><span>Iron</span><span class="badge">Core</span></div>
-              <div class="node-sub">IT, Comms, Web &amp; Security</div>
-            </div>
-            <div class="node proposal" id="m-zeros" data-type="member">
-              <div class="node-title"><span>Zeros</span><span class="badge proposal">Proposal</span></div>
-              <div class="node-sub">Management &amp; Reporting</div>
-            </div>
-            <div class="node proposal" id="m-feo" data-type="member">
-              <div class="node-title"><span>Feo</span><span class="badge proposal">Proposal</span></div>
-              <div class="node-sub">Simulation &amp; Digital Twin</div>
-            </div>
-            <div class="node proposal" id="m-timo" data-type="member">
-              <div class="node-title"><span>Timo</span><span class="badge proposal">Proposal</span></div>
-              <div class="node-sub">3D Visuals &amp; Showcase</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Column 2: Departments -->
-        <div id="col-depts">
-          <div class="col-header">Departments</div>
-          <div class="col-nodes">
-            <div class="node" id="d-hull" data-type="dept">
-              <div class="node-title">1. Hull, Mechanics &amp; Fab</div>
-              <div class="node-sub">Lead: 0s1</div>
-            </div>
-            <div class="node" id="d-elec" data-type="dept">
-              <div class="node-title">2. Electronics, Power &amp; Comms</div>
-              <div class="node-sub">Lead: Paşa · Support: Iron</div>
-            </div>
-            <div class="node" id="d-soft" data-type="dept">
-              <div class="node-title">3. Software, Autonomy &amp; Data</div>
-              <div class="node-sub">Shared: Paşa &amp; Iron</div>
-            </div>
-            <div class="node proposal" id="d-mgmt" data-type="dept">
-              <div class="node-title">4. Management &amp; Reporting</div>
-              <div class="node-sub">Candidate: Zeros (Proposal)</div>
-            </div>
-            <div class="node proposal" id="d-twin" data-type="dept">
-              <div class="node-title">5. Digital Twin &amp; Visuals</div>
-              <div class="node-sub">Candidates: Feo &amp; Timo</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Column 3: Specific Topics -->
-        <div id="col-topics">
-          <div class="col-header">Specific Topics / Work Packages</div>
-          <div class="col-nodes">
-            <!-- Dept 1 -->
-            <div class="node topic-node" id="t-hull-cad" data-type="topic">
-              <div class="node-title"><span>Hull Form, Hydrostatics &amp; CAD</span></div>
-            </div>
-            <div class="node topic-node" id="t-prop-rudder" data-type="topic">
-              <div class="node-title"><span>Shrouded Propulsion, Rudder &amp; Fabrication</span></div>
-            </div>
-            <div class="node topic-node" id="t-seal-trials" data-type="topic">
-              <div class="node-title"><span>Waterproofing, LCG Balance &amp; Water Trials</span></div>
-            </div>
-
-            <!-- Dept 2 -->
-            <div class="node topic-node" id="t-power-esc" data-type="topic">
-              <div class="node-title"><span>Battery, Power Distribution &amp; ESC/Actuators</span></div>
-            </div>
-            <div class="node topic-node" id="t-killswitch" data-type="topic">
-              <div class="node-title"><span>Physical + Remote Main-Power Kill Switch</span></div>
-            </div>
-            <div class="node topic-node" id="t-comms" data-type="topic">
-              <div class="node-title"><span>Sub-GHz Comms, Telemetry &amp; Sensor Wiring</span><span class="badge shared">Shared</span></div>
-            </div>
-
-            <!-- Dept 3 -->
-            <div class="node topic-node" id="t-vision" data-type="topic">
-              <div class="node-title"><span>Onboard Computer Vision (RAL Buoy Detection)</span><span class="badge shared">Shared</span></div>
-            </div>
-            <div class="node topic-node" id="t-autonomy" data-type="topic">
-              <div class="node-title"><span>Autonomous Navigation &amp; Obstacle Avoidance</span><span class="badge shared">Shared</span></div>
-            </div>
-            <div class="node topic-node" id="t-gcs-web" data-type="topic">
-              <div class="node-title"><span>GCS, Web Systems, Cybersecurity &amp; USB .mp4 Logs</span></div>
-            </div>
-
-            <!-- Dept 4 -->
-            <div class="node topic-node proposal" id="t-reports" data-type="topic">
-              <div class="node-title"><span>t3kys Registration, TQR / CDR Reports &amp; Deadlines</span></div>
-            </div>
-            <div class="node topic-node proposal" id="t-budget" data-type="topic">
-              <div class="node-title"><span>Budget, Grants, Sponsorship &amp; Finals Logistics</span></div>
-            </div>
-
-            <!-- Dept 5 -->
-            <div class="node topic-node proposal" id="t-sim" data-type="topic">
-              <div class="node-title"><span>Course 1–3 Digital Twin &amp; 26 Mar CDR Sim Video</span></div>
-            </div>
-            <div class="node topic-node proposal" id="t-visuals" data-type="topic">
-              <div class="node-title"><span>3D Environment, Exterior Visuals &amp; Interactive Showcase</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="selection-bar" id="selectionBar">
-        Hover or click any member, department, or topic to trace its primary and shared connections.
-      </div>
-    </div>
-
-    <div class="section-label">Department Summary</div>
-    <div class="dept-list">
-      <section class="dept">
-        <div class="dept-header">
-          <div class="dept-title">1. Hull, Mechanics &amp; Fabrication</div>
-          <div class="dept-status">Lead: 0s1 (Team Captain)</div>
-        </div>
-        <ul>
-          <li>Full ownership of vessel hull, hydrostatics, CAD, and structural build.</li>
-          <li>Shrouded propulsion mounting, rudder mechanics, and towing point.</li>
-          <li>3D/composite fabrication, waterproofing, LCG balance, and water trials.</li>
-        </ul>
-      </section>
-
-      <section class="dept">
-        <div class="dept-header">
-          <div class="dept-title">2. Electronics, Power &amp; Communications</div>
-          <div class="dept-status">Lead: Paşa · Support: Iron</div>
-        </div>
-        <ul>
-          <li>Battery pack, power distribution, motor drivers (ESC), and servos.</li>
-          <li>Physical red on-board switch + remote main-power kill switch.</li>
-          <li>Channel-selectable sub-GHz RC/telemetry (no 2.4/5.8 GHz, no LTE) &amp; sensor wiring.</li>
-        </ul>
-      </section>
-
-      <section class="dept">
-        <div class="dept-header">
-          <div class="dept-title">3. Software, Autonomy &amp; Data</div>
-          <div class="dept-status">Shared Node: Paşa &amp; Iron</div>
-        </div>
-        <ul>
-          <li><strong>Shared (Paşa + Iron):</strong> Onboard RAL buoy detection, sensor fusion, mapping, and autonomous navigation.</li>
-          <li><strong>Iron (Lead):</strong> GCS interface, website, communication links, cybersecurity, and ≥ 1 Hz .mp4 USB logging.</li>
-        </ul>
-      </section>
-
-      <section class="dept">
-        <div class="dept-header">
-          <div class="dept-title">4. Management, Reporting &amp; Sponsorship</div>
-          <div class="dept-status">Zeros (Proposal Stage)</div>
-        </div>
-        <ul>
-          <li>t3kys.com registration, schedule tracking, TQR (05 Feb) &amp; CDR (26 Mar) coordination.</li>
-          <li>Autonomy demo video assembly (31 May), budget, grants, sponsorship, and finals logistics.</li>
-        </ul>
-      </section>
-
-      <section class="dept">
-        <div class="dept-header">
-          <div class="dept-title">5. Digital Twin &amp; Visualization</div>
-          <div class="dept-status">Feo &amp; Timo (Proposal Stage)</div>
-        </div>
-        <ul>
-          <li><strong>Feo:</strong> Unreal Engine / digital twin for Courses 1–3 and 26 Mar CDR simulation video.</li>
-          <li><strong>Timo:</strong> Scene/environment visuals (can start immediately), exterior vessel visuals (after CAD), team identity, and finals showcase.</li>
-        </ul>
-      </section>
-    </div>
+  <main class="main">
+    <div class="container" id="cardRoot"></div>
   </main>
 
   <script>
-    // Graph edges: { from, to, kind: 'primary' | 'support' }
-    const edges = [
-      // Members -> Departments
-      { from: "m-0s1",   to: "d-hull",  kind: "primary" },
-      { from: "m-0s1",   to: "d-mgmt",  kind: "support" },
-      { from: "m-0s1",   to: "d-twin",  kind: "support" },
+    const LOGO_01 = "data:image/jpeg;base64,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";
 
-      { from: "m-pasa",  to: "d-elec",  kind: "primary" },
-      { from: "m-pasa",  to: "d-soft",  kind: "support" },
+    const UI = {
+      tr: {
+        sidebarLabel: "DEPARTMANLAR",
+        tasksHead: "01 / GÖREVLERİN",
+        redlinesHead: "02 / KIRMIZI ÇİZGİLER & DİKKAT",
+        roadmapHead: "03 / TESLİMAT YOL HARİTASI (TAKIM İÇİ HEDEF)",
+        colStage: "Aşama",
+        colWindow: "Hedef Zaman",
+        colDeliverable: "Senden Beklenen Çıktı",
+        officialPrefix: "Resmi",
+        pendingText: "Şablon onaylandıktan ve bu departmanın logosu seçildikten sonra doldurulacak."
+      },
+      en: {
+        sidebarLabel: "DEPARTMENTS",
+        tasksHead: "01 / YOUR RESPONSIBILITIES",
+        redlinesHead: "02 / RED LINES & CONSTRAINTS",
+        roadmapHead: "03 / DELIVERY ROADMAP (INTERNAL TARGET)",
+        colStage: "Stage",
+        colWindow: "Target Window",
+        colDeliverable: "Expected Deliverable",
+        officialPrefix: "Official",
+        pendingText: "Will be populated once the template is approved and this department's logo is attached."
+      }
+    };
 
-      { from: "m-iron",  to: "d-soft",  kind: "primary" },
-      { from: "m-iron",  to: "d-elec",  kind: "support" },
-      { from: "m-iron",  to: "d-twin",  kind: "support" },
-
-      { from: "m-zeros", to: "d-mgmt",  kind: "primary" },
-      { from: "m-feo",   to: "d-twin",  kind: "primary" },
-      { from: "m-timo",  to: "d-twin",  kind: "primary" },
-
-      // Departments -> Topics
-      { from: "d-hull", to: "t-hull-cad",    kind: "primary" },
-      { from: "d-hull", to: "t-prop-rudder", kind: "primary" },
-      { from: "d-hull", to: "t-seal-trials", kind: "primary" },
-
-      { from: "d-elec", to: "t-power-esc",   kind: "primary" },
-      { from: "d-elec", to: "t-killswitch",  kind: "primary" },
-      { from: "d-elec", to: "t-comms",       kind: "primary" },
-
-      { from: "d-soft", to: "t-vision",      kind: "primary" },
-      { from: "d-soft", to: "t-autonomy",    kind: "primary" },
-      { from: "d-soft", to: "t-gcs-web",     kind: "primary" },
-
-      { from: "d-mgmt", to: "t-reports",     kind: "primary" },
-      { from: "d-mgmt", to: "t-budget",      kind: "primary" },
-
-      { from: "d-twin", to: "t-sim",         kind: "primary" },
-      { from: "d-twin", to: "t-visuals",     kind: "primary" }
+    const DEPARTMENTS = [
+      {
+        code: "01",
+        name: { tr: "USV Design & Mechanics", en: "USV Design & Mechanics" },
+        members: [
+          {
+            id: "0s1",
+            label: "0s1",
+            tag: { tr: "Kaptan", en: "Lead" },
+            ready: true,
+            logo: LOGO_01,
+            role: {
+              tr: "Takım Kaptanı · Gövde, Hidrodinamik & Mekanik",
+              en: "Team Captain · Hull, Hydrodynamics & Mechanics"
+            },
+            tasks: {
+              tr: [
+                ["HuRV-1 Ana Gövde", "2027 şartnamesine tam uyan gövde formu, hidrostatik, stabilite ve CFD doğrulaması."],
+                ["İtki & Mekanik", "Diferansiyel çift itki düzeni, sızdırmaz batarya bölmesi, çeki noktası ve gövde üretimi."],
+                ["Güvenlik & Denetim", "Fiziksel kırmızı güç kesme anahtarı, pervane nozulu/el koruma kafesi ve keskin köşesiz dış form."],
+                ["Kaptanlık & Onay", "T3 KYS yükleme/itiraz yetkisi (maks. 2), teknik kontrol ve 15 dk final jüri sunumu liderliği."]
+              ],
+              en: [
+                ["HuRV-1 Main Hull", "Hull form fully compliant with 2027 specs, hydrostatics, stability, and CFD verification."],
+                ["Propulsion & Mechanics", "Differential twin-propulsion layout, watertight battery bay, towing point, and hull fabrication."],
+                ["Safety & Inspection", "Physical red main-power cut-off switch, shrouded propeller guards, and rounded hull edges."],
+                ["Captaincy & Sign-Off", "T3 KYS submission/objection authority (max 2), technical inspection, and 15-min jury presentation."]
+              ]
+            },
+            redlines: {
+              tr: [
+                ["Boyut Zarfı", "Gövde en az 75×75×30 cm, mast dâhil en fazla 150×200×200 cm, toplam ağırlık < 50 kg. DALGA (70×25×10,5 cm) yarışma şartnamesinin altındadır, yalnızca erken testbed olabilir."],
+                ["Sızdırmazlık & Deniz", "Sea State 2 ve yağmur altında sıfır su alma zorunlu. 31 Mayıs yetkinlik videosunda kapaklar açılıp su girişi olmadığı kanıtlanacak."],
+                ["Zorunlu İşaretleme", "İskele, sancak ve kıçta gövde ölçüsünün en az yarısı boyutta HuRV yazısı + temsil edilen tüm üniversite adları."],
+                ["Yetki Sınırı", "Su altı hidrodinamik form, ağırlık merkezi ve yapısal mukavemetin son onayı yalnızca 0s1'dedir."]
+              ],
+              en: [
+                ["Dimension Envelope", "Hull min 75×75×30 cm, max 150×200×200 cm (incl. mast), total weight < 50 kg. DALGA (70×25×10.5 cm) is below spec and serves only as an early testbed."],
+                ["Waterproofing & Sea", "Must operate in Sea State 2 and rain with zero water ingress; hull covers must be opened on camera in the May demo video."],
+                ["Mandatory Markings", "HuRV team name on port, starboard, and stern (>= 50% of hull dimensions) plus all represented university names."],
+                ["Design Authority", "Final sign-off on underwater hull geometry, center of gravity (LCG/VCG), and structural integrity rests solely with 0s1."]
+              ]
+            },
+            roadmap: {
+              tr: [
+                ["Başvuru", "Aralık Sonu", "10.01", "HuRV-1 gövde tipi (katamaran/monohull) ve ana boyut zarfının dondurulması; T3 KYS kaydı."],
+                ["TQR", "Ocak 3. Hafta", "05.02", "Gövde formu, hidrostatik hesaplar, ağırlık bütçesi, itki seçimi ve mekanik yerleşim bölümleri."],
+                ["CDR", "Mart Başı", "26.03", "Kesin CAD, CFD/stabilite doğrulaması, sızdırmazlık/üretim planı ve simülasyon için kilitli 3B model."],
+                ["Yetkinlik Videosu", "Mayıs Ortası", "31.05", "Üretilmiş HuRV-1 gövdesinin su testi; kapaklar açıldığında sıfır su girişi kanıtı."],
+                ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (tezgâh üstü itki testi dâhil), 15 dk jüri sunumu ve 3 parkurda saha yönetimi."]
+              ],
+              en: [
+                ["Application", "Late December", "10 Jan", "Freeze HuRV-1 hull type (catamaran/monohull) and main dimension envelope; T3 KYS registration."],
+                ["TQR", "Mid–Late Jan", "05 Feb", "Hull geometry, hydrostatics, weight budget, propulsion selection, and mechanical layout sections."],
+                ["CDR", "Early March", "26 Mar", "Final CAD, CFD/stability verification, waterproofing/build plan, and locked 3D model for simulation."],
+                ["Demo Video", "Mid May", "31 May", "Water trials of fabricated HuRV-1 hull; uninterrupted proof of zero water ingress when covers open."],
+                ["Finals", "July 2027", "Jul 27", "Technical inspection (incl. bench-top propulsion test), 15-min jury presentation, and field lead."]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        code: "02",
+        name: { tr: "Comms & Automation", en: "Comms & Automation" },
+        members: [
+          { id: "pasa", label: "Paşa", tag: { tr: "Elektronik", en: "HW / Field" }, ready: false },
+          { id: "iron", label: "Iron", tag: { tr: "Otonomi", en: "AI / Dev" }, ready: false }
+        ]
+      },
+      {
+        code: "03",
+        name: { tr: "Simulation & Rendering", en: "Simulation & Rendering" },
+        members: [
+          { id: "feo", label: "Feo", tag: { tr: "Simülasyon", en: "Sim" }, ready: false },
+          { id: "timo", label: "Timo", tag: { tr: "3B / Görsel", en: "3D / Vis" }, ready: false }
+        ]
+      },
+      {
+        code: "04",
+        name: { tr: "Operations", en: "Operations" },
+        members: [
+          { id: "zeros", label: "Zeros", tag: { tr: "Ops", en: "Ops" }, ready: false }
+        ]
+      }
     ];
 
-    // Fine-grained member <-> topic mapping so hovering/clicking a member highlights ONLY their relevant topics
-    const memberTopics = {
-      "m-0s1": {
-        primary: ["t-hull-cad", "t-prop-rudder", "t-seal-trials"],
-        support: ["t-reports", "t-visuals"]
-      },
-      "m-pasa": {
-        primary: ["t-power-esc", "t-killswitch", "t-comms"],
-        support: ["t-vision", "t-autonomy"]
-      },
-      "m-iron": {
-        primary: ["t-gcs-web"],
-        support: ["t-comms", "t-vision", "t-autonomy", "t-sim"]
-      },
-      "m-zeros": {
-        primary: ["t-reports", "t-budget"],
-        support: []
-      },
-      "m-feo": {
-        primary: ["t-sim"],
-        support: []
-      },
-      "m-timo": {
-        primary: ["t-visuals"],
-        support: []
+    let state = {
+      lang: "tr",
+      openFolder: "01",
+      activeMemberId: "0s1"
+    };
+
+    function findMember(id) {
+      for (const d of DEPARTMENTS) {
+        for (const m of d.members) {
+          if (m.id === id) return { dept: d, member: m };
+        }
       }
-    };
+      return null;
+    }
 
-    const nodeDescriptions = {
-      "m-0s1": "0s1 (Team Captain) — Primary lead for all Hull, Mechanics & Fabrication work; collaborates on reporting and exterior CAD handoff to Timo.",
-      "m-pasa": "Paşa (Core Team · AI Engineering) — Primary lead for Electronics, Power & Kill Switch; co-develops Onboard Vision & Autonomous Navigation with Iron.",
-      "m-iron": "Iron (Core Team · Cybersecurity / IT) — Primary lead for GCS, Web, Cybersecurity & USB Logging; collaborates on Sub-GHz Comms, Vision, Autonomy & Simulation.",
-      "m-zeros": "Zeros (Proposal Stage) — Candidate lead for t3kys.com registration, TQR/CDR coordination, budget, grants, sponsorship & finals logistics.",
-      "m-feo": "Feo (Proposal Stage) — Candidate lead for Course 1–3 Digital Twin in Unreal Engine and the 26 Mar CDR simulation video.",
-      "m-timo": "Timo (Proposal Stage) — Candidate lead for 3D environment/exterior visuals, team identity & interactive showcase (scene work can start immediately)."
-    };
+    function renderSidebar() {
+      const t = UI[state.lang];
+      document.getElementById("sidebarLabel").textContent = t.sidebarLabel;
+      const tree = document.getElementById("folderTree");
+      tree.innerHTML = "";
 
-    const svg = document.getElementById("network-svg");
-    const wrapper = document.getElementById("networkWrapper");
-    const selectionBar = document.getElementById("selectionBar");
-    const allNodes = Array.from(document.querySelectorAll(".node"));
+      DEPARTMENTS.forEach(d => {
+        const isOpen = state.openFolder === d.code;
+        const folder = document.createElement("div");
+        folder.className = "folder" + (isOpen ? " open" : "");
 
-    let lockedId = null;
+        const trigger = document.createElement("button");
+        trigger.className = "folder-trigger";
+        trigger.innerHTML = `
+          <span class="code">${d.code}</span>
+          <span class="name">${d.name[state.lang]}</span>
+          <span class="arrow">${isOpen ? "▾" : "▸"}</span>
+        `;
+        trigger.onclick = () => {
+          state.openFolder = (state.openFolder === d.code) ? null : d.code;
+          renderSidebar();
+        };
 
-    function drawEdges() {
-      const wrapRect = wrapper.getBoundingClientRect();
-      svg.setAttribute("width", wrapper.scrollWidth);
-      svg.setAttribute("height", wrapper.scrollHeight);
-      svg.innerHTML = "";
+        const items = document.createElement("div");
+        items.className = "folder-items";
 
-      edges.forEach((e, idx) => {
-        const elFrom = document.getElementById(e.from);
-        const elTo = document.getElementById(e.to);
-        if (!elFrom || !elTo) return;
+        d.members.forEach(m => {
+          const btn = document.createElement("button");
+          btn.className = "member-btn" + (state.activeMemberId === m.id ? " active" : "");
+          btn.innerHTML = `<span>${m.label}</span><span class="tag">${m.tag[state.lang]}</span>`;
+          btn.onclick = () => {
+            state.activeMemberId = m.id;
+            renderSidebar();
+            renderCard();
+            if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
+          };
+          items.appendChild(btn);
+        });
 
-        const r1 = elFrom.getBoundingClientRect();
-        const r2 = elTo.getBoundingClientRect();
-
-        const x1 = r1.right - wrapRect.left + wrapper.scrollLeft;
-        const y1 = r1.top + r1.height / 2 - wrapRect.top + wrapper.scrollTop;
-        const x2 = r2.left - wrapRect.left + wrapper.scrollLeft;
-        const y2 = r2.top + r2.height / 2 - wrapRect.top + wrapper.scrollTop;
-
-        const dx = Math.max(24, (x2 - x1) * 0.45);
-        const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
-
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", d);
-        path.setAttribute("class", `edge ${e.kind}`);
-        path.dataset.from = e.from;
-        path.dataset.to = e.to;
-        path.dataset.kind = e.kind;
-        svg.appendChild(path);
+        folder.appendChild(trigger);
+        folder.appendChild(items);
+        tree.appendChild(folder);
       });
-
-      if (lockedId) applyHighlight(lockedId);
     }
 
-    function getConnectedSet(id) {
-      const el = document.getElementById(id);
-      if (!el) return { nodes: new Set(), activeEdges: new Set() };
-      const type = el.dataset.type;
-      const nodes = new Set([id]);
-      const activeEdges = new Set();
+    function renderCard() {
+      const t = UI[state.lang];
+      const found = findMember(state.activeMemberId);
+      const root = document.getElementById("cardRoot");
+      if (!found) return;
+      const { dept, member } = found;
 
-      if (type === "member") {
-        const mt = memberTopics[id] || { primary: [], support: [] };
-        const allowedTopics = new Set([...mt.primary, ...mt.support]);
-
-        edges.forEach((e, i) => {
-          if (e.from === id) {
-            nodes.add(e.to);
-            activeEdges.add(i);
-          }
-        });
-        edges.forEach((e, i) => {
-          if (nodes.has(e.from) && allowedTopics.has(e.to)) {
-            nodes.add(e.to);
-            activeEdges.add(i);
-          }
-        });
-      } else if (type === "dept") {
-        edges.forEach((e, i) => {
-          if (e.from === id || e.to === id) {
-            nodes.add(e.from);
-            nodes.add(e.to);
-            activeEdges.add(i);
-          }
-        });
-      } else if (type === "topic") {
-        // Find parent dept
-        let parentDept = null;
-        edges.forEach((e, i) => {
-          if (e.to === id) {
-            parentDept = e.from;
-            nodes.add(e.from);
-            activeEdges.add(i);
-          }
-        });
-        // Find members mapped to this topic
-        Object.entries(memberTopics).forEach(([mId, mt]) => {
-          if (mt.primary.includes(id) || mt.support.includes(id)) {
-            nodes.add(mId);
-            edges.forEach((e, i) => {
-              if (e.from === mId && e.to === parentDept) {
-                activeEdges.add(i);
-              }
-            });
-          }
-        });
-      }
-
-      return { nodes, activeEdges };
-    }
-
-    function applyHighlight(id) {
-      if (!id) {
-        allNodes.forEach(n => n.classList.remove("active", "connected", "dimmed"));
-        svg.querySelectorAll(".edge").forEach(p => p.classList.remove("highlighted", "dimmed"));
-        selectionBar.textContent = "Hover or click any member, department, or topic to trace its primary and shared connections.";
+      if (!member.ready) {
+        root.innerHTML = `
+          <section class="hero">
+            <div class="logo-box">${dept.code}</div>
+            <div>
+              <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
+              <h1 class="member-title">${member.label}</h1>
+              <p class="member-sub">${member.tag[state.lang]}</p>
+            </div>
+          </section>
+          <div class="placeholder-box">${t.pendingText}</div>
+        `;
         return;
       }
 
-      const { nodes, activeEdges } = getConnectedSet(id);
-      allNodes.forEach(n => {
-        n.classList.remove("active", "connected", "dimmed");
-        if (n.id === id) {
-          n.classList.add("active");
-        } else if (nodes.has(n.id)) {
-          n.classList.add("connected");
-        } else {
-          n.classList.add("dimmed");
-        }
-      });
+      const tasksHtml = member.tasks[state.lang]
+        .map(([k, v]) => `<li><span class="mark">—</span><span><strong>${k}:</strong> ${v}</span></li>`)
+        .join("");
 
-      const paths = svg.querySelectorAll(".edge");
-      paths.forEach((p, idx) => {
-        p.classList.remove("highlighted", "dimmed");
-        if (activeEdges.has(idx)) {
-          p.classList.add("highlighted");
-        } else {
-          p.classList.add("dimmed");
-        }
-      });
+      const redlinesHtml = member.redlines[state.lang]
+        .map(([k, v]) => `<div class="redline-item"><span class="mark">!</span><span><strong>${k}:</strong> ${v}</span></div>`)
+        .join("");
 
-      if (nodeDescriptions[id]) {
-        selectionBar.textContent = nodeDescriptions[id];
-      } else {
-        const title = document.getElementById(id).querySelector(".node-title").innerText.replace(/\s+/g, " ").trim();
-        selectionBar.textContent = `Selected: ${title}`;
-      }
+      const roadmapHtml = member.roadmap[state.lang]
+        .map(([stage, win, off, desc]) => `
+          <tr>
+            <td class="rm-stage">${stage}</td>
+            <td class="rm-window">${win}<span class="rm-official">${t.officialPrefix}: ${off}</span></td>
+            <td>${desc}</td>
+          </tr>
+        `).join("");
+
+      root.innerHTML = `
+        <section class="hero">
+          <div class="logo-box"><img src="${member.logo}" alt="HuRV ${dept.code}" /></div>
+          <div>
+            <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
+            <h1 class="member-title">${member.label}</h1>
+            <p class="member-sub">${member.role[state.lang]}</p>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">${t.tasksHead}</div>
+          <ul class="list">${tasksHtml}</ul>
+        </section>
+
+        <section class="block">
+          <div class="block-head">${t.redlinesHead}</div>
+          <div class="redlines">${redlinesHtml}</div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">${t.roadmapHead}</div>
+          <table class="roadmap">
+            <thead>
+              <tr>
+                <th>${t.colStage}</th>
+                <th>${t.colWindow}</th>
+                <th>${t.colDeliverable}</th>
+              </tr>
+            </thead>
+            <tbody>${roadmapHtml}</tbody>
+          </table>
+        </section>
+      `;
     }
 
-    allNodes.forEach(node => {
-      node.addEventListener("mouseenter", () => {
-        if (!lockedId) applyHighlight(node.id);
-      });
-      node.addEventListener("mouseleave", () => {
-        if (!lockedId) applyHighlight(null);
-      });
-      node.addEventListener("click", () => {
-        lockedId = (lockedId === node.id) ? null : node.id;
-        applyHighlight(lockedId);
-      });
+    document.getElementById("menuToggle").onclick = () => {
+      document.body.classList.toggle("sidebar-closed");
+    };
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => {
+        state.lang = btn.dataset.lang;
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderSidebar();
+        renderCard();
+      };
     });
 
-    // Clicking a member in the dropdown selects them on the network map
-    document.querySelectorAll(".member-item[data-select]").forEach(item => {
-      item.addEventListener("click", () => {
-        const targetId = item.dataset.select;
-        lockedId = targetId;
-        applyHighlight(targetId);
-      });
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      lockedId = null;
-      applyHighlight(null);
-    });
-
-    window.addEventListener("load", drawEdges);
-    window.addEventListener("resize", drawEdges);
-    setTimeout(drawEdges, 50);
+    renderSidebar();
+    renderCard();
   </script>
 </body>
 </html>
