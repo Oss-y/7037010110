@@ -1090,60 +1090,179 @@
       cursor: pointer;
     }
     .crew-mini-pill:hover { border-color: #ffffff; }
+    /* Tactical TCG Flip Cards (Crew Tab) */
     .crew-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(230px, 1fr));
+      gap: 18px;
+      align-items: stretch;
     }
-    .crew-card {
-      border: 1px solid var(--border);
+    .tcg-scene {
+      perspective: 1200px;
+      height: 455px;
+      cursor: pointer;
+    }
+    .tcg-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tcg-scene:hover .tcg-card:not(.flipped) {
+      transform: translateY(-4px);
+    }
+    .tcg-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .tcg-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       background: #000000;
-      padding: 18px 18px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 14px 15px 13px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-    .crew-card-top {
-      display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      overflow: hidden;
     }
-    .crew-nick {
-      font-size: 20px;
+    .tcg-face::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .tcg-scene:hover .tcg-face {
+      border-color: var(--card-accent, #ffffff);
+    }
+    .tcg-back {
+      transform: rotateY(180deg);
+      border-top: 3px solid var(--card-accent, #ffffff);
+    }
+    .tcg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tcg-class {
+      font-weight: 700;
+      color: var(--card-accent, #ffffff);
+    }
+    .tcg-art {
+      margin: 12px 0 11px;
+      border: 1px solid var(--border);
+      background: #080808;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .tcg-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tcg-id {
+      margin-bottom: 10px;
+    }
+    .tcg-nick {
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #ffffff;
+      line-height: 1.15;
     }
-    .crew-role {
-      font-size: 12.5px;
+    .tcg-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
-    .crew-status {
+    .tcg-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .tcg-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .tcg-pips {
+      display: flex;
+      gap: 3px;
+    }
+    .tcg-pip {
+      width: 13px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .tcg-pip.on {
+      background: var(--card-accent, #ffffff);
+    }
+    .tcg-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
       font-family: var(--mono);
       font-size: 9.5px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      border: 1px solid var(--border-strong);
+      color: var(--muted);
+    }
+    .tcg-stamp {
       color: #ffffff;
-      padding: 4px 8px;
-      white-space: nowrap;
+      border: 1px solid var(--border-strong);
+      padding: 2px 6px;
     }
-    .crew-status.muted {
+    .tcg-stamp.muted {
+      color: var(--muted);
       border-color: var(--border);
-      color: var(--muted);
     }
-    .crew-focus {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .crew-dept-tags {
+    .tcg-back-body {
+      flex: 1;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 14px;
+      padding: 14px 0;
+    }
+    .tcg-back-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .tcg-back-text {
+      font-size: 12.5px;
+      color: #ffffff;
+      line-height: 1.55;
+    }
+    .tcg-dept-list {
+      display: flex;
+      flex-direction: column;
       gap: 7px;
     }
     .crew-dept-btn {
@@ -1152,14 +1271,39 @@
       color: #ffffff;
       font-family: var(--mono);
       font-size: 10.5px;
-      padding: 5px 9px;
-      display: inline-flex;
+      padding: 7px 10px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
       cursor: pointer;
+      width: 100%;
+      text-align: left;
     }
-    .crew-dept-btn:hover { border-color: #ffffff; }
-    @media (max-width: 860px) {
+    .crew-dept-btn:hover { border-color: #ffffff; background: rgba(255,255,255,0.05); }
+    .crew-dept-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tcg-barcode {
+      height: 16px;
+      width: 100%;
+      opacity: 0.45;
+      background: repeating-linear-gradient(
+        90deg,
+        #fff 0px, #fff 2px,
+        transparent 2px, transparent 5px,
+        #fff 5px, #fff 6px,
+        transparent 6px, transparent 8px,
+        #fff 8px, #fff 11px,
+        transparent 11px, transparent 14px
+      );
+    }
+    @media (max-width: 1180px) {
+      .crew-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
       .crew-grid { grid-template-columns: 1fr; }
     }
 
@@ -1959,9 +2103,19 @@
     const CREW_MEMBERS = [
       {
         id: "0s1",
+        serial: "HuRV-01",
         nick: "0s1",
-        role: { tr: "Takım Kaptanı · Gemi İnşaatı & Gemi Makineleri Müh.", en: "Team Captain · Naval Architecture & Marine Eng." },
+        primaryDept: "01",
+        logo: LOGO_01,
+        classTag: { tr: "KAPTAN", en: "CAPTAIN" },
+        shortSub: { tr: "Gemi İnşaatı & Makineleri Müh.", en: "Naval Architecture & Marine Eng." },
+        role: { tr: "Takım Kaptanı · Gövde, Hidrodinamik & Mekanik", en: "Team Captain · Hull, Hydrodynamics & Mechanics" },
         status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
+        stats: [
+          { tr: "GÖVDE / CFD", en: "HULL / CFD", val: 5 },
+          { tr: "CAD / ÜRETİM", en: "CAD / BUILD", val: 5 },
+          { tr: "GAZEBO", en: "GAZEBO", val: 3 }
+        ],
         focus: {
           tr: "HuRV-1 ana gövde tasarımı, hidrostatik, stabilite, OpenFOAM CFD, mekanik üretim, Rhino teknik CAD görselleri ve Gazebo URDF/gövde modeli.",
           en: "HuRV-1 main hull design, hydrostatics, stability, OpenFOAM CFD, mechanical fabrication, Rhino technical CAD visuals & Gazebo URDF/hull model."
@@ -1973,37 +2127,67 @@
       },
       {
         id: "pasa",
+        serial: "HuRV-02A",
         nick: "Paşa",
-        role: { tr: "Elektronik, Haberleşme & Saha Operatörü · Yapay Zeka Müh. (BAU)", en: "Electronics, Comms & Field Operator · AI Eng. (BAU)" },
+        primaryDept: "02",
+        logo: LOGO_02,
+        classTag: { tr: "SAHA / HW", en: "FIELD / HW" },
+        shortSub: { tr: "Yapay Zeka Müh. (BAU)", en: "AI Engineering (BAU)" },
+        role: { tr: "Elektronik, Haberleşme & Saha YKİ Operatörü", en: "Electronics, Comms & On-Site GCS Operator" },
         status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
+        stats: [
+          { tr: "RF / DONANIM", en: "RF / HARDWARE", val: 5 },
+          { tr: "YKİ / SAHA", en: "GCS / FIELD", val: 5 },
+          { tr: "GAZEBO", en: "GAZEBO", val: 3 }
+        ],
         focus: {
           tr: "Sub-GHz RF haberleşme, güç dağıtımı, çift güç kesici, kapalı çadır YKİ operatörlüğü, 20 dk USB veri teslimi ve Gazebo/ROS2 ortak kurulumu.",
           en: "Sub-GHz RF comms, power distribution, dual kill-switch, blind-tent GCS operation, 20-min USB log handover & Gazebo/ROS2 co-setup."
         },
         depts: [
-          { code: "02", label: { tr: "02 · Haberleşme & Otonomi (Donanım/Saha)", en: "02 · Comms & Autonomy (HW/Field)" } },
+          { code: "02", label: { tr: "02 · Haberleşme & Otonomi", en: "02 · Comms & Autonomy" } },
           { code: "03", label: { tr: "03 · Simülasyon (Gazebo)", en: "03 · Simulation (Gazebo)" } }
         ]
       },
       {
         id: "toad",
+        serial: "HuRV-02B",
         nick: "Toad",
-        role: { tr: "Otonomi, Görüntü İşleme & YKİ Yazılımı · Siber Güvenlik", en: "Autonomy, Computer Vision & GCS Software · Cybersecurity" },
-        status: { tr: "ARKA PLAN · YAZILIM", en: "BEHIND THE SCENES", muted: true },
+        primaryDept: "02",
+        logo: LOGO_02,
+        classTag: { tr: "OTONOMİ / AI", en: "AUTONOMY / AI" },
+        shortSub: { tr: "Siber Güvenlik · Arka Plan", en: "Cybersecurity · Behind-the-Scenes" },
+        role: { tr: "Otonomi, Görüntü İşleme & YKİ Yazılımı", en: "Autonomy, Computer Vision & GCS Software" },
+        status: { tr: "ARKA PLAN", en: "BEHIND SCENES", muted: true },
+        stats: [
+          { tr: "GÖRÜNTÜ / AI", en: "VISION / AI", val: 5 },
+          { tr: "ROS2 / SEYİR", en: "ROS2 / NAV", val: 5 },
+          { tr: "YKİ / LOG", en: "GCS / LOGS", val: 4 }
+        ],
         focus: {
           tr: "Araç üzeri RAL şamandıra/hedef görüntü işleme, dinamik costmap, jüri USB koordinat yükleyici, 3-dosya otomatik log hattı ve ROS2-Gazebo köprü desteği.",
           en: "Onboard RAL buoy/target computer vision, dynamic costmap, jury USB coordinate loader, automated 3-file logger & ROS2-Gazebo bridge guidance."
         },
         depts: [
-          { code: "02", label: { tr: "02 · Haberleşme & Otonomi (AI/Dev)", en: "02 · Comms & Autonomy (AI/Dev)" } },
-          { code: "03", label: { tr: "03 · Simülasyon (ROS2 Destek)", en: "03 · Simulation (ROS2 Support)" } }
+          { code: "02", label: { tr: "02 · Haberleşme & Otonomi", en: "02 · Comms & Autonomy" } },
+          { code: "03", label: { tr: "03 · Simülasyon (ROS2)", en: "03 · Simulation (ROS2)" } }
         ]
       },
       {
         id: "zeros",
+        serial: "HuRV-04",
         nick: "Zeros",
-        role: { tr: "İletişim Sorumlusu & Operasyon · Yapay Zeka Müh. (BAU)", en: "Communication Officer & Operations · AI Eng. (BAU)" },
+        primaryDept: "04",
+        logo: LOGO_04,
+        classTag: { tr: "OPERASYON", en: "OPS LEAD" },
+        shortSub: { tr: "Yapay Zeka Müh. (BAU)", en: "AI Engineering (BAU)" },
+        role: { tr: "İletişim Sorumlusu, T3 KYS, Rapor & Sponsorluk", en: "Communication Officer, T3 KYS, Reports & Sponsorship" },
         status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
+        stats: [
+          { tr: "T3 KYS / OPS", en: "T3 KYS / OPS", val: 5 },
+          { tr: "RAPOR / VİDEO", en: "REPORTS / VID", val: 5 },
+          { tr: "SPONSORLUK", en: "SPONSORSHIP", val: 4 }
+        ],
         focus: {
           tr: "T3 KYS ve resmi İDA E-posta Grubu/Q&A takibi, TYR ve KTR (≤30 sayfa) koordinasyonu, 31 Mayıs 3 bölmeli video kurgusu, sponsorluk ve final lojistiği.",
           en: "T3 KYS & official USV Email Group/Q&A tracking, TQR & CDR (≤30p) coordination, 31 May 3-pane video assembly, sponsorship & finals logistics."
@@ -2292,24 +2476,76 @@
     function renderCrewView() {
       const t = UI[state.lang];
       const root = document.getElementById("root");
+      const flipCue = state.lang === "tr" ? "ÇEVİR ↻" : "FLIP ↻";
+      const backCue = state.lang === "tr" ? "ÖN YÜZ ↺" : "FRONT ↺";
+      const scopeLbl = state.lang === "tr" ? "GÖREV & ODAK" : "MISSION FOCUS";
+      const deptLbl = state.lang === "tr" ? "BAĞLI DEPARTMANLAR" : "ASSIGNED DEPARTMENTS";
+
       const cardsHtml = CREW_MEMBERS.map(m => {
+        const accent = DEPT_COLORS[m.primaryDept] || "#ffffff";
+        const statsHtml = m.stats.map(s => {
+          const pips = [1, 2, 3, 4, 5].map(i => `<span class="tcg-pip ${i <= s.val ? "on" : ""}"></span>`).join("");
+          return `<div class="tcg-stat-row"><span>${s[state.lang]}</span><span class="tcg-pips">${pips}</span></div>`;
+        }).join("");
+
         const deptBtns = m.depts.map(d => `
-          <button class="crew-dept-btn" data-open-dept="${d.code}" style="border-left: 2px solid ${DEPT_COLORS[d.code]};">
-            <span class="dept-dot" style="background:${DEPT_COLORS[d.code]};"></span>
-            <span>${d.label[state.lang]}</span>
+          <button type="button" class="crew-dept-btn" data-open-dept="${d.code}" style="border-left: 2px solid ${DEPT_COLORS[d.code]};">
+            <span class="crew-dept-btn-left">
+              <span class="dept-dot" style="background:${DEPT_COLORS[d.code]};"></span>
+              <span>${d.label[state.lang]}</span>
+            </span>
+            <span>→</span>
           </button>
         `).join("");
+
         return `
-          <div class="crew-card">
-            <div class="crew-card-top">
-              <div>
-                <div class="crew-nick">@${m.nick}</div>
-                <div class="crew-role">${m.role[state.lang]}</div>
+          <div class="tcg-scene" style="--card-accent:${accent};">
+            <div class="tcg-card">
+              <div class="tcg-face tcg-front">
+                <div>
+                  <div class="tcg-top">
+                    <span>${m.serial}</span>
+                    <span class="tcg-class">${m.classTag[state.lang]}</span>
+                  </div>
+                  <div class="tcg-art">
+                    <img src="${m.logo}" alt="${m.nick}" />
+                  </div>
+                  <div class="tcg-id">
+                    <div class="tcg-nick">@${m.nick}</div>
+                    <div class="tcg-sub">${m.shortSub[state.lang]}</div>
+                  </div>
+                  <div class="tcg-stats">${statsHtml}</div>
+                </div>
+                <div class="tcg-foot">
+                  <span class="tcg-stamp ${m.status.muted ? "muted" : ""}">${m.status[state.lang]}</span>
+                  <span>${flipCue}</span>
+                </div>
               </div>
-              <span class="crew-status ${m.status.muted ? "muted" : ""}">${m.status[state.lang]}</span>
+
+              <div class="tcg-face tcg-back">
+                <div class="tcg-top">
+                  <span>@${m.nick} // ${m.serial}</span>
+                  <span class="tcg-class">${backCue}</span>
+                </div>
+                <div class="tcg-back-body">
+                  <div>
+                    <div class="tcg-back-label">${scopeLbl}</div>
+                    <div class="tcg-back-text">${m.focus[state.lang]}</div>
+                  </div>
+                  <div>
+                    <div class="tcg-back-label">${deptLbl}</div>
+                    <div class="tcg-dept-list">${deptBtns}</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="tcg-barcode"></div>
+                  <div class="tcg-foot" style="border-top:none; padding-top:6px;">
+                    <span>HuRV // 2027</span>
+                    <span>${m.status[state.lang]}</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="crew-focus">${m.focus[state.lang]}</div>
-            <div class="crew-dept-tags">${deptBtns}</div>
           </div>
         `;
       }).join("");
@@ -2324,8 +2560,15 @@
         <section class="crew-grid">${cardsHtml}</section>
       `;
 
+      root.querySelectorAll(".tcg-scene").forEach(scene => {
+        scene.onclick = () => {
+          scene.querySelector(".tcg-card").classList.toggle("flipped");
+        };
+      });
+
       root.querySelectorAll("[data-open-dept]").forEach(btn => {
-        btn.onclick = () => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
           state.view = "dept";
           state.activeDeptCode = btn.dataset.openDept;
           renderSidebar();
@@ -2333,7 +2576,6 @@
         };
       });
     }
-
     function renderSpecView() {
       const t = UI[state.lang];
       const root = document.getElementById("root");
