@@ -1472,6 +1472,66 @@
       margin: 4px 0 0;
       font-size: 11px;
     }
+  
+    /* MINIMAL HOME SCREEN */
+    .home-stage {
+      min-height: calc(100vh - 130px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 64px;
+      padding: 24px 12px 48px;
+    }
+    .home-brand-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-brand-logo {
+      width: clamp(180px, 24vw, 310px);
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .home-dept-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 180px));
+      gap: 28px;
+      justify-content: center;
+      align-items: center;
+    }
+    .home-dept-tile {
+      background: #000000;
+      border: 1px solid #1e1e1e;
+      padding: 0;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      display: block;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .home-dept-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .home-dept-tile:hover,
+    .home-dept-tile:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--tile-accent, #ffffff);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 24px color-mix(in srgb, var(--tile-accent, #ffffff) 32%, transparent);
+      outline: none;
+    }
+    @media (max-width: 720px) {
+      .home-stage { gap: 40px; min-height: calc(100vh - 110px); }
+      .home-dept-row {
+        grid-template-columns: repeat(2, minmax(116px, 156px));
+        gap: 18px;
+      }
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -1508,7 +1568,8 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
-      <button class="nav-item" id="navHomeBtn"><span id="navHomeText">HOME // CALENDAR</span><span>⌂</span></button>
+      <button class="nav-item" id="navHomeBtn"><span id="navHomeText">HOME</span><span>⌂</span></button>
+      <button class="nav-item" id="navCalBtn"><span id="navCalText">CALENDAR</span><span>▦</span></button>
       <button class="nav-item" id="navSpecBtn"><span id="navSpecText">SPEC SUMMARY</span><span>§</span></button>
       <button class="nav-item" id="navNetBtn"><span id="navNetText">MASTER PLAN // NET</span><span>◈</span></button>
       <button class="nav-item" id="navCrewBtn"><span id="navCrewText">CREW</span><span>◎</span></button>
@@ -1560,7 +1621,8 @@
 
     const UI = {
       tr: {
-        navHome: "ANA EKRAN // TAKVİM",
+        navHome: "ANA EKRAN",
+        navCal: "TAKVİM",
         navSpec: "ŞARTNAME ÖZETİ",
         navNet: "BÜYÜK PLAN // AĞ",
         navCrew: "EKİP ÜYELERİ",
@@ -1617,7 +1679,8 @@
         netPickHint: "DETAY İÇİN HARİTADAN BİR DEPARTMANA VEYA TESLİMAT KAPISINA TIKLA — KİMİ BEKLEDİĞİNİ VE KİME TESLİM ETTİĞİNİ GÖR"
       },
       en: {
-        navHome: "HOME // CALENDAR",
+        navHome: "HOME",
+        navCal: "CALENDAR",
         navSpec: "SPEC SUMMARY",
         navNet: "MASTER PLAN // NET",
         navCrew: "CREW",
@@ -2391,10 +2454,12 @@
     function renderSidebar() {
       const t = UI[state.lang];
       document.getElementById("navHomeText").textContent = t.navHome;
+      document.getElementById("navCalText").textContent = t.navCal;
       document.getElementById("navSpecText").textContent = t.navSpec;
       document.getElementById("navNetText").textContent = t.navNet;
       document.getElementById("navCrewText").textContent = t.navCrew;
       document.getElementById("navHomeBtn").classList.toggle("active", state.view === "home");
+      document.getElementById("navCalBtn").classList.toggle("active", state.view === "calendar");
       document.getElementById("navSpecBtn").classList.toggle("active", state.view === "spec");
       document.getElementById("navNetBtn").classList.toggle("active", state.view === "network");
       document.getElementById("navCrewBtn").classList.toggle("active", state.view === "crew");
@@ -2967,7 +3032,43 @@
       }
     }
 
-    function renderHomeCalendar() {
+    function renderHomeView() {
+      const root = document.getElementById("root");
+      const mainLogoEl = document.querySelector(".brand-logo");
+      const mainLogoSrc = mainLogoEl ? mainLogoEl.src : "";
+
+      const tilesHtml = DEPARTMENTS.map(d => `
+        <button type="button" class="home-dept-tile" data-home-dept="${d.code}"
+          style="--tile-accent:${DEPT_COLORS[d.code]};"
+          title="${d.code} // ${d.name[state.lang]}"
+          aria-label="${d.code} ${d.name[state.lang]}">
+          <img src="${d.logo}" alt="HuRV ${d.code} ${d.name[state.lang]}" />
+        </button>
+      `).join("");
+
+      root.innerHTML = `
+        <section class="home-stage">
+          <div class="home-brand-wrap">
+            <img class="home-brand-logo" src="${mainLogoSrc}" alt="HuRV" />
+          </div>
+          <div class="home-dept-row">
+            ${tilesHtml}
+          </div>
+        </section>
+      `;
+
+      root.querySelectorAll("[data-home-dept]").forEach(btn => {
+        btn.onclick = () => {
+          state.view = "dept";
+          state.activeDeptCode = btn.dataset.homeDept;
+          renderSidebar();
+          renderMain();
+          if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
+        };
+      });
+    }
+
+    function renderCalendarView() {
       const t = UI[state.lang];
       const root = document.getElementById("root");
       const year = state.calYear;
@@ -3090,20 +3191,20 @@
         if (isMinMonth) return;
         state.calMonth--;
         if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
-        renderHomeCalendar();
+        renderCalendarView();
       };
 
       nextBtn.onclick = () => {
         if (isMaxMonth) return;
         state.calMonth++;
         if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
-        renderHomeCalendar();
+        renderCalendarView();
       };
 
       root.querySelectorAll(".filter-chip").forEach(btn => {
         btn.onclick = () => {
           state.calFilter = btn.dataset.tag;
-          renderHomeCalendar();
+          renderCalendarView();
         };
       });
 
@@ -3118,7 +3219,7 @@
       root.querySelectorAll(".cal-ev-del").forEach(btn => {
         btn.onclick = () => {
           calendarEvents = calendarEvents.filter(e => e.id !== btn.dataset.del);
-          renderHomeCalendar();
+          renderCalendarView();
           persistCalendar();
         };
       });
@@ -3136,14 +3237,15 @@
           state.calYear = y;
           state.calMonth = m - 1;
           state.selectedDate = date;
-          renderHomeCalendar();
+          renderCalendarView();
           persistCalendar();
         };
       }
     }
 
     function renderMain() {
-      if (state.view === "home") renderHomeCalendar();
+      if (state.view === "home") renderHomeView();
+      else if (state.view === "calendar") renderCalendarView();
       else if (state.view === "spec") renderSpecView();
       else if (state.view === "network") renderNetworkView();
       else if (state.view === "crew") renderCrewView();
@@ -3164,6 +3266,13 @@
     };
     document.getElementById("homeBtn").onclick = goHome;
     document.getElementById("navHomeBtn").onclick = goHome;
+
+    document.getElementById("navCalBtn").onclick = () => {
+      state.view = "calendar";
+      renderSidebar();
+      renderMain();
+      if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
+    };
 
     document.getElementById("navSpecBtn").onclick = () => {
       state.view = "spec";
