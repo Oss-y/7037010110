@@ -1473,14 +1473,14 @@
       font-size: 11px;
     }
   
-    /* MINIMAL HOME SCREEN — AMORPHOUS ORGANIC SURFACES */
+    /* MINIMAL HOME SCREEN — CHAMPION SELECT AMORPHOUS EMBLEMS */
     .home-stage {
       min-height: calc(100vh - 130px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 64px;
+      gap: 48px;
       padding: 24px 16px 56px;
     }
     .home-brand-wrap {
@@ -1489,111 +1489,176 @@
       justify-content: center;
     }
     .home-brand-logo {
-      width: clamp(190px, 25vw, 320px);
+      width: clamp(165px, 21vw, 270px);
       height: auto;
       display: block;
       user-select: none;
+    }
+    .home-select-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
     }
     .home-dept-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: clamp(22px, 3.2vw, 44px);
-      max-width: 1040px;
+      gap: clamp(20px, 2.6vw, 36px);
     }
     .home-dept-tile {
       position: relative;
-      width: clamp(148px, 14.5vw, 196px);
-      height: clamp(148px, 14.5vw, 196px);
-      background: var(--tile-accent, #ffffff);
+      width: clamp(88px, 8.2vw, 114px);
+      height: clamp(88px, 8.2vw, 114px);
+      background: transparent;
       border: none;
-      padding: 17%;
+      padding: 0;
       cursor: pointer;
       display: grid;
       place-items: center;
-      overflow: hidden;
+      overflow: visible;
+      transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease,
+        filter 0.3s ease;
+    }
+    /* Organic amorphous surface sitting behind the logo */
+    .home-dept-tile .blob-surface {
+      position: absolute;
+      inset: 0;
+      background: var(--tile-accent, #ffffff);
       transition:
         border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.38s ease,
-        box-shadow 0.42s ease;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.38s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
     }
+    /* Subtle organic lock-in ring around the amorphous surface */
+    .home-dept-tile .blob-ring {
+      position: absolute;
+      inset: -7px;
+      border: 1px solid color-mix(in srgb, var(--tile-accent, #ffffff) 0%, transparent);
+      pointer-events: none;
+      transition:
+        border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.32s ease,
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Department logo rides cleanly on top of the amorphous surface */
     .home-dept-tile img {
-      width: 100%;
-      height: 100%;
+      position: relative;
+      z-index: 2;
+      width: 78%;
+      height: 78%;
       object-fit: contain;
       display: block;
       pointer-events: none;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Four unique hand-drawn amorphous silhouettes matching HuRV organic curves */
-    .home-dept-tile.blob-01 {
+    /* 4 distinct organic shapes echoing HuRV lettering */
+    .home-dept-tile.blob-01 .blob-surface,
+    .home-dept-tile.blob-01 .blob-ring {
       border-radius: 58% 42% 63% 37% / 44% 56% 44% 56%;
-      transform: translateY(-6px) rotate(-2deg);
     }
-    .home-dept-tile.blob-02 {
+    .home-dept-tile.blob-02 .blob-surface,
+    .home-dept-tile.blob-02 .blob-ring {
       border-radius: 41% 59% 46% 54% / 58% 39% 61% 42%;
-      transform: translateY(10px) rotate(1.5deg);
     }
-    .home-dept-tile.blob-03 {
+    .home-dept-tile.blob-03 .blob-surface,
+    .home-dept-tile.blob-03 .blob-ring {
       border-radius: 64% 36% 48% 52% / 49% 62% 38% 51%;
-      transform: translateY(-4px) rotate(-1.2deg);
     }
-    .home-dept-tile.blob-04 {
+    .home-dept-tile.blob-04 .blob-surface,
+    .home-dept-tile.blob-04 .blob-ring {
       border-radius: 47% 53% 39% 61% / 61% 45% 55% 39%;
-      transform: translateY(8px) rotate(2deg);
     }
-    /* Fluid organic morph + glow on hover */
-    .home-dept-tile.blob-01:hover,
-    .home-dept-tile.blob-01:focus-visible {
-      border-radius: 44% 56% 41% 59% / 58% 42% 58% 42%;
-      transform: translateY(-13px) scale(1.06) rotate(1deg);
-    }
-    .home-dept-tile.blob-02:hover,
-    .home-dept-tile.blob-02:focus-visible {
-      border-radius: 57% 43% 60% 40% / 43% 57% 43% 57%;
-      transform: translateY(2px) scale(1.06) rotate(-1.5deg);
-    }
-    .home-dept-tile.blob-03:hover,
-    .home-dept-tile.blob-03:focus-visible {
-      border-radius: 45% 55% 62% 38% / 60% 40% 60% 40%;
-      transform: translateY(-11px) scale(1.06) rotate(1.5deg);
-    }
-    .home-dept-tile.blob-04:hover,
-    .home-dept-tile.blob-04:focus-visible {
-      border-radius: 61% 39% 54% 46% / 42% 58% 42% 58%;
-      transform: translateY(0px) scale(1.06) rotate(-1deg);
+    /* Champion-select sibling dim on hover */
+    .home-dept-row:hover .home-dept-tile:not(:hover) {
+      opacity: 0.34;
+      transform: scale(0.93);
+      filter: saturate(0.45);
     }
     .home-dept-tile:hover,
     .home-dept-tile:focus-visible {
       outline: none;
+      transform: translateY(-7px) scale(1.13);
+      z-index: 4;
+    }
+    .home-dept-tile.blob-01:hover .blob-surface,
+    .home-dept-tile.blob-01:focus-visible .blob-surface,
+    .home-dept-tile.blob-01:hover .blob-ring,
+    .home-dept-tile.blob-01:focus-visible .blob-ring {
+      border-radius: 44% 56% 41% 59% / 58% 42% 58% 42%;
+    }
+    .home-dept-tile.blob-02:hover .blob-surface,
+    .home-dept-tile.blob-02:focus-visible .blob-surface,
+    .home-dept-tile.blob-02:hover .blob-ring,
+    .home-dept-tile.blob-02:focus-visible .blob-ring {
+      border-radius: 57% 43% 60% 40% / 43% 57% 43% 57%;
+    }
+    .home-dept-tile.blob-03:hover .blob-surface,
+    .home-dept-tile.blob-03:focus-visible .blob-surface,
+    .home-dept-tile.blob-03:hover .blob-ring,
+    .home-dept-tile.blob-03:focus-visible .blob-ring {
+      border-radius: 45% 55% 62% 38% / 60% 40% 60% 40%;
+    }
+    .home-dept-tile.blob-04:hover .blob-surface,
+    .home-dept-tile.blob-04:focus-visible .blob-surface,
+    .home-dept-tile.blob-04:hover .blob-ring,
+    .home-dept-tile.blob-04:focus-visible .blob-ring {
+      border-radius: 61% 39% 54% 46% / 42% 58% 42% 58%;
+    }
+    .home-dept-tile:hover .blob-surface,
+    .home-dept-tile:focus-visible .blob-surface {
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.8),
-        0 0 38px color-mix(in srgb, var(--tile-accent, #ffffff) 44%, transparent);
+        0 14px 32px rgba(0, 0, 0, 0.85),
+        0 0 30px color-mix(in srgb, var(--tile-accent, #ffffff) 48%, transparent);
+    }
+    .home-dept-tile:hover .blob-ring,
+    .home-dept-tile:focus-visible .blob-ring {
+      border-color: color-mix(in srgb, var(--tile-accent, #ffffff) 70%, transparent);
+      transform: scale(1.06);
     }
     .home-dept-tile:hover img,
     .home-dept-tile:focus-visible img {
-      transform: scale(1.05);
+      transform: scale(1.07);
+    }
+    /* Minimal champion-select hover readout (invisible at rest) */
+    .home-select-readout {
+      min-height: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      pointer-events: none;
+      text-align: center;
+    }
+    .home-select-readout.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .home-readout-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .home-readout-crew {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
     }
     @media (max-width: 720px) {
-      .home-stage { gap: 42px; min-height: calc(100vh - 110px); }
-      .home-dept-row {
-        display: grid;
-        grid-template-columns: repeat(2, auto);
-        gap: 22px;
-      }
-      .home-dept-tile {
-        width: clamp(134px, 38vw, 168px);
-        height: clamp(134px, 38vw, 168px);
-      }
-      .home-dept-tile.blob-01,
-      .home-dept-tile.blob-02,
-      .home-dept-tile.blob-03,
-      .home-dept-tile.blob-04 {
-        transform: none;
-      }
+      .home-stage { gap: 36px; min-height: calc(100vh - 110px); }
+      .home-dept-row { gap: 18px; }
+      .home-dept-tile { width: 84px; height: 84px; }
     }
 
   </style>
@@ -3108,27 +3173,59 @@
       const mainLogoEl = document.querySelector(".brand-logo");
       const mainLogoSrc = mainLogoEl ? mainLogoEl.src : "";
 
-      const tilesHtml = DEPARTMENTS.map(d => `
-        <button type="button" class="home-dept-tile blob-${d.code}" data-home-dept="${d.code}"
-          style="--tile-accent:${DEPT_COLORS[d.code]};"
-          title="${d.code} // ${d.name[state.lang]}"
-          aria-label="${d.code} ${d.name[state.lang]}">
-          <img src="${DEPT_HOME_INK[d.code] || d.logo}" alt="HuRV ${d.code} ${d.name[state.lang]}" />
-        </button>
-      `).join("");
+      const tilesHtml = DEPARTMENTS.map(d => {
+        const crewStr = d.crew.map(c => `@${c.nick}`).join(" · ");
+        return `
+          <button type="button" class="home-dept-tile blob-${d.code}"
+            data-home-dept="${d.code}"
+            data-dept-title="${d.code} // ${d.name[state.lang]}"
+            data-dept-crew="${crewStr}"
+            data-dept-color="${DEPT_COLORS[d.code]}"
+            style="--tile-accent:${DEPT_COLORS[d.code]};"
+            aria-label="${d.code} ${d.name[state.lang]}">
+            <span class="blob-ring" aria-hidden="true"></span>
+            <span class="blob-surface" aria-hidden="true"></span>
+            <img src="${DEPT_HOME_INK[d.code] || d.logo}" alt="HuRV ${d.code} ${d.name[state.lang]}" />
+          </button>
+        `;
+      }).join("");
 
       root.innerHTML = `
         <section class="home-stage">
           <div class="home-brand-wrap">
             <img class="home-brand-logo" src="${mainLogoSrc}" alt="HuRV" />
           </div>
-          <div class="home-dept-row">
-            ${tilesHtml}
+          <div class="home-select-dock">
+            <div class="home-dept-row" id="homeDeptRow">
+              ${tilesHtml}
+            </div>
+            <div class="home-select-readout" id="homeReadout" aria-live="polite">
+              <div class="home-readout-title" id="homeReadoutTitle"></div>
+              <div class="home-readout-crew" id="homeReadoutCrew"></div>
+            </div>
           </div>
         </section>
       `;
 
+      const readout = document.getElementById("homeReadout");
+      const rTitle = document.getElementById("homeReadoutTitle");
+      const rCrew = document.getElementById("homeReadoutCrew");
+
+      const showPreview = (btn) => {
+        rTitle.textContent = btn.dataset.deptTitle;
+        rTitle.style.color = btn.dataset.deptColor;
+        rCrew.textContent = btn.dataset.deptCrew;
+        readout.classList.add("show");
+      };
+      const clearPreview = () => {
+        readout.classList.remove("show");
+      };
+
       root.querySelectorAll("[data-home-dept]").forEach(btn => {
+        btn.addEventListener("mouseenter", () => showPreview(btn));
+        btn.addEventListener("focus", () => showPreview(btn));
+        btn.addEventListener("mouseleave", clearPreview);
+        btn.addEventListener("blur", clearPreview);
         btn.onclick = () => {
           state.view = "dept";
           state.activeDeptCode = btn.dataset.homeDept;
