@@ -261,9 +261,10 @@
     body.sidebar-closed .main { padding-left: 0; }
 
     .container {
-      max-width: 1220px;
+      width: 100%;
+      max-width: 1680px;
       margin: 0 auto;
-      padding: 22px 26px 44px;
+      padding: 24px 36px 52px;
     }
 
     /* Member Hero */
@@ -1160,6 +1161,138 @@
     .crew-dept-btn:hover { border-color: #ffffff; }
     @media (max-width: 860px) {
       .crew-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Real HTML-Card Neural Flow + Dynamic SVG Wires */
+    .net-canvas-box {
+      border: 1px solid var(--border);
+      background: #000000;
+      padding: 22px 24px 26px;
+      margin-bottom: 0;
+      overflow-x: auto;
+      display: block;
+    }
+    .net-board {
+      position: relative;
+      width: 100%;
+      min-width: 760px;
+    }
+    .net-wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+    .net-cols {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1fr 0.85fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .net-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .net-col-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .net-col-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+    }
+    .net-col-stack.gates {
+      gap: 16px;
+    }
+    .net-card {
+      position: relative;
+      background: #000000;
+      border: 1px solid rgba(255,255,255,0.34);
+      padding: 15px 16px 14px 18px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, opacity 0.18s ease, transform 0.14s ease;
+      text-align: left;
+      width: 100%;
+      color: #ffffff;
+    }
+    .net-card:hover {
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .net-card.dimmed {
+      opacity: 0.25;
+    }
+    .net-card.selected {
+      border-width: 2px;
+    }
+    .net-card-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+    .net-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .net-card-title {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .net-card-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .net-card-sub {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .net-card-prog {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    .net-card-prog-fill {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    .net-card.gate {
+      padding: 13px 14px;
+      text-align: center;
+    }
+    .net-card.gate .net-card-title {
+      font-size: 13.5px;
+      letter-spacing: 0.1em;
+    }
+    .net-card.gate .net-card-sub {
+      margin: 4px 0 0;
+      font-size: 11px;
     }
   </style>
 </head>
@@ -2230,6 +2363,96 @@
       return node.label;
     }
 
+    function drawNetWires(visibleEdges, nodeMap, selId) {
+      const board = document.getElementById("netBoard");
+      const svg = document.getElementById("netWires");
+      if (!board || !svg) return;
+
+      const bRect = board.getBoundingClientRect();
+      const W = Math.max(1, board.scrollWidth);
+      const H = Math.max(1, board.scrollHeight);
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const markerColors = [
+        ["01", DEPT_COLORS["01"]],
+        ["02", DEPT_COLORS["02"]],
+        ["03", DEPT_COLORS["03"]],
+        ["04", DEPT_COLORS["04"]],
+        ["MS", DEPT_COLORS["MS"]],
+        ["DIM", "rgba(255,255,255,0.22)"]
+      ];
+      const defsHtml = markerColors.map(([k, col]) => `
+        <marker id="arr_${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${col}" />
+        </marker>
+      `).join("");
+
+      const rects = {};
+      board.querySelectorAll("[data-nid]").forEach(el => {
+        const r = el.getBoundingClientRect();
+        rects[el.dataset.nid] = {
+          left: r.left - bRect.left,
+          right: r.right - bRect.left,
+          top: r.top - bRect.top,
+          bottom: r.bottom - bRect.top,
+          cx: (r.left + r.right) / 2 - bRect.left,
+          cy: (r.top + r.bottom) / 2 - bRect.top
+        };
+      });
+
+      const pathsHtml = visibleEdges.map(e => {
+        const ra = rects[e.from];
+        const rb = rects[e.to];
+        if (!ra || !rb) return "";
+        const a = nodeMap[e.from];
+        const st = getDeptStageStatus(e.from, e.stageIdx);
+        const deptColor = DEPT_COLORS[a.dept] || "#ffffff";
+        const isConnected = !selId || e.from === selId || e.to === selId;
+
+        let d = "";
+        if (Math.abs(ra.cx - rb.cx) < 20) {
+          // Same column vertical handoff (02 <-> 03)
+          const goingDown = ra.cy < rb.cy;
+          const xOff = goingDown ? -26 : 26;
+          const x1 = ra.cx + xOff;
+          const y1 = goingDown ? ra.bottom + 2 : ra.top - 2;
+          const x2 = rb.cx + xOff;
+          const y2 = goingDown ? rb.top - 5 : rb.bottom + 5;
+          const bowX = x1 + (goingDown ? -32 : 32);
+          const midY = (y1 + y2) / 2;
+          d = `M ${x1} ${y1} Q ${bowX} ${midY}, ${x2} ${y2}`;
+        } else if (ra.cx < rb.cx) {
+          // Left to right flow
+          const x1 = ra.right + 2;
+          const y1 = ra.cy;
+          const x2 = rb.left - 5;
+          const y2 = rb.cy;
+          const dx = Math.max(36, (x2 - x1) * 0.48);
+          d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+        } else {
+          // Feedback right-to-left (02 -> 01): clean arc above
+          const x1 = ra.left - 2;
+          const y1 = ra.top + 14;
+          const x2 = rb.right + 5;
+          const y2 = rb.top + 14;
+          const midX = (x1 + x2) / 2;
+          const bowY = Math.min(y1, y2) - 44;
+          d = `M ${x1} ${y1} Q ${midX} ${bowY}, ${x2} ${y2}`;
+        }
+
+        const strokeColor = isConnected ? deptColor : "rgba(255,255,255,0.07)";
+        const markerKey = isConnected ? a.dept : "DIM";
+        const strokeWidth = isConnected ? (selId ? 2.4 : (st === "done" ? 2.2 : st === "in_progress" ? 1.9 : 1.35)) : 1;
+        const dash = st === "done" ? "" : (st === "in_progress" ? "7 5" : "3 5");
+        const opacity = isConnected ? (st === "pending" ? (selId ? 0.78 : 0.48) : 0.96) : 0.22;
+        const flowCls = (st === "in_progress" && isConnected) ? "flowing" : "";
+
+        return `<path class="net-edge ${flowCls}" d="${d}" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="${opacity}" marker-end="url(#arr_${markerKey})" />`;
+      }).join("");
+
+      svg.innerHTML = `<defs>${defsHtml}</defs>${pathsHtml}`;
+    }
+
     function renderNetworkView() {
       const t = UI[state.lang];
       const root = document.getElementById("root");
@@ -2241,101 +2464,37 @@
 
       const visibleEdges = NET_EDGES.filter(e => stageF === 0 || e.stageIdx === stageF);
 
-      const markerColors = [
-        ["01", DEPT_COLORS["01"]],
-        ["02", DEPT_COLORS["02"]],
-        ["03", DEPT_COLORS["03"]],
-        ["04", DEPT_COLORS["04"]],
-        ["MS", DEPT_COLORS["MS"]],
-        ["DIM", "rgba(255,255,255,0.25)"]
-      ];
-      const defsHtml = markerColors.map(([k, col]) => `
-        <marker id="arr_${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${col}" />
-        </marker>
-      `).join("");
-
-      const layerXs = [130, 425, 725, 995];
-      const layersHtml = t.netLayers.map((lbl, idx) => `
-        <text x="${layerXs[idx]}" y="22" text-anchor="middle" fill="rgba(255,255,255,0.34)" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">${lbl}</text>
-      `).join("");
-
-      const edgesHtml = visibleEdges.map(e => {
-        const a = nodeMap[e.from];
-        const b = nodeMap[e.to];
-        const st = getDeptStageStatus(e.from, e.stageIdx);
-        const deptColor = DEPT_COLORS[a.dept] || "#ffffff";
-        const isConnected = !selId || e.from === selId || e.to === selId;
-
-        const wA = a.type === "gate" ? 56 : 86;
-        const wB = b.type === "gate" ? 56 : 86;
-        let x1, y1, x2, y2, d;
-
-        if (a.x < b.x) {
-          x1 = a.x + wA; y1 = a.y;
-          x2 = b.x - wB - 4; y2 = b.y;
-          const dx = Math.max(52, (x2 - x1) * 0.48);
-          d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
-        } else if (a.x > b.x) {
-          x1 = a.x - wA; y1 = a.y - 16;
-          x2 = b.x + wB + 4; y2 = b.y - 18;
-          const midX = (x1 + x2) / 2;
-          const bowY = Math.min(y1, y2) - 52;
-          d = `M ${x1} ${y1} Q ${midX} ${bowY}, ${x2} ${y2}`;
-        } else {
-          const goingDown = a.y < b.y;
-          const offsetX = goingDown ? -24 : 24;
-          x1 = a.x + offsetX; y1 = goingDown ? a.y + 32 : a.y - 32;
-          x2 = b.x + offsetX; y2 = goingDown ? b.y - 36 : b.y + 36;
-          const bowX = x1 + (goingDown ? -42 : 42);
-          const midY = (y1 + y2) / 2;
-          d = `M ${x1} ${y1} Q ${bowX} ${midY}, ${x2} ${y2}`;
-        }
-
-        const strokeColor = isConnected ? deptColor : "rgba(255,255,255,0.07)";
-        const markerKey = isConnected ? a.dept : "DIM";
-        const strokeWidth = isConnected ? (selId ? 2.3 : (st === "done" ? 2.1 : st === "in_progress" ? 1.8 : 1.25)) : 1;
-        const dash = st === "done" ? "" : (st === "in_progress" ? "7 5" : "3 5");
-        const opacity = isConnected ? (st === "pending" ? (selId ? 0.72 : 0.45) : 0.95) : 0.22;
-        const flowCls = (st === "in_progress" && isConnected) ? "flowing" : "";
-
-        return `<path class="net-edge ${flowCls}" d="${d}" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="${opacity}" marker-end="url(#arr_${markerKey})" />`;
-      }).join("");
-
-      const nodesHtml = NET_NODES.map(n => {
+      const renderCard = (id) => {
+        const n = nodeMap[id];
         const col = DEPT_COLORS[n.dept];
         const isSel = selId === n.id;
         const isNeighbor = !selId || isSel || visibleEdges.some(e => (e.from === selId && e.to === n.id) || (e.to === selId && e.from === n.id));
-        const op = isNeighbor ? 1 : 0.26;
+        const cls = `net-card ${n.type === "gate" ? "gate" : ""} ${isSel ? "selected" : ""} ${isNeighbor ? "" : "dimmed"}`;
+        const borderStyle = isSel ? `border-color:${col};` : "";
 
         if (n.type === "gate") {
-          const w = 112, h = 50;
-          const x = n.x - w / 2, y = n.y - h / 2;
           return `
-            <g class="net-node" data-nid="${n.id}" opacity="${op}">
-              <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" fill="#000000" stroke="${isSel ? "#ffffff" : "rgba(255,255,255,0.45)"}" stroke-width="${isSel ? 2.2 : 1.1}" />
-              <text x="${n.x}" y="${n.y - 3}" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1">${getNodeLabel(n)}</text>
-              <text x="${n.x}" y="${n.y + 13}" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="9.5">${n.sub[state.lang]}</text>
-            </g>
+            <button type="button" class="${cls}" data-nid="${n.id}" style="${borderStyle}">
+              <div class="net-card-title">${getNodeLabel(n)}</div>
+              <div class="net-card-sub">${n.sub[state.lang]}</div>
+            </button>
           `;
         }
 
-        const w = 172, h = 64;
-        const x = n.x - w / 2, y = n.y - h / 2;
         const doneCount = getDeptProgress(n.id);
-        const progW = Math.round(((w - 24) * doneCount) / 5);
+        const pct = (doneCount / 5) * 100;
         return `
-          <g class="net-node" data-nid="${n.id}" opacity="${op}">
-            <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" fill="#000000" stroke="${isSel ? col : "rgba(255,255,255,0.4)"}" stroke-width="${isSel ? 2.4 : 1.1}" />
-            <rect x="${x}" y="${y}" width="4" height="${h}" fill="${col}" />
-            <text x="${x + 14}" y="${y + 23}" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">${getNodeLabel(n)}</text>
-            <text x="${x + w - 10}" y="${y + 22}" text-anchor="end" fill="${col}" font-family="ui-monospace, monospace" font-size="10" font-weight="700">${doneCount}/5</text>
-            <text x="${x + 14}" y="${y + 40}" fill="rgba(255,255,255,0.62)" font-family="ui-monospace, monospace" font-size="9.5">${n.sub[state.lang]}</text>
-            <rect x="${x + 14}" y="${y + 50}" width="${w - 24}" height="3" fill="rgba(255,255,255,0.12)" />
-            <rect x="${x + 14}" y="${y + 50}" width="${progW}" height="3" fill="${col}" />
-          </g>
+          <button type="button" class="${cls}" data-nid="${n.id}" style="${borderStyle}">
+            <span class="net-card-bar" style="background:${col};"></span>
+            <div class="net-card-top">
+              <span class="net-card-title">${getNodeLabel(n)}</span>
+              <span class="net-card-count" style="color:${col};">${doneCount}/5</span>
+            </div>
+            <div class="net-card-sub">${n.sub[state.lang]}</div>
+            <div class="net-card-prog"><div class="net-card-prog-fill" style="width:${pct}%; background:${col};"></div></div>
+          </button>
         `;
-      }).join("");
+      };
 
       const stageBarHtml = t.netStages.map((lbl, idx) => `
         <button class="filter-chip ${stageF === idx ? "active" : ""}" data-sf="${idx}">${lbl}</button>
@@ -2425,12 +2584,27 @@
 
         <section class="net-main-grid">
           <div class="net-canvas-box">
-            <svg class="net-svg" viewBox="0 0 1100 460" role="img" aria-label="HuRV Master Plan Map">
-              <defs>${defsHtml}</defs>
-              ${layersHtml}
-              ${edgesHtml}
-              ${nodesHtml}
-            </svg>
+            <div class="net-board" id="netBoard">
+              <svg class="net-wires" id="netWires" aria-hidden="true"></svg>
+              <div class="net-cols">
+                <div class="net-col">
+                  <div class="net-col-head">${t.netLayers[0]}</div>
+                  <div class="net-col-stack">${renderCard("01")}</div>
+                </div>
+                <div class="net-col">
+                  <div class="net-col-head">${t.netLayers[1]}</div>
+                  <div class="net-col-stack">${renderCard("02")}${renderCard("03")}</div>
+                </div>
+                <div class="net-col">
+                  <div class="net-col-head">${t.netLayers[2]}</div>
+                  <div class="net-col-stack">${renderCard("04")}</div>
+                </div>
+                <div class="net-col">
+                  <div class="net-col-head">${t.netLayers[3]}</div>
+                  <div class="net-col-stack gates">${renderCard("ms_tyr")}${renderCard("ms_ktr")}${renderCard("ms_vid")}${renderCard("ms_fin")}</div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <aside class="net-info-panel">
@@ -2443,9 +2617,14 @@
         ${inspectorHtml}
       `;
 
-      root.querySelectorAll(".net-node").forEach(g => {
-        g.onclick = () => {
-          const nid = g.dataset.nid;
+      requestAnimationFrame(() => drawNetWires(visibleEdges, nodeMap, selId));
+      window._hurvRedrawWires = () => {
+        if (state.view === "network") drawNetWires(visibleEdges, nodeMap, selId);
+      };
+
+      root.querySelectorAll(".net-card").forEach(btn => {
+        btn.onclick = () => {
+          const nid = btn.dataset.nid;
           state.netSelected = (state.netSelected === nid) ? null : nid;
           renderNetworkView();
         };
@@ -2662,7 +2841,9 @@
 
     document.getElementById("menuToggle").onclick = () => {
       document.body.classList.toggle("sidebar-closed");
+      setTimeout(() => { if (window._hurvRedrawWires) window._hurvRedrawWires(); }, 220);
     };
+    window.addEventListener("resize", () => { if (window._hurvRedrawWires) window._hurvRedrawWires(); });
 
     const goHome = () => {
       state.view = "home";
