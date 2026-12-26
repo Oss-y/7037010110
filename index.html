@@ -2865,18 +2865,18 @@
         shortSub: { tr: "Gemi İnşaatı & Makineleri Müh.", en: "Naval Architecture & Marine Eng." },
         status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
         stats: [
-          { key: "hull",   tr: "GÖVDE / CFD",  en: "HULL / CFD",  val: 4 },
-          { key: "cad",    tr: "CAD / ÜRETİM", en: "CAD / BUILD", val: 4 },
-          { key: "lead",   tr: "SİSTEM / SPEC",en: "SYSTEM / SPEC",val: 4 },
-          { key: "gazebo", tr: "GAZEBO",       en: "GAZEBO",      val: 2 }
+          { key: "hull_cad", tr: "HULL & CAD",   en: "HULL & CAD",     val: 4 },
+          { key: "cfd",      tr: "CFD / ANALİZ", en: "CFD / ANALYSIS", val: 4 },
+          { key: "hardware", tr: "DONANIM",      en: "HARDWARE",       val: 3 },
+          { key: "sim",      tr: "SİMÜLASYON",   en: "SIMULATION",     val: 2 }
         ],
         focus: {
-          tr: "HuRV-1 ana gövde tasarımı, hidrostatik, stabilite, OpenFOAM CFD, mekanik üretim, Rhino teknik CAD görselleri ve Gazebo URDF/gövde modeli.",
-          en: "HuRV-1 main hull design, hydrostatics, stability, OpenFOAM CFD, mechanical fabrication, Rhino technical CAD visuals & Gazebo URDF/hull model."
+          tr: "Gövdeyle ilgili her şey (tasarım, Rhino modelleme, CFD/hidrodinamik analiz, üretim), 02 güç bütçesine göre ana donanım & batarya seçimi ve simülasyonda model yükleme + Sea State 2 deniz koşullarını kurma.",
+          en: "End-to-end hull work (design, Rhino CAD, CFD/hydrodynamics, fabrication), main hardware & battery selection from 02 power budget, plus simulation model import & Sea State 2 sea-state setup."
         },
         depts: [
           { code: "01", label: { tr: "01 · İDA Tasarım (Lider)", en: "01 · USV Design (Lead)" } },
-          { code: "03", label: { tr: "03 · Simülasyon (Gazebo)", en: "03 · Simulation (Gazebo)" } }
+          { code: "03", label: { tr: "03 · Simülasyon", en: "03 · Simulation" } }
         ]
       },
       {
@@ -2889,18 +2889,18 @@
         shortSub: { tr: "Yapay Zeka Müh. (BAU)", en: "AI Engineering (BAU)" },
         status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
         stats: [
-          { key: "rf",     tr: "RF / DONANIM", en: "RF / HARDWARE", val: 4 },
-          { key: "gcs",    tr: "YKİ / SAHA",   en: "GCS / FIELD",   val: 4 },
-          { key: "usb",    tr: "USB / LOG",    en: "USB / LOGS",    val: 3 },
-          { key: "gazebo", tr: "GAZEBO",       en: "GAZEBO",        val: 2 }
+          { key: "elec", tr: "ELEKTRONİK",   en: "ELECTRONICS", val: 4 },
+          { key: "rf",   tr: "RF / KUMANDA", en: "RF / RADIO",  val: 3 },
+          { key: "sim",  tr: "SİMÜLASYON",   en: "SIMULATION",  val: 2 },
+          { key: "saha", tr: "SAHA",         en: "FIELD",       val: 4 }
         ],
         focus: {
-          tr: "Sub-GHz RF haberleşme, güç dağıtımı, çift güç kesici, kapalı çadır YKİ operatörlüğü, 20 dk USB veri teslimi ve Gazebo/ROS2 ortak kurulumu.",
-          en: "Sub-GHz RF comms, power distribution, dual kill-switch, blind-tent GCS operation, 20-min USB log handover & Gazebo/ROS2 co-setup."
+          tr: "DALGA-0 ve HuRV-1 elektronik kablolama, devreler, güç dağıtımı, 01 için güç bütçesi (V/A/W), sub-GHz RF kumanda & çift güç kesici, 02 içi Toad koordinasyonu, ortak simülasyon kurulumu ve saha/kör çadır operasyonu.",
+          en: "DALGA-0 & HuRV-1 wiring, circuits, power distribution, power budget (V/A/W) for 01, sub-GHz RF radio & dual kill-switch, in-dept coordination with Toad, co-simulation setup & blind-tent field operations."
         },
         depts: [
           { code: "02", label: { tr: "02 · Haberleşme & Otonomi", en: "02 · Comms & Autonomy" } },
-          { code: "03", label: { tr: "03 · Simülasyon (Gazebo)", en: "03 · Simulation (Gazebo)" } }
+          { code: "03", label: { tr: "03 · Simülasyon", en: "03 · Simulation" } }
         ]
       },
       {
@@ -2913,18 +2913,18 @@
         shortSub: { tr: "Siber Güvenlik · Arka Plan", en: "Cybersecurity · Behind-the-Scenes" },
         status: { tr: "ARKA PLAN", en: "BEHIND SCENES", muted: true },
         stats: [
-          { key: "vision", tr: "GÖRÜNTÜ / AI", en: "VISION / AI", val: 4 },
-          { key: "ros2",   tr: "ROS2 / SEYİR", en: "ROS2 / NAV",  val: 4 },
-          { key: "gcs",    tr: "YKİ / LOG",    en: "GCS / LOGS",  val: 3 },
-          { key: "gazebo", tr: "GAZEBO",       en: "GAZEBO",      val: 3 }
+          { key: "vision",   tr: "AI / VISION",  en: "AI / VISION",  val: 4 },
+          { key: "autonomy", tr: "OTONOMİ",      en: "AUTONOMY",     val: 3 },
+          { key: "sim",      tr: "SİMÜLASYON",   en: "SIMULATION",   val: 3 },
+          { key: "gcs_log",  tr: "GCS & LOGGER", en: "GCS & LOGGER", val: 3 }
         ],
         focus: {
-          tr: "Araç üzeri RAL şamandıra/hedef görüntü işleme, dinamik costmap, jüri USB koordinat yükleyici, 3-dosya otomatik log hattı ve ROS2-Gazebo köprü desteği.",
-          en: "Onboard RAL buoy/target computer vision, dynamic costmap, jury USB coordinate loader, automated 3-file logger & ROS2-Gazebo bridge guidance."
+          tr: "AI model eğitimi ve RAL şamandıra/hedef tespiti, otonom karar/rota & engel haritası (Parkur 1–3 otomatik geçiş), simülasyonda AI entegrasyonu, jüri USB koordinat yükleyici, 3-dosya otomatik kayıtçı ve kör çadır GCS arayüzü.",
+          en: "AI training & RAL buoy/target detection, autonomous navigation/costmap (Courses 1–3 auto-transitions), AI integration in simulation, jury USB coordinate loader, 3-file automated logger & blind-tent GCS UI."
         },
         depts: [
           { code: "02", label: { tr: "02 · Haberleşme & Otonomi", en: "02 · Comms & Autonomy" } },
-          { code: "03", label: { tr: "03 · Simülasyon (ROS2)", en: "03 · Simulation (ROS2)" } }
+          { code: "03", label: { tr: "03 · Simülasyon", en: "03 · Simulation" } }
         ]
       },
       {
@@ -2937,14 +2937,14 @@
         shortSub: { tr: "Yapay Zeka Müh. (BAU)", en: "AI Engineering (BAU)" },
         status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
         stats: [
-          { key: "kys",     tr: "T3 KYS / OPS",  en: "T3 KYS / OPS",  val: 4 },
-          { key: "reports", tr: "RAPOR / VİDEO", en: "REPORTS / VID", val: 4 },
-          { key: "sponsor", tr: "SPONSORLUK",    en: "SPONSORSHIP",   val: 4 },
-          { key: "spec",    tr: "ŞARTNAME",      en: "SPEC RULES",    val: 3 }
+          { key: "spec",    tr: "ŞARTNAME",      en: "SPEC & RULES",   val: 4 },
+          { key: "reports", tr: "RAPORLAMA",     en: "REPORTING",      val: 4 },
+          { key: "sponsor", tr: "SPONSOR & PR",  en: "SPONSOR & PR",   val: 4 },
+          { key: "ops",     tr: "TAKİP & OPS",   en: "TRACKING & OPS", val: 4 }
         ],
         focus: {
-          tr: "T3 KYS ve resmi İDA E-posta Grubu/Q&A takibi, TYR ve KTR (≤30 sayfa) koordinasyonu, 31 Mayıs 3 bölmeli video kurgusu, sponsorluk ve final lojistiği.",
-          en: "T3 KYS & official USV Email Group/Q&A tracking, TQR & CDR (≤30p) coordination, 31 May 3-pane video assembly, sponsorship & finals logistics."
+          tr: "İletişim sorumlusu, takım ilerleme takibi, yarışma şartnamesine tam hâkimiyet ve kural bazlı yönlendirme, raporlamaya destek + final raporun son kontrolü/yüklemesi, sponsorluk görüşmeleri ve marketing.",
+          en: "Communication officer, team progress tracking, full competition rulebook mastery & compliance guidance, reporting support + final report QA/upload, sponsorship outreach & marketing."
         },
         depts: [
           { code: "04", label: { tr: "04 · Operasyon (Lider)", en: "04 · Operations (Lead)" } }
@@ -2964,21 +2964,21 @@
     ];
 
     const NET_EDGES = [
-      { from: "01", to: "02",     stageIdx: 1, tr: "Su geçirmez bölme ölçüleri & fiziksel güç kesici montaj yeri", en: "Watertight bay dimensions & physical kill-switch mount" },
-      { from: "02", to: "01",     stageIdx: 1, tr: "Elektronik & batarya ağırlık/hacim bütçesi (LCG/VCG için)", en: "Electronics & battery weight/volume budget (for LCG/VCG)" },
-      { from: "01", to: "03",     stageIdx: 2, tr: "HuRV-1 Rhino CAD mesh, URDF/atalet & hidrodinamik katsayılar", en: "HuRV-1 Rhino CAD mesh, URDF/inertia & hydrodynamic params" },
-      { from: "03", to: "02",     stageIdx: 2, tr: "Sea State 2 & RAL şamandıralı Gazebo ROS2 sensör akışı", en: "Sea State 2 & RAL buoy Gazebo ROS2 sensor streams" },
-      { from: "02", to: "03",     stageIdx: 2, tr: "Parkur-1/2/3 otonomi & kontrol düğümleri (KTR simülasyon testi)", en: "Courses 1–3 autonomy & control nodes (CDR sim test)" },
-      { from: "01", to: "04",     stageIdx: 1, tr: "TYR/KTR gövde, stabilite, CFD ve 3 görünüş bölümleri", en: "TQR/CDR hull, stability, CFD & 3-view sections" },
-      { from: "02", to: "04",     stageIdx: 1, tr: "TYR/KTR elektronik, RF planı, çift güç kesici ve otonomi bölümleri", en: "TQR/CDR electronics, RF plan, dual kill-switch & autonomy sections" },
-      { from: "03", to: "04",     stageIdx: 2, tr: "1–2 dk zorunlu Gazebo KTR simülasyon videosu", en: "Mandatory 1–2 min Gazebo CDR simulation video" },
-      { from: "04", to: "ms_tyr", stageIdx: 1, tr: "TYR T3 KYS yüklemesi & maddi destek başvurusu (05.02)", en: "TQR T3 KYS upload & financial support request (05 Feb)" },
-      { from: "04", to: "ms_ktr", stageIdx: 2, tr: "KTR (≤30 sayfa) + Gazebo sim videosu & kadro kilidi (26.03)", en: "CDR (≤30p) + Gazebo sim video & roster lock (26 Mar)" },
-      { from: "02", to: "ms_vid", stageIdx: 3, tr: "Canlı YKİ, senkron grafikler ve uzaktan güç kesme su testi", en: "Live GCS, synced plots & remote power cut-off water trial" },
-      { from: "04", to: "ms_vid", stageIdx: 3, tr: "3 bölmeli YouTube Liste Dışı Yetkinlik Videosu (31.05)", en: "3-pane YouTube Unlisted Autonomy Demo Video (31 May)" },
+      { from: "01", to: "02",     stageIdx: 1, tr: "Su geçirmez bölme ölçüleri, seçilen ana donanım/batarya & kill-switch montaj yeri", en: "Watertight bay dimensions, selected main hardware/battery & kill-switch mount" },
+      { from: "02", to: "01",     stageIdx: 1, tr: "Toplam güç bütçesi (V/A/W) + elektronik ağırlık/hacim (batarya ve donanım seçimi için)", en: "Total power budget (V/A/W) + electronics weight/volume (for battery & hardware selection)" },
+      { from: "01", to: "03",     stageIdx: 2, tr: "HuRV-1 Rhino CAD mesh, URDF/atalet & Sea State 2 deniz/parkur ortamı", en: "HuRV-1 Rhino CAD mesh, URDF/inertia & Sea State 2 sea/course environment" },
+      { from: "03", to: "02",     stageIdx: 2, tr: "Sea State 2 & RAL şamandıralı simülasyon sensör/kamera akışı", en: "Sea State 2 & RAL buoy simulation sensor/camera streams" },
+      { from: "02", to: "03",     stageIdx: 2, tr: "Paşa kontrol köprüsü + Toad AI/otonomi düğümleri (Parkur 1–3 testi)", en: "Paşa control bridge + Toad AI/autonomy nodes (Courses 1–3 testing)" },
+      { from: "01", to: "04",     stageIdx: 1, tr: "TYR/KTR gövde, stabilite, CFD, donanım seçimi ve 3 görünüş bölümleri", en: "TQR/CDR hull, stability, CFD, hardware selection & 3-view sections" },
+      { from: "02", to: "04",     stageIdx: 1, tr: "TYR/KTR elektronik, RF planı, çift güç kesici, AI/otonomi & GCS bölümleri", en: "TQR/CDR electronics, RF plan, dual kill-switch, AI/autonomy & GCS sections" },
+      { from: "03", to: "04",     stageIdx: 2, tr: "1–2 dk zorunlu KTR simülasyon videosu", en: "Mandatory 1–2 min CDR simulation video" },
+      { from: "04", to: "ms_tyr", stageIdx: 1, tr: "TYR son kontrolü, T3 KYS yüklemesi & maddi destek başvurusu (05.02)", en: "TQR final QA, T3 KYS upload & financial support request (05 Feb)" },
+      { from: "04", to: "ms_ktr", stageIdx: 2, tr: "KTR (≤30 sayfa) son kontrol + simülasyon videosu & kadro kilidi (26.03)", en: "CDR (≤30p) final QA + simulation video & roster lock (26 Mar)" },
+      { from: "02", to: "ms_vid", stageIdx: 3, tr: "Canlı YKİ/logger, otonom sürüş ve uzaktan güç kesme su testi", en: "Live GCS/logger, autonomous run & remote power cut-off water trial" },
+      { from: "04", to: "ms_vid", stageIdx: 3, tr: "3 bölmeli YouTube Liste Dışı Yetkinlik Videosu son kontrol & teslimi (31.05)", en: "3-pane YouTube Unlisted Autonomy Demo Video QA & submission (31 May)" },
       { from: "01", to: "ms_fin", stageIdx: 4, tr: "Teknik kontrol itki testi, gövde işaretleme & 15 dk sunum", en: "Tech inspection thrust test, hull markings & 15-min pitch" },
-      { from: "02", to: "ms_fin", stageIdx: 4, tr: "Kapalı çadır YKİ operasyonu & 20 dk 3-dosya USB teslimi", en: "Blind-tent GCS operation & 20-min 3-file USB handover" },
-      { from: "04", to: "ms_fin", stageIdx: 4, tr: "Final lojistiği, saha kiti & 3 dk teknik kontrol intikali", en: "Finals logistics, field kit & 3-min tech inspection arrival" }
+      { from: "02", to: "ms_fin", stageIdx: 4, tr: "Kapalı çadır YKİ operasyonu (Paşa) & 20 dk 3-dosya USB teslimi (Toad logger)", en: "Blind-tent GCS operation (Paşa) & 20-min 3-file USB handover (Toad logger)" },
+      { from: "04", to: "ms_fin", stageIdx: 4, tr: "Final lojistiği, şartname/sponsorluk yönetimi & saha organizasyonu", en: "Finals logistics, rulebook/sponsorship management & field organization" }
     ];
 
     const DEFAULT_EVENTS = [
