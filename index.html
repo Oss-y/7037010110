@@ -2443,7 +2443,7 @@
         repTitle: "HuRV // Raporlar & Belgeler",
         repSub: "PDF ve HTML formatında teknik rapor, analiz ve paylaşım dosyaları",
         repLimitHint: "SADECE PDF / HTML · MAX 650 KB",
-        repDeptGen: "GENEL — Tüm Takım",
+        repDeptGen: "GENEL TESLİMLER — TYR / KTR / Final",
         repTitlePlaceholder: "Rapor başlığı (isteğe bağlı)...",
         repPickFile: "PDF / HTML SEÇ",
         repUploadBtn: "YÜKLE",
@@ -2536,7 +2536,7 @@
         repTitle: "HuRV // Reports & Docs",
         repSub: "Shareable PDF & HTML engineering reports, analyses and briefs",
         repLimitHint: "PDF / HTML ONLY · MAX 650 KB",
-        repDeptGen: "GENERAL — Whole Team",
+        repDeptGen: "TEAM SUBMISSIONS — TQR / CDR / Finals",
         repTitlePlaceholder: "Report title (optional)...",
         repPickFile: "CHOOSE PDF / HTML",
         repUploadBtn: "UPLOAD",
@@ -3894,41 +3894,71 @@
       const deptOpts = `<option value="GEN">${t.repDeptGen}</option>` +
         DEPARTMENTS.map(d => `<option value="${d.code}">${d.code} — ${d.name[state.lang]}</option>`).join("");
 
-      const listHtml = reportFiles.length
-        ? `<div class="rep-list">` + reportFiles.map(r => {
-            const isGen = !r.dept || r.dept === "GEN";
-            const dept = isGen ? null : findDept(r.dept);
-            const col = dept ? DEPT_COLORS[dept.code] : "#ffffff";
-            const deptLbl = dept ? `${dept.code} // ${dept.name[state.lang]}` : (state.lang === "tr" ? "GENEL" : "GENERAL");
-            const ext = (r.fileType || "pdf").toLowerCase();
-            const uploader = r.uploader || getDisplayUploader(r.uploaderEmail);
-            const canDel = isEditor() || ((r.uploaderEmail || "").toLowerCase() === curEmail && curEmail);
-            const delBtn = canDel
-              ? `<button type="button" class="gal-del-btn" data-rep-del="${r.id}" title="Delete">×</button>`
-              : "";
-            return `
-              <article class="rep-card" style="--rep-accent:${col};">
-                <div class="rep-left">
-                  <span class="rep-type-badge ${ext}">${ext.toUpperCase()}</span>
-                  <div class="rep-info">
-                    <div class="rep-title">${escHtml(r.title || r.fileName)}</div>
-                    <div class="rep-meta">
-                      <span style="color:${col};">${deptLbl}</span>
-                      <span>${escHtml(uploader)}</span>
-                      <span>${formatGalleryDate(r.createdAt)}</span>
-                      <span>${formatFileSize(r.size)}</span>
-                    </div>
+      const renderRepCards = (items, col) => {
+        if (!items.length) return `<div class="gal-empty">${t.repEmpty}</div>`;
+        return `<div class="rep-list">` + items.map(r => {
+          const ext = (r.fileType || "pdf").toLowerCase();
+          const uploader = r.uploader || getDisplayUploader(r.uploaderEmail);
+          const canDel = isEditor() || ((r.uploaderEmail || "").toLowerCase() === curEmail && curEmail);
+          const delBtn = canDel
+            ? `<button type="button" class="gal-del-btn" data-rep-del="${r.id}" title="Delete">×</button>`
+            : "";
+          return `
+            <article class="rep-card" style="--rep-accent:${col};">
+              <div class="rep-left">
+                <span class="rep-type-badge ${ext}">${ext.toUpperCase()}</span>
+                <div class="rep-info">
+                  <div class="rep-title">${escHtml(r.title || r.fileName)}</div>
+                  <div class="rep-meta">
+                    <span>${escHtml(uploader)}</span>
+                    <span>${formatGalleryDate(r.createdAt)}</span>
+                    <span>${formatFileSize(r.size)}</span>
                   </div>
                 </div>
-                <div class="rep-actions">
-                  <button type="button" class="btn-sm" data-rep-open="${r.id}">${t.repOpen}</button>
-                  <button type="button" class="btn-sm" data-rep-dl="${r.id}">${t.repDownload}</button>
-                  ${delBtn}
-                </div>
-              </article>
-            `;
-          }).join("") + `</div>`
-        : `<div class="gal-empty">${t.repEmpty}</div>`;
+              </div>
+              <div class="rep-actions">
+                <button type="button" class="btn-sm" data-rep-open="${r.id}">${t.repOpen}</button>
+                <button type="button" class="btn-sm" data-rep-dl="${r.id}">${t.repDownload}</button>
+                ${delBtn}
+              </div>
+            </article>
+          `;
+        }).join("") + `</div>`;
+      };
+
+      const genItems = reportFiles.filter(r => !r.dept || r.dept === "GEN");
+      const genHeading = state.lang === "tr" ? "GENEL // TAKIM TESLİMLERİ" : "GENERAL // TEAM SUBMISSIONS";
+      const genSectionHtml = `
+        <section class="gal-dept-section">
+          <div class="gal-dept-head" style="border-bottom-color:var(--border-strong);">
+            <div class="gal-dept-head-left">
+              <span class="dept-dot" style="background:#ffffff;"></span>
+              <span>${genHeading}</span>
+            </div>
+            <span class="gal-dept-count">${genItems.length}</span>
+          </div>
+          ${renderRepCards(genItems, "#ffffff")}
+        </section>
+      `;
+
+      const deptSectionsHtml = DEPARTMENTS.map(d => {
+        const col = DEPT_COLORS[d.code];
+        const items = reportFiles.filter(r => r.dept === d.code);
+        return `
+          <section class="gal-dept-section">
+            <div class="gal-dept-head">
+              <div class="gal-dept-head-left">
+                <span class="dept-dot" style="background:${col};"></span>
+                <span>${d.code} // ${d.name[state.lang]}</span>
+              </div>
+              <span class="gal-dept-count">${items.length}</span>
+            </div>
+            ${renderRepCards(items, col)}
+          </section>
+        `;
+      }).join("");
+
+      const listHtml = genSectionHtml + deptSectionsHtml;
 
       root.innerHTML = `
         <section class="cal-header">
