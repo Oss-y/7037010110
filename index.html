@@ -2867,7 +2867,7 @@
         stats: [
           { key: "hull_cad", tr: "HULL & CAD",   en: "HULL & CAD",     val: 4 },
           { key: "cfd",      tr: "CFD / ANALİZ", en: "CFD / ANALYSIS", val: 4 },
-          { key: "hardware", tr: "DONANIM",      en: "HARDWARE",       val: 3 },
+          { key: "hardware", tr: "SİSTEM & GÜÇ", en: "POWER & SYS",    val: 3 },
           { key: "sim",      tr: "SİMÜLASYON",   en: "SIMULATION",     val: 2 }
         ],
         focus: {
@@ -2885,7 +2885,7 @@
         nick: "Paşa",
         primaryDept: "02",
         logo: LOGO_02_TINT,
-        classTag: { tr: "SAHA & HW", en: "FIELD & HW" },
+        classTag: { tr: "ELEKTRONİK", en: "ELECTRONICS" },
         shortSub: { tr: "02 Haberleşme & Otonomi · 03 Simülasyon", en: "02 Comms & Autonomy · 03 Simulation" },
         status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
         stats: [
@@ -3302,8 +3302,7 @@
                   </div>
                   <div class="tcg-stats">${statsHtml}</div>
                 </div>
-                <div class="tcg-foot">
-                  <span class="tcg-stamp ${m.status.muted ? "muted" : ""}">${m.status[state.lang]}</span>
+                <div class="tcg-foot" style="justify-content:flex-end;">
                   <span>${flipCue}</span>
                 </div>
               </div>
@@ -3327,7 +3326,7 @@
                   <div class="tcg-barcode"></div>
                   <div class="tcg-foot">
                     <span>HuRV // 2027</span>
-                    <span>${m.status[state.lang]}</span>
+                    <span>${m.classTag[state.lang]}</span>
                   </div>
                 </div>
               </div>
