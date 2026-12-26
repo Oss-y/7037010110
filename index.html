@@ -2153,6 +2153,174 @@
       }
     }
 
+
+    /* HOME INFOBOX (ANNOUNCEMENTS) */
+    .home-infobox {
+      width: 100%;
+      max-width: 720px;
+      border: 1px solid #202020;
+      background: #040404;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .home-infobox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #181818;
+      padding-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .home-infobox-head span.hint {
+      font-weight: 400;
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+    }
+    .home-ann-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .home-ann-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-left: 2px solid #ffffff;
+      padding: 4px 0 4px 12px;
+    }
+    .home-ann-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e6e6e6;
+      word-break: break-word;
+    }
+    .home-ann-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .home-ann-empty {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      padding: 4px 0;
+    }
+    .home-ann-form {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid #181818;
+      padding-top: 10px;
+    }
+    .home-ann-form input {
+      flex: 1;
+      background: #000000;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      outline: none;
+    }
+    .home-ann-form input:focus { border-color: var(--ink); }
+
+    /* REPORTS TAB */
+    .rep-limit-hint {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .rep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rep-card {
+      border: 1px solid var(--border);
+      background: #000000;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease;
+    }
+    .rep-card:hover {
+      border-color: var(--rep-accent, #ffffff);
+    }
+    .rep-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+    .rep-type-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 6px 8px;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      background: #080808;
+      flex-shrink: 0;
+      min-width: 48px;
+      text-align: center;
+    }
+    .rep-type-badge.pdf { border-color: #D27D7B; color: #D27D7B; }
+    .rep-type-badge.html { border-color: #C6F116; color: #C6F116; }
+    .rep-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rep-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rep-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .rep-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 720px) {
+      .home-ann-form { flex-direction: column; }
+      .rep-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .rep-actions {
+        justify-content: flex-end;
+      }
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -2195,6 +2363,7 @@
       <button class="nav-item" id="navNetBtn"><span id="navNetText">MASTER PLAN // NET</span><span>◈</span></button>
       <button class="nav-item" id="navCrewBtn"><span id="navCrewText">CREW</span><span>◎</span></button>
       <button class="nav-item" id="navGalBtn"><span id="navGalText">GALLERY</span><span>▣</span></button>
+      <button class="nav-item" id="navRepBtn"><span id="navRepText">REPORTS</span><span>▤</span></button>
       <div class="sidebar-label" id="sidebarLabel">DEPARTMENTS</div>
       <div id="deptNav"></div>
     </div>
@@ -2268,6 +2437,30 @@
         galNeedFile: "Önce bir fotoğraf seç.",
         galPermErr: "Yükleme izni yok — Firebase Firestore kurallarına gallery iznini eklemen gerekiyor.",
         galFailErr: "Fotoğraf yüklenemedi.",
+        galTooBig: "Fotoğraf en fazla 10 MB olabilir.",
+        galLimitHint: "MAX 10 MB · OTOMATİK ≤ 350 KB SIKIŞTIRMA",
+        navRep: "RAPORLAR",
+        repTitle: "HuRV // Raporlar & Belgeler",
+        repSub: "PDF ve HTML formatında teknik rapor, analiz ve paylaşım dosyaları",
+        repLimitHint: "SADECE PDF / HTML · MAX 650 KB",
+        repDeptGen: "GENEL — Tüm Takım",
+        repTitlePlaceholder: "Rapor başlığı (isteğe bağlı)...",
+        repPickFile: "PDF / HTML SEÇ",
+        repUploadBtn: "YÜKLE",
+        repUploading: "YÜKLENİYOR...",
+        repEmpty: "Henüz yüklenmiş rapor yok.",
+        repNeedFile: "Önce bir PDF veya HTML dosyası seç.",
+        repBadType: "Sadece .pdf veya .html dosyaları yüklenebilir.",
+        repTooBig: "Dosya boyutu en fazla 650 KB olabilir.",
+        repPermErr: "Yükleme izni yok — Firestore Rules içine reports kuralını ekle.",
+        repFailErr: "Rapor yüklenemedi.",
+        repOpen: "AÇ",
+        repDownload: "İNDİR",
+        infoBoxTitle: "DUYURULAR // INFO",
+        infoBoxEmpty: "Şu an aktif duyuru yok.",
+        infoBoxPlaceholder: "Yeni duyuru yaz...",
+        infoBoxAdd: "YAYINLA",
+        infoBoxHint: "0s1 & ZEROS",
         sidebarLabel: "DEPARTMANLAR",
         quickLinksTitle: "HIZLI LİNKLER",
         tasksHead: "01 / DEPARTMAN GÖREVLERİ",
@@ -2337,6 +2530,30 @@
         galNeedFile: "Please choose a photo first.",
         galPermErr: "Permission denied — add the gallery rule in Firebase Firestore Rules.",
         galFailErr: "Failed to upload photo.",
+        galTooBig: "Photo must be 10 MB or smaller.",
+        galLimitHint: "MAX 10 MB · AUTO-COMPRESSED ≤ 350 KB",
+        navRep: "REPORTS",
+        repTitle: "HuRV // Reports & Docs",
+        repSub: "Shareable PDF & HTML engineering reports, analyses and briefs",
+        repLimitHint: "PDF / HTML ONLY · MAX 650 KB",
+        repDeptGen: "GENERAL — Whole Team",
+        repTitlePlaceholder: "Report title (optional)...",
+        repPickFile: "CHOOSE PDF / HTML",
+        repUploadBtn: "UPLOAD",
+        repUploading: "UPLOADING...",
+        repEmpty: "No reports uploaded yet.",
+        repNeedFile: "Please choose a PDF or HTML file first.",
+        repBadType: "Only .pdf or .html files are allowed.",
+        repTooBig: "File size must be 650 KB or smaller.",
+        repPermErr: "Permission denied — add the reports rule in Firestore Rules.",
+        repFailErr: "Failed to upload report.",
+        repOpen: "OPEN",
+        repDownload: "DOWNLOAD",
+        infoBoxTitle: "INFO // ANNOUNCEMENTS",
+        infoBoxEmpty: "No announcements right now.",
+        infoBoxPlaceholder: "Write a team announcement...",
+        infoBoxAdd: "POST",
+        infoBoxHint: "0s1 & ZEROS",
         sidebarLabel: "DEPARTMENTS",
         quickLinksTitle: "QUICK LINKS",
         tasksHead: "01 / DEPARTMENT SCOPE",
@@ -3001,6 +3218,8 @@
     let savedNotes = {};
     let savedCrewStats = {};
     let galleryPhotos = [];
+    let reportFiles = [];
+    let announcements = [];
     let lightboxIndex = -1;
     let calendarEvents = DEFAULT_EVENTS.slice();
     let unsubs = [];
@@ -3034,6 +3253,11 @@
     async function persistCrewStats() {
       if (!isCaptain()) return;
       try { await setDoc(doc(db, "portal", "crewStats"), savedCrewStats); } catch (e) { console.error(e); }
+    }
+
+    async function persistAnnouncements() {
+      if (!isEditor()) return;
+      try { await setDoc(doc(db, "portal", "announcements"), { items: announcements }); } catch (e) { console.error(e); }
     }
 
     async function persistCalendar() {
@@ -3075,6 +3299,20 @@
         if (state.view === "gallery") renderGalleryView();
       }, err => {
         console.warn("Gallery listener:", err);
+      }));
+      unsubs.push(onSnapshot(doc(db, "portal", "announcements"), snap => {
+        announcements = (snap.exists() && Array.isArray(snap.data().items)) ? snap.data().items : [];
+        if (state.view === "home") renderHomeView();
+      }, err => {
+        console.warn("Announcements listener:", err);
+      }));
+      unsubs.push(onSnapshot(collection(db, "reports"), snap => {
+        reportFiles = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (state.view === "reports") renderReportsView();
+      }, err => {
+        console.warn("Reports listener:", err);
       }));
     }
 
@@ -3122,12 +3360,14 @@
       document.getElementById("navNetText").textContent = t.navNet;
       document.getElementById("navCrewText").textContent = t.navCrew;
       document.getElementById("navGalText").textContent = t.navGal;
+      document.getElementById("navRepText").textContent = t.navRep;
       document.getElementById("navHomeBtn").classList.toggle("active", state.view === "home");
       document.getElementById("navCalBtn").classList.toggle("active", state.view === "calendar");
       document.getElementById("navSpecBtn").classList.toggle("active", state.view === "spec");
       document.getElementById("navNetBtn").classList.toggle("active", state.view === "network");
       document.getElementById("navCrewBtn").classList.toggle("active", state.view === "crew");
       document.getElementById("navGalBtn").classList.toggle("active", state.view === "gallery");
+      document.getElementById("navRepBtn").classList.toggle("active", state.view === "reports");
       document.getElementById("sidebarLabel").textContent = t.sidebarLabel;
 
       const nav = document.getElementById("deptNav");
@@ -3405,7 +3645,17 @@
         .replace(/"/g, "&quot;");
     }
 
-    function compressImageFile(file, maxDim = 1280) {
+    const MAX_GALLERY_RAW_BYTES = 10 * 1024 * 1024; // 10 MB input guard
+    const MAX_GALLERY_STORED_CHARS = 480000;      // ~350 KB compressed JPEG
+    const MAX_REPORT_RAW_BYTES = 650 * 1024;      // 650 KB PDF/HTML limit
+
+    function formatFileSize(bytes) {
+      if (!bytes) return "0 KB";
+      if (bytes < 1024) return `${bytes} B`;
+      return `${Math.round(bytes / 1024)} KB`;
+    }
+
+    function compressImageFile(file, maxDim = 1080) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("read_error"));
@@ -3425,10 +3675,10 @@
             canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
-            let q = 0.82;
+            let q = 0.78;
             let dataUrl = canvas.toDataURL("image/jpeg", q);
-            while (dataUrl.length > 760000 && q > 0.35) {
-              q -= 0.12;
+            while (dataUrl.length > MAX_GALLERY_STORED_CHARS && q > 0.32) {
+              q -= 0.1;
               dataUrl = canvas.toDataURL("image/jpeg", q);
             }
             resolve(dataUrl);
@@ -3529,6 +3779,7 @@
             <h1>${t.galTitle}</h1>
             <p>${t.galSub}</p>
           </div>
+          <span class="rep-limit-hint">${t.galLimitHint}</span>
         </section>
 
         <form class="gal-upload-bar" id="galUploadForm">
@@ -3564,11 +3815,16 @@
           statusMsg.className = "gal-status-msg show err";
           return;
         }
+        if (f.size > MAX_GALLERY_RAW_BYTES) {
+          statusMsg.textContent = t.galTooBig;
+          statusMsg.className = "gal-status-msg show err";
+          return;
+        }
         uploadBtn.disabled = true;
         uploadBtn.textContent = t.galUploading;
         statusMsg.classList.remove("show", "err");
         try {
-          const dataUrl = await compressImageFile(f, 1280);
+          const dataUrl = await compressImageFile(f, 1080);
           const dept = document.getElementById("galDeptSelect").value;
           const caption = document.getElementById("galCaptionInput").value.trim();
           const email = state.user ? (state.user.email || "") : "";
@@ -3607,6 +3863,193 @@
           } catch (err) {
             console.error(err);
           }
+        };
+      });
+    }
+
+    function dataUrlToBlob(dataUrl, fallbackMime) {
+      const parts = dataUrl.split(",");
+      const mimeMatch = parts[0].match(/:(.*?);/);
+      const mime = (mimeMatch && mimeMatch[1]) || fallbackMime || "application/octet-stream";
+      const bin = atob(parts[1] || "");
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("read_error"));
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderReportsView() {
+      const t = UI[state.lang];
+      const root = document.getElementById("root");
+      const curEmail = (state.user && state.user.email || "").toLowerCase();
+
+      const deptOpts = `<option value="GEN">${t.repDeptGen}</option>` +
+        DEPARTMENTS.map(d => `<option value="${d.code}">${d.code} — ${d.name[state.lang]}</option>`).join("");
+
+      const listHtml = reportFiles.length
+        ? `<div class="rep-list">` + reportFiles.map(r => {
+            const isGen = !r.dept || r.dept === "GEN";
+            const dept = isGen ? null : findDept(r.dept);
+            const col = dept ? DEPT_COLORS[dept.code] : "#ffffff";
+            const deptLbl = dept ? `${dept.code} // ${dept.name[state.lang]}` : (state.lang === "tr" ? "GENEL" : "GENERAL");
+            const ext = (r.fileType || "pdf").toLowerCase();
+            const uploader = r.uploader || getDisplayUploader(r.uploaderEmail);
+            const canDel = isEditor() || ((r.uploaderEmail || "").toLowerCase() === curEmail && curEmail);
+            const delBtn = canDel
+              ? `<button type="button" class="gal-del-btn" data-rep-del="${r.id}" title="Delete">×</button>`
+              : "";
+            return `
+              <article class="rep-card" style="--rep-accent:${col};">
+                <div class="rep-left">
+                  <span class="rep-type-badge ${ext}">${ext.toUpperCase()}</span>
+                  <div class="rep-info">
+                    <div class="rep-title">${escHtml(r.title || r.fileName)}</div>
+                    <div class="rep-meta">
+                      <span style="color:${col};">${deptLbl}</span>
+                      <span>${escHtml(uploader)}</span>
+                      <span>${formatGalleryDate(r.createdAt)}</span>
+                      <span>${formatFileSize(r.size)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="rep-actions">
+                  <button type="button" class="btn-sm" data-rep-open="${r.id}">${t.repOpen}</button>
+                  <button type="button" class="btn-sm" data-rep-dl="${r.id}">${t.repDownload}</button>
+                  ${delBtn}
+                </div>
+              </article>
+            `;
+          }).join("") + `</div>`
+        : `<div class="gal-empty">${t.repEmpty}</div>`;
+
+      root.innerHTML = `
+        <section class="cal-header">
+          <div class="cal-title-group">
+            <h1>${t.repTitle}</h1>
+            <p>${t.repSub}</p>
+          </div>
+          <span class="rep-limit-hint">${t.repLimitHint}</span>
+        </section>
+
+        <form class="gal-upload-bar" id="repUploadForm">
+          <select id="repDeptSelect" aria-label="Department">${deptOpts}</select>
+          <input type="text" id="repTitleInput" maxlength="120" placeholder="${t.repTitlePlaceholder}" />
+          <label class="gal-file-label">
+            <span id="repFileLabelText">+ ${t.repPickFile}</span>
+            <input type="file" id="repFileInput" accept=".pdf,.html,.htm,application/pdf,text/html" />
+          </label>
+          <button type="submit" class="btn-sm" id="repUploadBtn">${t.repUploadBtn}</button>
+          <div class="gal-status-msg" id="repStatusMsg"></div>
+        </form>
+
+        ${listHtml}
+      `;
+
+      const fileInput = document.getElementById("repFileInput");
+      const fileLabelText = document.getElementById("repFileLabelText");
+      const statusMsg = document.getElementById("repStatusMsg");
+      const uploadBtn = document.getElementById("repUploadBtn");
+
+      fileInput.onchange = () => {
+        const f = fileInput.files && fileInput.files[0];
+        fileLabelText.textContent = f ? `${f.name} (${formatFileSize(f.size)})` : `+ ${t.repPickFile}`;
+        statusMsg.classList.remove("show", "err");
+      };
+
+      document.getElementById("repUploadForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = fileInput.files && fileInput.files[0];
+        if (!f) {
+          statusMsg.textContent = t.repNeedFile;
+          statusMsg.className = "gal-status-msg show err";
+          return;
+        }
+        const lname = (f.name || "").toLowerCase();
+        const isPdf = lname.endsWith(".pdf") || f.type === "application/pdf";
+        const isHtml = lname.endsWith(".html") || lname.endsWith(".htm") || f.type === "text/html";
+        if (!isPdf && !isHtml) {
+          statusMsg.textContent = t.repBadType;
+          statusMsg.className = "gal-status-msg show err";
+          return;
+        }
+        if (f.size > MAX_REPORT_RAW_BYTES) {
+          statusMsg.textContent = t.repTooBig;
+          statusMsg.className = "gal-status-msg show err";
+          return;
+        }
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = t.repUploading;
+        statusMsg.classList.remove("show", "err");
+        try {
+          const dataUrl = await readFileAsDataUrl(f);
+          const dept = document.getElementById("repDeptSelect").value;
+          const title = document.getElementById("repTitleInput").value.trim() || f.name;
+          const email = state.user ? (state.user.email || "") : "";
+          await addDoc(collection(db, "reports"), {
+            dept,
+            title,
+            fileName: f.name,
+            fileType: isPdf ? "pdf" : "html",
+            size: f.size,
+            dataUrl,
+            uploader: getDisplayUploader(email),
+            uploaderEmail: email,
+            createdAt: Date.now()
+          });
+          fileInput.value = "";
+          fileLabelText.textContent = `+ ${t.repPickFile}`;
+          document.getElementById("repTitleInput").value = "";
+        } catch (err) {
+          console.error(err);
+          const isPerm = err && (err.code === "permission-denied" || String(err).includes("permission"));
+          statusMsg.textContent = isPerm ? t.repPermErr : t.repFailErr;
+          statusMsg.className = "gal-status-msg show err";
+        } finally {
+          uploadBtn.disabled = false;
+          uploadBtn.textContent = t.repUploadBtn;
+        }
+      };
+
+      root.querySelectorAll("[data-rep-open]").forEach(btn => {
+        btn.onclick = () => {
+          const r = reportFiles.find(x => x.id === btn.dataset.repOpen);
+          if (!r || !r.dataUrl) return;
+          const mime = r.fileType === "pdf" ? "application/pdf" : "text/html";
+          const blob = dataUrlToBlob(r.dataUrl, mime);
+          const url = URL.createObjectURL(blob);
+          window.open(url, "_blank", "noopener");
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+        };
+      });
+
+      root.querySelectorAll("[data-rep-dl]").forEach(btn => {
+        btn.onclick = () => {
+          const r = reportFiles.find(x => x.id === btn.dataset.repDl);
+          if (!r || !r.dataUrl) return;
+          const mime = r.fileType === "pdf" ? "application/pdf" : "text/html";
+          const blob = dataUrlToBlob(r.dataUrl, mime);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = r.fileName || `report.${r.fileType || "pdf"}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+        };
+      });
+
+      root.querySelectorAll("[data-rep-del]").forEach(btn => {
+        btn.onclick = async () => {
+          try { await deleteDoc(doc(db, "reports", btn.dataset.repDel)); } catch (err) { console.error(err); }
         };
       });
     }
@@ -3941,6 +4384,7 @@
     };
 
     function renderHomeView() {
+      const t = UI[state.lang];
       const root = document.getElementById("root");
       const mainLogoEl = document.querySelector(".brand-logo");
       const mainLogoSrc = mainLogoEl ? mainLogoEl.src : "";
@@ -3962,6 +4406,25 @@
         `;
       }).join("");
 
+      const annListHtml = announcements.length
+        ? `<div class="home-ann-list">` + announcements.map(a => `
+            <div class="home-ann-item">
+              <div>
+                <div class="home-ann-text">${escHtml(a.text)}</div>
+                <div class="home-ann-meta">${escHtml(a.author || "0s1")} · ${formatGalleryDate(a.createdAt)}</div>
+              </div>
+              ${isEditor() ? `<button type="button" class="gal-del-btn" data-ann-del="${a.id}" title="Delete">×</button>` : ""}
+            </div>
+          `).join("") + `</div>`
+        : `<div class="home-ann-empty">${t.infoBoxEmpty}</div>`;
+
+      const annFormHtml = isEditor()
+        ? `<form class="home-ann-form" id="homeAnnForm">
+            <input type="text" id="homeAnnInput" maxlength="260" placeholder="${t.infoBoxPlaceholder}" />
+            <button type="submit" class="btn-sm">${t.infoBoxAdd}</button>
+          </form>`
+        : "";
+
       root.innerHTML = `
         <section class="home-stage">
           <div class="home-brand-wrap">
@@ -3976,6 +4439,14 @@
               <div class="home-readout-crew" id="homeReadoutCrew"></div>
             </div>
           </div>
+          <aside class="home-infobox">
+            <div class="home-infobox-head">
+              <span>${t.infoBoxTitle}</span>
+              ${isEditor() ? `<span class="hint">${t.infoBoxHint}</span>` : ""}
+            </div>
+            ${annListHtml}
+            ${annFormHtml}
+          </aside>
         </section>
       `;
 
@@ -4004,6 +4475,36 @@
           renderSidebar();
           renderMain();
           if (window.innerWidth <= 1024) document.body.classList.add("sidebar-closed");
+        };
+      });
+
+      const annForm = document.getElementById("homeAnnForm");
+      if (annForm) {
+        annForm.onsubmit = (e) => {
+          e.preventDefault();
+          if (!isEditor()) return;
+          const inp = document.getElementById("homeAnnInput");
+          const txt = inp.value.trim();
+          if (!txt) return;
+          const email = state.user ? (state.user.email || "") : "";
+          announcements.unshift({
+            id: "a_" + Date.now(),
+            text: txt,
+            author: getDisplayUploader(email),
+            createdAt: Date.now()
+          });
+          inp.value = "";
+          renderHomeView();
+          persistAnnouncements();
+        };
+      }
+
+      root.querySelectorAll("[data-ann-del]").forEach(btn => {
+        btn.onclick = () => {
+          if (!isEditor()) return;
+          announcements = announcements.filter(a => a.id !== btn.dataset.annDel);
+          renderHomeView();
+          persistAnnouncements();
         };
       });
     }
@@ -4173,6 +4674,7 @@
       else if (state.view === "network") renderNetworkView();
       else if (state.view === "crew") renderCrewView();
       else if (state.view === "gallery") renderGalleryView();
+      else if (state.view === "reports") renderReportsView();
       else renderDeptView();
     }
 
@@ -4232,6 +4734,13 @@
 
     document.getElementById("navGalBtn").onclick = () => {
       state.view = "gallery";
+      renderSidebar();
+      renderMain();
+      if (window.innerWidth <= 1024) document.body.classList.add("sidebar-closed");
+    };
+
+    document.getElementById("navRepBtn").onclick = () => {
+      state.view = "reports";
       renderSidebar();
       renderMain();
       if (window.innerWidth <= 1024) document.body.classList.add("sidebar-closed");
