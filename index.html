@@ -1860,6 +1860,299 @@
       }
     }
 
+
+    /* GALLERY VIEW & LIGHTBOX */
+    .gal-upload-bar {
+      display: grid;
+      grid-template-columns: minmax(190px, 240px) 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: #050505;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+    .gal-upload-bar select,
+    .gal-upload-bar input[type="text"] {
+      background: #000000;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      outline: none;
+      width: 100%;
+    }
+    .gal-upload-bar select:focus,
+    .gal-upload-bar input[type="text"]:focus {
+      border-color: var(--ink);
+    }
+    .gal-file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: #000000;
+      color: var(--ink);
+      padding: 9px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.2s ease;
+    }
+    .gal-file-label:hover {
+      border-color: var(--ink);
+    }
+    .gal-file-label input[type="file"] {
+      display: none;
+    }
+    .gal-status-msg {
+      grid-column: 1 / -1;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: none;
+    }
+    .gal-status-msg.show { display: block; }
+    .gal-status-msg.err { color: #D27D7B; }
+
+    .gal-dept-section {
+      margin-bottom: 28px;
+    }
+    .gal-dept-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .gal-dept-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .gal-dept-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+    }
+    .gal-empty {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      border: 1px dashed #1f1f1f;
+      padding: 18px 16px;
+    }
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .gal-card {
+      border: 1px solid var(--border);
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .gal-card:hover {
+      border-color: var(--gal-accent, #ffffff);
+      transform: translateY(-2px);
+    }
+    .gal-thumb-btn {
+      background: #080808;
+      border: none;
+      padding: 0;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: block;
+    }
+    .gal-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .gal-card:hover .gal-thumb-btn img {
+      transform: scale(1.03);
+    }
+    .gal-meta {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-top: 1px solid #161616;
+    }
+    .gal-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gal-uploader {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .gal-date {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .gal-caption {
+      font-size: 12px;
+      color: #cfcfcf;
+      line-height: 1.4;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .gal-del-btn {
+      background: transparent;
+      border: none;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .gal-del-btn:hover { color: #D27D7B; }
+
+    /* FULLSCREEN LIGHTBOX */
+    .gal-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      gap: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .gal-lightbox.open {
+      display: flex;
+    }
+    .gal-lb-close {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      right: 18px;
+      background: #000000;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      width: 38px;
+      height: 38px;
+      font-family: var(--mono);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 1210;
+    }
+    .gal-lb-close:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .gal-lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 40px;
+      height: 48px;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 1210;
+    }
+    .gal-lb-nav:hover { border-color: var(--ink); }
+    .gal-lb-prev { left: 14px; }
+    .gal-lb-next { right: 14px; }
+    .gal-lb-img {
+      max-width: min(92vw, 1280px);
+      max-height: 76vh;
+      object-fit: contain;
+      border: 1px solid #222222;
+      display: block;
+    }
+    .gal-lb-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      max-width: 820px;
+      text-align: center;
+    }
+    .gal-lb-info strong { color: var(--ink); }
+    .gal-lb-cap {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: #e5e5e5;
+    }
+
+    @media (max-width: 900px) {
+      .gal-upload-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gal-upload-bar input[type="text"] {
+        grid-column: 1 / -1;
+      }
+      .gal-file-label {
+        max-width: none;
+        width: 100%;
+      }
+      .gal-upload-bar .btn-sm {
+        width: 100%;
+        padding: 10px;
+      }
+    }
+    @media (max-width: 560px) {
+      .gal-upload-bar {
+        grid-template-columns: 1fr;
+      }
+      .gal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .gal-meta {
+        padding: 8px 9px;
+      }
+      .gal-lb-nav {
+        width: 34px;
+        height: 42px;
+        font-size: 18px;
+      }
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -1901,6 +2194,7 @@
       <button class="nav-item" id="navSpecBtn"><span id="navSpecText">SPEC SUMMARY</span><span>§</span></button>
       <button class="nav-item" id="navNetBtn"><span id="navNetText">MASTER PLAN // NET</span><span>◈</span></button>
       <button class="nav-item" id="navCrewBtn"><span id="navCrewText">CREW</span><span>◎</span></button>
+      <button class="nav-item" id="navGalBtn"><span id="navGalText">GALLERY</span><span>▣</span></button>
       <div class="sidebar-label" id="sidebarLabel">DEPARTMENTS</div>
       <div id="deptNav"></div>
     </div>
@@ -1912,10 +2206,18 @@
     <div class="container" id="root"></div>
   </main>
 
+  <div class="gal-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Photo Preview">
+    <button type="button" class="gal-lb-close" id="galLbClose" aria-label="Close">×</button>
+    <button type="button" class="gal-lb-nav gal-lb-prev" id="galLbPrev" aria-label="Previous">‹</button>
+    <img class="gal-lb-img" id="galLbImg" src="" alt="" />
+    <div class="gal-lb-info" id="galLbInfo"></div>
+    <button type="button" class="gal-lb-nav gal-lb-next" id="galLbNext" aria-label="Next">›</button>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBbk2X5BYyPbjW9o4sBWrX1nnWOzae4O0w",
@@ -1955,6 +2257,17 @@
         navSpec: "ŞARTNAME ÖZETİ",
         navNet: "BÜYÜK PLAN // AĞ",
         navCrew: "EKİP ÜYELERİ",
+        navGal: "GALERİ",
+        galTitle: "HuRV // Ekip Galerisi",
+        galSub: "Departmanlara göre atölye, CAD, simülasyon ve saha fotoğrafları — büyütmek için tıkla",
+        galPickFile: "FOTOĞRAF SEÇ",
+        galCaptionPlaceholder: "Kısa açıklama (isteğe bağlı)...",
+        galUploadBtn: "YÜKLE",
+        galUploading: "YÜKLENİYOR...",
+        galEmpty: "Bu departmanda henüz fotoğraf yok.",
+        galNeedFile: "Önce bir fotoğraf seç.",
+        galPermErr: "Yükleme izni yok — Firebase Firestore kurallarına gallery iznini eklemen gerekiyor.",
+        galFailErr: "Fotoğraf yüklenemedi.",
         sidebarLabel: "DEPARTMANLAR",
         quickLinksTitle: "HIZLI LİNKLER",
         tasksHead: "01 / DEPARTMAN GÖREVLERİ",
@@ -2013,6 +2326,17 @@
         navSpec: "SPEC SUMMARY",
         navNet: "MASTER PLAN // NET",
         navCrew: "CREW",
+        navGal: "GALLERY",
+        galTitle: "HuRV // Team Gallery",
+        galSub: "Workshop, CAD, simulation & field photos grouped by department — click any photo to expand",
+        galPickFile: "CHOOSE PHOTO",
+        galCaptionPlaceholder: "Short note (optional)...",
+        galUploadBtn: "UPLOAD",
+        galUploading: "UPLOADING...",
+        galEmpty: "No photos in this department yet.",
+        galNeedFile: "Please choose a photo first.",
+        galPermErr: "Permission denied — add the gallery rule in Firebase Firestore Rules.",
+        galFailErr: "Failed to upload photo.",
         sidebarLabel: "DEPARTMENTS",
         quickLinksTitle: "QUICK LINKS",
         tasksHead: "01 / DEPARTMENT SCOPE",
@@ -2676,6 +3000,8 @@
     let savedStatuses = {};
     let savedNotes = {};
     let savedCrewStats = {};
+    let galleryPhotos = [];
+    let lightboxIndex = -1;
     let calendarEvents = DEFAULT_EVENTS.slice();
     let unsubs = [];
 
@@ -2742,6 +3068,14 @@
         }
         renderMain();
       }));
+      unsubs.push(onSnapshot(collection(db, "gallery"), snap => {
+        galleryPhotos = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (state.view === "gallery") renderGalleryView();
+      }, err => {
+        console.warn("Gallery listener:", err);
+      }));
     }
 
     function findDept(code) {
@@ -2787,11 +3121,13 @@
       document.getElementById("navSpecText").textContent = t.navSpec;
       document.getElementById("navNetText").textContent = t.navNet;
       document.getElementById("navCrewText").textContent = t.navCrew;
+      document.getElementById("navGalText").textContent = t.navGal;
       document.getElementById("navHomeBtn").classList.toggle("active", state.view === "home");
       document.getElementById("navCalBtn").classList.toggle("active", state.view === "calendar");
       document.getElementById("navSpecBtn").classList.toggle("active", state.view === "spec");
       document.getElementById("navNetBtn").classList.toggle("active", state.view === "network");
       document.getElementById("navCrewBtn").classList.toggle("active", state.view === "crew");
+      document.getElementById("navGalBtn").classList.toggle("active", state.view === "gallery");
       document.getElementById("sidebarLabel").textContent = t.sidebarLabel;
 
       const nav = document.getElementById("deptNav");
@@ -3039,6 +3375,243 @@
         };
       });
     }
+    const UPLOADER_LABELS = {
+      "0s1": "0s1",
+      "pasa": "Paşa",
+      "toad": "Toad",
+      "zeros": "Zeros"
+    };
+
+    function getDisplayUploader(email) {
+      const raw = (email || "").split("@")[0].toLowerCase();
+      return UPLOADER_LABELS[raw] || raw || "HuRV";
+    }
+
+    function formatGalleryDate(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${dd}.${mm}.${yyyy} · ${hh}:${mi}`;
+    }
+
+    function escHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function compressImageFile(file, maxDim = 1280) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("read_error"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("img_error"));
+          img.onload = () => {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            let q = 0.82;
+            let dataUrl = canvas.toDataURL("image/jpeg", q);
+            while (dataUrl.length > 760000 && q > 0.35) {
+              q -= 0.12;
+              dataUrl = canvas.toDataURL("image/jpeg", q);
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openLightbox(photoId) {
+      const idx = galleryPhotos.findIndex(p => p.id === photoId);
+      if (idx === -1) return;
+      lightboxIndex = idx;
+      renderLightbox();
+      document.getElementById("galleryLightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("galleryLightbox").classList.remove("open");
+      lightboxIndex = -1;
+    }
+
+    function renderLightbox() {
+      const p = galleryPhotos[lightboxIndex];
+      if (!p) return closeLightbox();
+      const dept = findDept(p.dept || "01");
+      const col = DEPT_COLORS[dept.code] || "#ffffff";
+      document.getElementById("galLbImg").src = p.dataUrl;
+      document.getElementById("galLbImg").alt = p.caption || dept.name[state.lang];
+      const capHtml = p.caption ? `<div class="gal-lb-cap">${escHtml(p.caption)}</div>` : "";
+      document.getElementById("galLbInfo").innerHTML = `
+        <span style="color:${col};font-weight:700;">${dept.code} // ${dept.name[state.lang]}</span>
+        <span><strong>${escHtml(p.uploader || getDisplayUploader(p.uploaderEmail))}</strong></span>
+        <span>${formatGalleryDate(p.createdAt)}</span>
+        ${capHtml}
+      `;
+      const showNav = galleryPhotos.length > 1;
+      document.getElementById("galLbPrev").style.display = showNav ? "grid" : "none";
+      document.getElementById("galLbNext").style.display = showNav ? "grid" : "none";
+    }
+
+    function renderGalleryView() {
+      const t = UI[state.lang];
+      const root = document.getElementById("root");
+      const curEmail = (state.user && state.user.email || "").toLowerCase();
+
+      const deptOpts = DEPARTMENTS.map(d =>
+        `<option value="${d.code}">${d.code} — ${d.name[state.lang]}</option>`
+      ).join("");
+
+      const sectionsHtml = DEPARTMENTS.map(d => {
+        const col = DEPT_COLORS[d.code];
+        const items = galleryPhotos.filter(p => p.dept === d.code);
+        const gridHtml = items.length
+          ? `<div class="gal-grid">` + items.map(p => {
+              const uploader = p.uploader || getDisplayUploader(p.uploaderEmail);
+              const canDel = isEditor() || ((p.uploaderEmail || "").toLowerCase() === curEmail && curEmail);
+              const delBtn = canDel
+                ? `<button type="button" class="gal-del-btn" data-gal-del="${p.id}" title="Delete">×</button>`
+                : "";
+              const capHtml = p.caption ? `<div class="gal-caption">${escHtml(p.caption)}</div>` : "";
+              return `
+                <article class="gal-card" style="--gal-accent:${col};">
+                  <button type="button" class="gal-thumb-btn" data-gal-open="${p.id}">
+                    <img src="${p.dataUrl}" alt="${escHtml(p.caption || d.name[state.lang])}" loading="lazy" />
+                  </button>
+                  <div class="gal-meta">
+                    <div class="gal-meta-top">
+                      <span class="gal-uploader">${escHtml(uploader)}</span>
+                      ${delBtn}
+                    </div>
+                    <div class="gal-date">${formatGalleryDate(p.createdAt)}</div>
+                    ${capHtml}
+                  </div>
+                </article>
+              `;
+            }).join("") + `</div>`
+          : `<div class="gal-empty">${t.galEmpty}</div>`;
+
+        return `
+          <section class="gal-dept-section">
+            <div class="gal-dept-head">
+              <div class="gal-dept-head-left">
+                <span class="dept-dot" style="background:${col};"></span>
+                <span>${d.code} // ${d.name[state.lang]}</span>
+              </div>
+              <span class="gal-dept-count">${items.length}</span>
+            </div>
+            ${gridHtml}
+          </section>
+        `;
+      }).join("");
+
+      root.innerHTML = `
+        <section class="cal-header">
+          <div class="cal-title-group">
+            <h1>${t.galTitle}</h1>
+            <p>${t.galSub}</p>
+          </div>
+        </section>
+
+        <form class="gal-upload-bar" id="galUploadForm">
+          <select id="galDeptSelect" aria-label="Department">${deptOpts}</select>
+          <input type="text" id="galCaptionInput" maxlength="140" placeholder="${t.galCaptionPlaceholder}" />
+          <label class="gal-file-label" id="galFileLabel">
+            <span id="galFileLabelText">+ ${t.galPickFile}</span>
+            <input type="file" id="galFileInput" accept="image/*" />
+          </label>
+          <button type="submit" class="btn-sm" id="galUploadBtn">${t.galUploadBtn}</button>
+          <div class="gal-status-msg" id="galStatusMsg"></div>
+        </form>
+
+        ${sectionsHtml}
+      `;
+
+      const fileInput = document.getElementById("galFileInput");
+      const fileLabelText = document.getElementById("galFileLabelText");
+      const statusMsg = document.getElementById("galStatusMsg");
+      const uploadBtn = document.getElementById("galUploadBtn");
+
+      fileInput.onchange = () => {
+        const f = fileInput.files && fileInput.files[0];
+        fileLabelText.textContent = f ? f.name : `+ ${t.galPickFile}`;
+        statusMsg.classList.remove("show", "err");
+      };
+
+      document.getElementById("galUploadForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = fileInput.files && fileInput.files[0];
+        if (!f) {
+          statusMsg.textContent = t.galNeedFile;
+          statusMsg.className = "gal-status-msg show err";
+          return;
+        }
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = t.galUploading;
+        statusMsg.classList.remove("show", "err");
+        try {
+          const dataUrl = await compressImageFile(f, 1280);
+          const dept = document.getElementById("galDeptSelect").value;
+          const caption = document.getElementById("galCaptionInput").value.trim();
+          const email = state.user ? (state.user.email || "") : "";
+          await addDoc(collection(db, "gallery"), {
+            dept,
+            caption,
+            dataUrl,
+            uploader: getDisplayUploader(email),
+            uploaderEmail: email,
+            createdAt: Date.now()
+          });
+          fileInput.value = "";
+          fileLabelText.textContent = `+ ${t.galPickFile}`;
+          document.getElementById("galCaptionInput").value = "";
+        } catch (err) {
+          console.error(err);
+          const isPerm = err && (err.code === "permission-denied" || String(err).includes("permission"));
+          statusMsg.textContent = isPerm ? t.galPermErr : t.galFailErr;
+          statusMsg.className = "gal-status-msg show err";
+        } finally {
+          uploadBtn.disabled = false;
+          uploadBtn.textContent = t.galUploadBtn;
+        }
+      };
+
+      root.querySelectorAll("[data-gal-open]").forEach(btn => {
+        btn.onclick = () => openLightbox(btn.dataset.galOpen);
+      });
+
+      root.querySelectorAll("[data-gal-del]").forEach(btn => {
+        btn.onclick = async (e) => {
+          e.stopPropagation();
+          const pid = btn.dataset.galDel;
+          try {
+            await deleteDoc(doc(db, "gallery", pid));
+          } catch (err) {
+            console.error(err);
+          }
+        };
+      });
+    }
+
     function renderSpecView() {
       const t = UI[state.lang];
       const root = document.getElementById("root");
@@ -3600,6 +4173,7 @@
       else if (state.view === "spec") renderSpecView();
       else if (state.view === "network") renderNetworkView();
       else if (state.view === "crew") renderCrewView();
+      else if (state.view === "gallery") renderGalleryView();
       else renderDeptView();
     }
 
@@ -3656,6 +4230,41 @@
       renderMain();
       if (window.innerWidth <= 1024) document.body.classList.add("sidebar-closed");
     };
+
+    document.getElementById("navGalBtn").onclick = () => {
+      state.view = "gallery";
+      renderSidebar();
+      renderMain();
+      if (window.innerWidth <= 1024) document.body.classList.add("sidebar-closed");
+    };
+
+    document.getElementById("galLbClose").onclick = closeLightbox;
+    document.getElementById("galleryLightbox").onclick = (e) => {
+      if (e.target.id === "galleryLightbox") closeLightbox();
+    };
+    document.getElementById("galLbPrev").onclick = (e) => {
+      e.stopPropagation();
+      if (!galleryPhotos.length) return;
+      lightboxIndex = (lightboxIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+      renderLightbox();
+    };
+    document.getElementById("galLbNext").onclick = (e) => {
+      e.stopPropagation();
+      if (!galleryPhotos.length) return;
+      lightboxIndex = (lightboxIndex + 1) % galleryPhotos.length;
+      renderLightbox();
+    };
+    window.addEventListener("keydown", (e) => {
+      if (lightboxIndex === -1) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") {
+        lightboxIndex = (lightboxIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        renderLightbox();
+      } else if (e.key === "ArrowRight") {
+        lightboxIndex = (lightboxIndex + 1) % galleryPhotos.length;
+        renderLightbox();
+      }
+    });
 
     function renderAuthChrome() {
       const t = UI[state.lang];
