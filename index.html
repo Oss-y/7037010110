@@ -1036,6 +1036,131 @@
     @media (max-width: 1120px) {
       .net-main-grid { grid-template-columns: 1fr; }
     }
+  
+    /* Direct Department Nav & Crew Tab */
+    .dept-nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      padding: 9px 10px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .dept-nav-btn:hover { color: #ffffff; border-color: var(--border); }
+    .dept-nav-btn.active {
+      color: #ffffff;
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .dept-nav-btn .code {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .dept-nav-btn .name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dept-crew-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .crew-mini-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 3px 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .crew-mini-pill:hover { border-color: #ffffff; }
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .crew-card {
+      border: 1px solid var(--border);
+      background: #000000;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .crew-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .crew-nick {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .crew-role {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .crew-status {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+    .crew-status.muted {
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .crew-focus {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .crew-dept-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .crew-dept-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 5px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .crew-dept-btn:hover { border-color: #ffffff; }
+    @media (max-width: 860px) {
+      .crew-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body class="locked">
@@ -1074,9 +1199,10 @@
     <div class="sidebar-top">
       <button class="nav-item" id="navHomeBtn"><span id="navHomeText">HOME // CALENDAR</span><span>⌂</span></button>
       <button class="nav-item" id="navSpecBtn"><span id="navSpecText">SPEC SUMMARY</span><span>§</span></button>
-      <button class="nav-item" id="navNetBtn"><span id="navNetText">MASTER PLAN</span><span>◈</span></button>
+      <button class="nav-item" id="navNetBtn"><span id="navNetText">MASTER PLAN // NET</span><span>◈</span></button>
+      <button class="nav-item" id="navCrewBtn"><span id="navCrewText">CREW</span><span>◎</span></button>
       <div class="sidebar-label" id="sidebarLabel">DEPARTMENTS</div>
-      <div id="folderTree"></div>
+      <div id="deptNav"></div>
     </div>
     <div class="quick-links" id="quickLinks"></div>
   </aside>
@@ -1109,21 +1235,30 @@
     const LOGO_04 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAFAAUADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAECBwUGCAME/8QASRAAAQIEBAQEBAMEBgkEAgMAAQIRAAMEIQUGEjEHQVFhInGBkRMUobEyQsEjUnKCFTNiksLRCBYkQ1NjorLhF0Rz8DTxVGTS/8QAGwEAAgMBAQEAAAAAAAAAAAAAAAEDBAUCBgf/xAA1EQACAgEBBAcHAwUBAQAAAAAAAQIDBBEFEiExEzJBUWFxsRQiI4Gh0fBCkcEkMzRi8VLh/9oADAMBAAIRAxEAPwDJEgPZz3MRBcubw2BIBDdBCAOosA3lGMfSifK7+UF22eIlr7QgSQwHqYAJXO1u8K7OylDoBDIBAN3hOoi0ADGk7DT22gdIsraIlJZ2t94HYXTftAA3D7gp84jzcesPwk6tu0MgqdgXPTlDEBc8v/MLYb28oPEd39YiAoFwbQgJ6e8RuCOvOE4e7+cSItYtDATBxduw5w2bk3doRBSbDfpACzbgkbQDGNNwSR2MMgncs3JnhFRPaBzv+sAAAd294CHPP9Yi6lCwB9YetvCbkQABdw5I7tA1mck92gJKrsW6wiDp/Ft0hATY9SC3SBhp6iIjUdnvA7AJ5wAB1EuPZoAHL7vzEDsbubdICzAAMO1oABiOhPV2MMjwvq9oBZikO8B1auUAEWZ3W/aGlwRbfryhhngO2xhiAnly5vC/FygfvaBiRs/lCGNueoC0HKyTASSbiEQDtvDEMJVyv6wynwsCwhaiQW63iQ1dx3IgAEi1zfsd4SnKSyW7w2PY+kIu+oPAAJFuvrBdiAGguW2gdyxtAMAOresCiU2MAVe7uOsNwSLfR4QEX2+wFhDIYAuICW5EXhjxMAGvtAArdHPWGxDFifIwiQm9m84AoE2P0tAIhqXdwxMSCG7+ZhkB3Krts8IXJIBH6wADn9ztAS5YPEjYFyIRIDH9IYCJ6Fj5wtZ2u0MnUGAse0RYjkW6QgJOCX+3OB9r+8Dp5g+sHh1O8MCJSSrU6gOfSG4CWDRJw36wmTuQfPeAYJBGwhEv+UGGCW8tniICizH3EIA1AMNLHpCJuzW6kxMgEnqIiwNiNtoYAzWBD9odxvY84enw7iI6XN/vvCAZ/Ewf3gBJQ+12Y84PFyYfWAkaXbVDARCrP6tBsnwqv5xIBxYi/KEQCXIgAYe+pTDtBsC0IFvTYbwOTcGAA1Eiw+sOw5E+cAuXI26wyYBEXbZzCuRYOeUSO4aAsRdhzgAZSSOe2wMRJsC1xbpAWctZ4aWFmHu8ACSkEmym7GJOCpg794SiDYEkwgCm5LiABh2226coRUX2eC27C3MGGlRFnSRyveABdtn3g3JDaobhXNjEmBTtaAAJUdiIj4he7cwIagQSRY7tEQskDrzaEMYO9iPSC7MxgYJJPPmSYYJUAbNAAgHDWHlDUVNYE+sJRPI37QBCiSdUAAgF7l26wiWuA/nE9NtnbkYTeI9DyhiFrSOdu0DBVy/pCUA3hA8uQhISoKJKmf6QgPRhyLREgM4hnqGMABsGEAHmEpZz6xLw9HhafH4gCeQJ/SG3Jme7bwxgXNwkDu0GprbeUPUwYke0IgE3DeUIAsdyG6wEKYjUw7B4fwy3hsIWlQLPqT3MAB4QXYPyLQtuY9d4GJ3Jv6RLSRaw84BBcXAKj2hkA7j6QaQO584CxF2tAAMB2eIl+/tDcDYQmBLiAYFilgWO+7wAkbD6wiBdkgH2hkPcIT7wwEW3cwn5vbvDDCwU57hoCGG8ADJ5hNhzhamLuO8NIBBcN6w2ADJ36PAICrkGbud4WoOzQHkCD5bwEEbAHq8AAE+hgI8NiBflBcggbREApLqAbzgAEuksIk3YCD8Qa/k8SAUGJBtAIglJ3J8rxOxN0tCIc3DdQ7wruztyBJgGNLAObQ1ONTFz3hMw694A5Fx77wAehGwDv7xBkhy30jy1F3uIk/RJHkYBkgHLAQvECwha97NDAJO9ugMICOok9QNxEgZpBJQG7Q9aQvSNIV0gBs1j6wwDSWOqEoHQ4Y+cSYNZh6wM4dIBHXeEBEIUG1kgdBAQL3KoC6C5huVA6gx83eGAJL23P2iSQwe4eELARXvEbiGcopk4dhkuVNxSoR8QqmuUyEbAkcyS7DazmOoxcnoiG66FMHZPkiwVsbaiX6QkWtaKBy9xizBT4xL/ANYJsqtw+aoJmBElKFSh+8nTu3Qxf3xBOlomS1yzKWkLSoXCgRY+TQ51uHMhxsuvJi3X2AWJdvpANTu4SByIcRFi51FzDc/ve8cFwk1yQXHQQiwJGzdoBt4meDWCbE94QAGNgLQ+oe28LSojaEHBZw3nAIkytTwg/wCZJblaFq5HbsYZ12AFuxhgDf8A3pA+wcnzMRJudwPOGNRDA23uYBjubb9IBqSWYWhXDOHbpAVXsGgEMuSDsIaUuHH0MJJJG/rEnPtzgATMbufPeFcswh6lNYW7HaERyUSYAGEhmbyhANaGVNYCIg3dw3cwAD9Db2iYT39zCa1gH84Lj/8AUAAzHZvSC5uTAQWsxEJ7tqbkzwAIFTeJgxtziRF+vYiGwazQuZBSw2B6wAIFrhMMuQVPb6w2SLuX7RFQUTdgBAAagFC0Mu53hAuBu0BCVWYt02gGJjuoloRLDcNyeJAtY+VxArQQNd4APJKUTkpmEEG+1jHogabDV2iZUnoAIf4tiw2cGEA2fnftGMxjHcLwCh+exasl0lO+kKXcrPRIFyfKMjLWwCHUeT9Y5l4l5jXmPOlT8KdqoaAmmpkg2LHxL8yp/QCJaq996GfnZfste8lq3yOisHxzDMew9NdhFUipp1KKSoPYjcEG4PYxkQklTGwa8UDwUxZVLm2pwiZMPwa6QVBJNhMRcHz06hF/rICXe3aFZDcloSYWT7TUrO3tIrAY72HnHLPEWqXV8SMbVNJaVP8AgpHQISEgfSOpQrUC+3nHKufkmVxHx9Iv/tiy/mxibG6zM3bTfQxXj/Brdkpch/OOluFOLKxbh7SJmzNc6hWqlUSbsm6f+kgekc0OVevKLv4F1T0WO0ClBkzJU4AnqFJP2ET3rWBlbJscclR70/uXAo3YWbrEQSCxP0iZYBtxysYi4JYlozz2QanLPtCf26EQBgHA+sITQSQHcdYQEyo2sAIThQsGgcHd/WAuBcgesAw2uVO30gUogE6X6AWeECDZ3gF+ZB7QCBKQAbsO4h6g13I7QnUNyXaAKJ3TfpAMYSFA2JEI94D1JAMMAXeGA72294LPcMILBrCIv3f9YBE3LvbzELsYi6X2CYZVe5gAlZm1d4j4R0gbm3tEgA3hcdusAAG3Fz5RGapEmUufOmoly5YKlLUoAJAuSX2ETIbkQ3WKS4u51mT6k5RoJpEmUy61ST+NW4l+QsSOrdI7hBzeiK2VkRx63ZL5Gwr40ZZRjiaKVS1M2i16F1oICRdtQQblPe3lFlEhaXSQUkWPIxxlNln4ZI3Yx2DgalTMuYZMmga10kkkkXfQIlurUEtDO2bm2ZLmrOzQ+xJDbADqOcNuh3gJY9fK0JxubRXNoCG3D+cNTbGFZyRfo8N7MbvyMAiOnk4hFgWKhEiW8VwOrR53IdneA6Jukli7HmN4NN9gejvDSnSLi/SBRJNywhCIOznlziSWJDqLdCIYKWI3h7DZoBmHzTiJwTKGKYoghK6enWpDfvEMn6kRyOB+8p1feOjOMdeKbh98qB4q2qlyjzsl1n/tEc5qZ7FhF/HXu6nkttWb1yh3L1NmyFU/K8RsBnAljVJlnyUCk/eOrAlJupQjkLLVQKXNmD1BUwlVslRL2/GI6+mKdag9nIvEeTzRd2JL4c4+JEhPZvKOXeJqAjibjY8I1TUq95aY6j0pIcWaOYuKYSOJ+KlBBB+ET5/CTHON1iTbX9iPn/DNJFu/rFr8D5p/1nxaUSBqowW6tMH+cVU2rZos3go6c8Vif3qBdv50Rbt6jPP7PemVDzOglfug/SIsB+Gw58oYBvaC/QehjMPdkSB1PvCAGx+sScvZh1iKgRt9YQw0v+EekABe4AAhMohgwhpB2JgAnpc2A9oWkjZn6QwlXQs/KJBJO2/cwAJLkMpuzwFIB8I0x8WJ4rheByhNxXEaajSQ4M+YEk+QNzGDTxGyMtfw/wDWSkfqdTe7R0ot8kRSurg9JSS+ZtGkq3v6Qj4Nz6R40OI4bilN8fC6+nrpQ3XImBYHm23rH1AOdP2EJ8CRNNao+efUU1LSrq6uolU9PLDqmzVhKUjuTaFTVNNW0yKmkqpNRIXdMyUsKSryIiteONVNk5WwugQrTLqasqmNzCEuAfUv6RXXDrOMzKmOopqmc+EVigmck3EpWwmDy59R5CJ41OUN5GVdtGNWT0Mlw7/M6TLEcn8oY6G0MeJGptQPMXeBtiwbvEBqjYOwAJPKAhWkczysYQLDaJ3YQhmNzHjMjL+V6/GagA/Ky9SEH/eLNkJ9VERyJU1E+prJ1XVzVTJ85ZmTFn8yiXJ94uHjdmFRmUGWpMx0p/2ueH53CB/3H1EU4CCGaNCiOkde88ftfI6S7o1yj6npIlqq50umQPHNWJaQ25JYfeOxaemFJSSaYAkSUJlC7PpAH6Ry5w/w7+keIWC06klctNQJywB+VAKj9hHVTkpsCP1iPJfFIvbEhpCc+96ft/0gHZoVncC/lCHkxiVurHyioehEHIupuwESFx+rQtIUwL25wiD1L9esAgYvs/rDBuBYHpA92c+phdmb7whgpXN27xEHULk+8Ms99gYTWJDekAx6gNix84kFOLb+UR8QDA3POGPDb6vABTvHOeZdJgNLdlTJ00jyCQPuYpQnVcA+0W5xympmY7gklx4KWYtujrA/SKl7DfzjTp6iPD7TlrlT+XoiAcKCkqUlQLggc46ryPmqlzZliTVpWn56SkS6uUCxRMA/E3RW4PpyjlZ23Dx9eHYriWC4gjEMIrZtHUpsFy1M46EbEdjaC2vfRzg5jxZ6tap8zsR1Gw22vHKmfKyVXcQsdqZStaDVKQlRa+kBP+GNim8Z82zsJXRGXQJqFJ0/NolkLHcB9L929Irgqd3Jc7l7vEdNTg22XNpZ1eRGMK/MR2aLJ4LKbPk4AX+RmX/mRFZuHa8WbwUGrPlRcAigmG4f86Imt6jKGB/kw8zoQnUGFvOI7ltjEzpdgGPnvBpBD6mHaMs96R0t2hDSRuL8+sBDlmfu7QgAAAHtybaAB6fM+sT2Sw5xAAnxOQ1mj0Tp5sDCAaACW2MUrn3ixUSaybhGUp6QJZKJtekOSeYl8m/te3WM9xhzJOwLLsrCqBZl1OJ6kqmJsUSh+JujkgeTxU3DrL8jNOdKTC629IhCp85ILFaED8II6kgeTxbqrWm/IwNoZdjsWLQ+L5vzPlwnL2aM5VE2poqKrxKaT46qarwv3Ws79nj78T4Y54wqnVUTsCXNlpGpSqaamcQOrJL/AEjplFFKoJEuVSyUyJEoaUS5YASgdABtH0omqUm2/I9IXtL14IFsWvd96TbOPcFxjFMv4nLxHCKtdPUIN2PhWOaVDmOxjqzL2NSMfyzQ4xTpYVMsKUl3+GoWUn0IIjmriHIp6HiNjlPR6RKFSSyWYKIBUP7xMXBwVmqmcP50tZUQiumBBPIFKSfqTEl6UoKZV2VOVWRLHb1XH90fLxuka8p4bUgf1NZpJ6akEfcRQmkc7vHT3E+gNfw2xVCBqVTpTUjY/gUCfo8cwgkm6iRHWO9YaFfbEN3I3u9L7HRXCjM/9NZVGGVU3VW4W0okm65X5Fel0nyHWLCssEO3cRyvknMRyzm+jxFSlClUr4NSOstRYn0LH0jqkLCgCggpb8QNjFa6G7LzNvZeT01O6+ceH2GAwY3tziClIQCpaxLSkEqc2A5mG92Cr9eUadxPxhWDcPa1SFgT6tqSU1i6/wAR9EhUQxWr0NG2xVVub7Ec8Znxk4/mrEcYUHTUTiUDkECyB/dAjFJIAdg0RDvYW5w9Jd0keRjXS0Wh88lJzk5Pmy1uCuFmozLiGKFIKaSmEtJb86z/AP5SYvdJL2V6CK94PYd8jkRNYtH7SvnrnHukeBP2PvFiLNuYeM256zZ7bZtfR40V38f3/wDgEE8g3O0R026doACOQHpCvuA/cbREaIEEXTzgKwAxt3aAFRLKAvAWIYvAA3sQUmGCCCSW84PC1hBy7QhgPw/5GAhLQKbTYxCwZh69IAGLAltIiSQkl0i0QKb9oSUhjpGly5IO8AFCcblqVnWgQ76KEX85i4rAjbn5RZPGdjnyRutqGXv/ABLitlKAGwEalXUR4PPeuTPzG5Gw/wA4CTz+sREwuxDQyoqDJFzaJSiHt7REkPsx7R6qTMkzDKnS1S5id0rBSoeYMRN+V+0AEL9Q/wB4szgkAc8VZ/MmgW399EVoW5xaXA+WFZxxFZF0UJb1mJiK3qMvYH+TDzL+Sl7nwkQKXLNiST5xGaolkpOlyxjn08Vs1YfmyqXVmTPoZNQuWqjMoBkJUQwULuw3POM+FbnyPY5OXXjJOztOgwhrs3MAwipywO28Ql1Miqo5FTTr1Sp6EzEHqkgEfeJpcOVJBbm8RlpcVqAZ/wAL+RgKEg6ykHk/No+enxLDayoVJpcQpJ81O6JM9K1D0BePtZBVpJJ8zACafFHNPFfFTiPEarpySZdFLl0yQ7gEDUpvVR9o2ThWnL+WsBrM24viEmmmzJ5o0KWq6EgBWkC5JVvtsmK2zfPNRnvHKhL+Kums3QKI/SMQlQUnSS46Rp7msFE8P7V0eVK7TV6vQ6ZncZMhpQwr6qeRsJdKov7tGjZj41VE6Wumyvh66Zw3zVUQVJ7pQLA+ZPlFPBC9aUS0lS1EBKQLknYRe+XODOEy6aVOzNWT6qrIBVTyFfDlJP7pV+JXnaInXXXxkX6svNzNY1aLvf5r9CmcPpMSzBiyaOklTK2uqVkkPqKiS5Uo8hzJMdT5Uy/JyvliiweSsTFSklU2YLBcxRdR97DsBHphWXMEwGUqXguHSKIKsoyx4l+ai5PvGWcgfeILbd/guRqYOz/ZtZyesmeNbSy6/D59CsAoqJapSrclAj9Y44myl0lRNpZiSJklapah0KSx+0dlkm7PHLvE3Cf6J4jYkhCdMqqUKuW3RYc/9WqJMZ8WiptqrWEbO56fv/w1EeIklLvHSfCjMQxzJqKOoXrrcNIkL1G6pbfs1e1v5Y5tG1g4jaMi5oXlbNkiumKV8jNHwapIcn4ZP4h3Sb+/WLFsN+JjbPyfZ7k3yfBnU772PrFCcaMZFZmSiwaRMdFBK+JND2+Iv9QkD3i8KzFMOoMDm41UVCFUEuT8czkqcKSzhjzewHmI5HxjFJ2M45W4tUlp1XOVNUP3XNh6Bh6RWx4ay3n2G7ti9RqVS/V6Hyq3dj7x6SpS6ifLkSE6psxQQgdVEsB7mPF3sCxjdeGODHF+IFCVoCpNE9ZMYfu/h/6imLsnups8vVW7bIwXazo7C8Nl4TglFhkknRSSUSbW2DH6uY+kEarRK7PcvvEWSnfntaMk+hxiorRDcCzQeQHe8RdJcaffaHbkSAOTQhkuTOTCLbMBCYG3PdiYWlks3PrABJgebwyLbt07RDURZyO0MOeT+RgGK7s4fvEigkO5B7QEXY2HeE72DN2gATAO59Yl3Y+kIjqLRJujNAM5641JUM+UxJIC6GWzdlrEVr4QSLCLV43StOasLmvZdERs20xX+cVUtj2EalXUR4LaC0yZ+YiEkMB7xZ/BnLqcRzJUYzVSQuRhyQJepLj4ytj/ACgE+ZEVgktyvHSPCHD/AJTh5KqtIC62fMnknoDoT/2/WObpaQJdmVK3IWvJcTNZzybh2bsLVInIRJr0D/Z6zT4pauhP5knmPUXjl7EKCrwzEqjD66T8Gqp1mXMQTsofpHY4LHxBRiheNmGSaXMmH4rJQEiukGXMtuuWQH/uke0QY83rus1tr4sXDp4riuZVYQGd/wBYtrgdL1Y5jU4EjRSy0+6//EVItennFy8CEvNx+a+6ZCN+6zFi7qMx9mLXKh8/Rl0pQ4dTxyvxApxQ8RMepkhh80pYB2ZQCv1jqpZbYe8c48YKA0vEJdWR4K2mlzQepHgP/aIq4z97Q3dsx3qFLuZdeSQV5CwJa1uTRSr/AMsa/wAYqutpuH6kUcxaETqmXJnqSWPwyFW8iQAYyfDfEpWI8OsI+CXNNKNMsPspBIv6MfWPfiBhqcQ4c43IKNS005qEN+8ghX6GI1ws495cnrZhe6+cf4OW6Wpn0FZKq6KYZFTJUFy5kvwqQeREda5WxlOYcrYZiyAAqplpMxP7qwWUPLUDHIySkixBJjpPg7OJ4dUySAfh1c5A8tQP6xayUt1Mw9i2SVzh2NHPeMjVmLE9dz83Of8AvmMaQQbExlMeGnM+LIH5aycDb/mKj4JYM2amTLSpc1RCUpSHKibADrFlcjEn12EucuTORMQWmIUFJVuxBcfWOs8r47IzRlmkxmmUlC5idM5AF5c0fiSfW/kRHL2M5dxrL1ZLpcbw+ZSTZidaAshQUObEEi3Mcoz+QM7LyjjemeVLwuqITUyxfR0mJ7j6hx0iC2HSR1Rp7PyXi3OFnBPn4HTinZjvAlLAx5yZkufTy58mamZKmJC0LSp0rSbgg9GiepgzRnHsx7HSHJN7cop7jhg5mUGF46hDmSs0s0tyV4kH3Ch6xcIdQZSfeMHm/BxmDJmJ4SlIVMnSSqU4dpifEn6gD1juuW7JMq5lPTUSh2/yclsCNrxMJGncPHmQBskgjkRtACrfbtGseAPtXiOJKw0YYrEak0SVBQpvin4YPI6XaPiDksVfSJgEi8MhuQeENtvmLTud/wBYvjgphPy2Xa/GlpGusnfBQTv8NG/uon2iiZctc+dLkyUa5kxQShI3JJYD3jrnAMJRgOW6DCZTaaWSlCiOat1H1UTFbIlpHTvNvY9O/c7Hyj6v8ZkyCLi4+0B3B+kIL8TuL9IR2Fg/V4oHrg9A0BS42v2MALgMH+kPa9z5wAIpSEuSbc+kIlgRyh6ud4BcWt+kAhKU5APiEMAAXL9oi6krLp8LQzfqPSAY3Te5B83hFm3I7iGCdgb9YQSUqP6HeEMYAZn+kSCbOHb3iBJ21N1hhRbwlh5bwAUpx2kgVmAVLM8udLPoUn9TFOOCGIYdRHQvGfDFVmS6fEEpClUFSlSj/YWNJPvpjn1QDPzjToesEeJ2rDdypPv0f0IcrG7R1zlnDjhWVcKwxmNPSy0K7qYFX1JjmXJuFf03nXCsO0akLnpXN5/s0+JX0H1jrCYSVOEkA3dw0Q5MuSNDYlfCdny+/wDBM6tDIYRVXGyl+JlDD6otqkVoTtyUgj7pEWiHff6xo/FmT8fhniCrlUhcqcPRYH2VFep6TRsZsd7GmvD04nMxV4gSYvbgbKAwbGpzDUuplofqyCf1iiwkNc37COhOClOZWR6mcqwqK1ZHcJSlP3eLuR1DzGyVrlJ9yZZwJIswEVFx0w9U3CsIxZKLyJq6dZHILGpL+qT7xbhDX5dYxGYsCp8x5brMHqVhIqEMhbP8NYulXoR7PFGuW7JM9Vl09NRKtc36nN+S87Ylk3EJkymSKmjnEfGpVlgojZQP5VDr7xYuP8ZMIrsrVdHh+H1ia6rkqktPSkIl6gxJUD4rEtaKdxTD6zBMTqMMxCT8KqkKKFpP0IPMHcHpHx6ioMRc940XXCT3jxtebfRB1J8PQagABoJb0MdH8HHTw1lP4SurnKB9QP0jnSmlVE6qlUtPLM2dOWEIQm5UolgBHXGWsGl5eyvQYVKIV8tKCVqH5lm6j6qJiLJfupF/Ytbd0p9iXqcwZ2pjQ59x2nuGrZh9CdX6x9fDmil13EjA0TQClM/4rEWdCSofUCPt4pU5k8UMVUpNpwlTXJ6y0/qI+jhJTqn8SqSZL/DIkzpim/h0/dQiTX4evgU1Xpm7n+38l1Z7yuM25UnUMoA10n9tSr/5gH4X6KFvY8o5aXLUmaqWpCkTEEpUFWII3BHWO0HBDAjzihuL+TfkK85pw+WPlKpQTVJQP6uadl+Svv5xXx7NHus2Nr4m9Hp4riufl3k+FGfDQzZeVMXmgUs1TUc5arS1H/dnsTt0NucXkLEu/lHGOly735EG8dKcM84nMuXvlK2YTilAlKJqibzkbJmedmPfzh316e8hbJzd7+ns59n2N5Ki+0MOOg5ww7Xdogoi9n6xTPRHMPEvBBgmfa2TKRop6pqqUAGYL/EB5KCo07SX/E8dC8YMunEsrysakS9VRhhJWBuZKvxexY+8c/sbgPGnVLegjwu0KOhyJJcnxREW5gw7HuDAUl3ufMREEJPQRMZ5vnCvAziue6eoWjVT4cn5lb/vbIH94v8Ayx0om4uLxoPCrLv9DZLRWT0BNXiRFQsKF0oZpY9r/wA0b4HR4mPoIzLp70z3GzMfocda83x/PkNjqJSX6jpCJ0m6TASS51O92hanDC7xCaYwoFgT3FoRvZIeBKbMRbtDA5k84BCAA3EMtckGDcFx6gwkuUvdJ5uIYiRAJb6ERDxPb3iRAd2YNzgdxYOIQw0BruLe8ASSPxG3eAN1MDBxtbqYAACwCjt13hEAjSk2eMdjeYsFy9SCpxmtRTy1FkAgqUs9EpFzGkK4z5VE/wCGijxJSHvNEpIHtqeOowlLikQWZVNT3bJJM33FsMp8XwGtwmpP7KrkqlKL3S+x9Cx9I5NxXB8RwXGZ2FYnTrl1UtWkAg/tOik/vA8mjqXAs0YHmemXMwevRUfD/rJZBRMl+aTcee0Zf4EpS0T1S0KWiyVEOR5HlEldjq1TRTy8KvNUZxl8+fArHhRkiowSnm47ikhUitq0aJMqYPFKlbkkciotbkB3i0TZ32HaIGaSfGlvOHcCzERHKTk9WXMfHjRWq49g7j8KQIxOZsMVjGUsWw1LldRTTEoA/eZx9QIyu5vt0MB1i7EXsRHKej1JZQUouL7TjQlKVXDNyMdWZJwg4JkbCqCYkJnCSJs0dFrOo/dvSNdRwky+c3nHVT5pk/F+P8gQDL1u+++l76fq0WG523PlFm61TSSMXZuBPGnKdnPkgYKTewPQwEgMEpbvCIU93Yd4QB8n6RWNw13M2SMDzbKQcTlLl1MsNLqpJCZiB0/tDsYreo4FzPjn5bMiPhf82lJUPZTRdbklmfzgBKdrnrEkbJxWiZSuwaL5b1keP7ehpOT+HGD5VWKs6sQxFmFTNSwlvvoTy8y5jdhqCt/DztCKiCSCz7vAFOHtHEpOT1ZYqphVHcrWiKF420ZkZtoK5I/Z1VIEO35kKIP0UIyHA/DJoq8Wxsp/ZJQilQvk5OpX0CfeLRzDlfB810KKPF6da0S160KQrQpCmZwe/OPswfCqDAsKlYXh1OJFLKfSlNySdySdyesTu34e4ZkdntZjyG+HP5mSOljsfMR8tZSUtfRzqGskIn005JRMlqTZQO4aPcggXBHSECTbpyiua7WvBnOmceF+L4BVTarBZE7EsLJKk/DTqmyR0WBcj+0PVo9OEVFi8niDKnijqUU4kzU1C1S1JSE6bAkhn1BNo6GYvqLv0ESK1MNSlHzix07cd1mOtlVxuVtctNHroIqbYkCIhN94RJ1OzjqDC1ML/WK5s6DmypU6RMkTUhcqYkoWg7KBDEHsxjl3OeU6rKOYplGQpdFOeZSzTstHR/3k7H0POOotV3/F9WjG49geF5mwleG4tIE2STqQRZUtX7yTyP8A9MS1Wbj8DOz8L2qvh1lyOSXJ3vGzZIyrOzVmiRSmWr5KSROql8hLB/D5qNh69I3uo4FEVQVSZkKJBO02mdYHmFMfpFnZWy1h2VcEGHUGtZUdc6fM/HOV1LchyHKLU747vu8zDxdk3O1O5aRX1MyhSJGmWEpQgDSEgWA5ADpHsbAKD+keGkpUCFv2EYvHM04HlmRLnYzXpkfEfRLYqmL8ki/rtFBJvgj1s5RhHek9EZj1ID9IZKz5dIrgcZ8pqqPhqpcSTL/4pkpI9tTxumC4/hGYqM1WD10urlJLK02Ug9FJNwfOO3CUeaIK8mm16VyTZkgx3DH2hMHIc3vvtAp0/vFzbnA55ho4JxtpDg/WFza4EJJLObjygIYdXgETJU/iDxEN/wDuHvckiEC/K0Axi6jygKky0KmTFBKEgqUVDYczANIO7kRqvEHExheQcWqEnRMmSvl5ZG+pZ0/YmGlq9COyarg5vsWpT835zinxJXLTOMqkuELZxT0yTuB1L+pVFl1HDDItJgU9NRSLlIlSlKVWrnq+IgAOVdPRmjF8FsJRIy7XYypH7SrnfBlnnoRv/wBR+ke3GLHl4dleThMotMxJZ+J/8SGJHqdI94tSk3NQg9EjDoqrhiyy74qUpceP0KWwPGqvL2P02KYavxyFGynAmo5pV2I9vSLxoeMWU6ilCqxNbQzm8Uv4PxA/ZSd/Vo+HDMq4DgHCOqxDGcOkTqqoo1VE9c1I1pKh+zQk/lZ07c3iuchZJqM34hN+PUGlw+l0/GnIDqUo7ITyfm/IecSS6OzWT7CnT7ViOFdejc+OncWDW8asJkrUMPwasquipy0ygfuYwc/jfjC7U+C0Er+OYtZ/SLGoOGuSqBAScHRWLG8yqUqaT6O30jO02EYTRDRR4ZRyEpDeCQhP1aK+/UuUTV6DPs69qXkikhxrzKlQ1YfhenoULH+KMjScb6wrHz+AU85PP5eoUk+ygRFyqpqOanTMppKw35pYI+0Y2sytlrEEFFZgVDNT/wDAlJ9wAYfSVvnEPZc2PGN2vmv+mtYZxeyhW6UVE2owyYbNUSnSP50uPdo3imq6avpU1VLUyqiQu6ZkpYUk+oiusX4N5crQpeE1FThc07B/iyx6KuPQxXWI4HnXhtVfO01QuTTFX/5VKSqSvoFpIt5KEPchPqPRnDysvG45EN6Pevz7HSDhKYRvuLRVGVeMFLXLl0eZpaKOebCrlA/CUf7Q3R53HlFrIVLmSkTELC0TAFJUkghQ6gjcRBKEoPRmnRk1ZEd6t6gDuYfn7wiX2EHIvt0Mck4zfyhF38oHALb9obpe1ifeAAKjyBI6QEhvFbzga1zfrALc/WABBTjmImXtv5REnZoexZgT3EABqIe/q8Iu7394U1cuTKXOmLTLQgFSlkgBI5kk7RVOZ+MVHRrXRZZlIrZ4sayYP2Kf4RuvzsPOO4wlN6IgvyKseO9Y9C0qmspqGmVU1lRLppKLqmzlBKR5ktGi4txayjQEpp51RikwH/20tk/3lMPZ4rKhy7nfiLUpxGsqJkymJtVVZKZSR/y0jf8AlHrFi4Pwcy5QoSvFp1RiswXLqMqX/dTdvMxNuQh13qzNWVl5PHHhux73+fc1yo431IWo0OX5MtJ2NRUFR9kgRjl8asxuSjDsMA6BMw/4o36sxXhhlUGSmXhaZiLGRTU6Z8z1IBb1MYabxiyvKHw6PLtVMSNvBKlD2vHSSfVgVrJWweluSk/BfYwdPxwxVgKnBKCaOYlzVoJ+8Zug404RMWlOI4NWUjm65KkzR+hjw/8AVTJlaPh4nlNaUGxUZMmc3owMZXDcu8Lc6SZi8Jp5aZyA60061yJqH5lBs3oRCkoLrRaHVZkSelN8ZeDWn8an0V3GPKkikVMo01ddOZ0y/gGWH7qO3o8UXjmN1eYceqcVxCY8yeq6Q5EpPJKR0A/+3jPZ/wAlzco4jKFPOVUYfVA/AmrDKSoboU1nFiDzEWTjeUsCx3hNT4hgmGyJE6no01VOuWkBamS60KI/ESyt+YiSPR16NdpUuWVluddrScOOnefdR8Lsj1eA04kU82oTOlJWmtTPUFrBD6hy9GiuZAreF3E1EiZPVNo1FIWtmE+nUdyOqfoU9433g7jysQyrOwiYsmZh0z9m5v8ACW5T7HUPaPk41YXLn4FQYwlHjpZ3wFkc0LDj/qH1jiMmpuE3qmXLqq54scrHioyjo+H1LWBcApuCHd4PsL7vGr8P8VXi+QsKqZiyqbLlfLzCd9SDp+wBjaSbk6RFWS0ehu1zVkFNcmtSJBYMLGEQdIYFvtEgWdhaApQq536vAdB4iXG0AUHvtCYG5MO+xsOvSEMFHon03iq+NVb8PLmGYePD8xVGYoDohP8AmoRaQHQAvzeKL43VCjmHC6Y3EqjUu3VSyP8ADE1K1mjN2nPcxZeOi+pZ3D+jGH8PMFlNpUunE5VmuslX6xWPEJX+sXF6hwQOqVKVIpG/iIUv6K+kXRhNP8LAaCnB/q6aUliOiAIpTBkf0j/pD1Ewq8MmunzTf9xJA+oEdVv3pSK+bHSmmhdrijZ+MuIiiyrSYXLOk1tQ6gD/ALuWHb3KfaNj4d4RLwrIGGoMoIm1KPmppIvqXcP5J0iK94wFeJZ3wjCEbinSgN+9NmEfYCLrlSxTyZchFkykiWkANYBh9oU+FcV3k1Hxc22x/pSS/kmVaTa/kICxckN62hulXiYFUAIJuR94rmsB3BDG1yDvAzjw384b20jbyaB38O3nAAgLsLeUedRTSaynm0lTLTOkTkGXMQpLhSTuDHqd2b1gIGzl+wgDTXgzkbGcPOEY9X4YCSKSoXJB5kJUQPo0ZrKmfMcyrOTLkTTVYeVeOjnK8Pmg/lPlbqI3TPPDTHsQzdVYngNKirpq5YmrBmpQqUsjxPqOz3BD7xZOBZPwvDsl02AV1DT1iBL/ANo1ocTJhupXXfY7sBGhK6G6teJ5DH2fkK+W493Tk+/uJZazdgeaaXXh1UEVSQ8ylm2my/TmO4cRnXu5D92eKVzPwoxLDqs4rk2dNmJlnWmm+I06T/Ar83lv5wsA4t4nhSv6PzVQTKoyjpVOQkS56P4klgo+xiu6lJa1vU14Z8qn0eZHdff2P8/NC7Q5Dk26CENI2G/eNdwnO+VcaSn5HGacTVf7qer4UwdmUz+jxsaU65epKQoHmkOPpELTXM1YThYtYPVeAPsBaAXDOH7wLaUnVMKUJ6rISPrGv4pnjKmCpJrcapjMH+6kL+Ms+iX+sJJvggnOEFrN6eZsGxvGAzNm7BMq0pXiNSFVBDy6SXebM6W5DubRV+YOLOL4rN+QypQzKMTDpE0p11Ez+FIcJ+p8o9cscKa7Eqg4rnKonS/iHUaf4mqdNP8AzF30+Qv5RYVSitbOBlSz5XPo8OO8+/sX5+amn5qz9jWa5hlVC/lcPBdFJKNvNZ/Mfp2j6eHOVZWZ80gVkv4lBRo+PPSdphdkoPYnfsDG7Z/4ZJm0tHV5PweWmZKeXOppJAMxP5VXNyC78yD2jP8AC/KdfljBKqbiaBKrK6YlSpQU5loSCACRzckxM7Iqv3OBmV4V88xe0e8lxb7PzXsN7lIEiUJaJemWkAISkABI6ACNVz9gON5jwGVRYFiEulea9QiYpSBOQ2xIBNjducbYQNRJNu9oh+Ete/KKSk09UentrjbBwlyZUVBwQQAleKY8rvLpJLD+8r/KMirgtlwhWjFcSlnlq+Gof9sWYnUkjSGETYEHrzEdu6b7SnHZuLFabnqUpifBOrCSvB8alVBa0qpl/DfyUlx7iK+BxzJGaZa5smZR4jRLCzLVstPMOLKSoOLR1UQNyT0jUs55Gos409OtVSaOtpyyJ4QFug7pIcOOY6HziWF75T5FDK2TFLpMbhJdmv3PPPeHSMy8MqmrpwZikSUV9P2YaiPVBUIw3B7E01+UJ+FzfEKGeUjn+zmDUPrqjfqXDZFLgcnBpZUqTKpxS+M/iTp03imuDSl0eb8XwqYrTqpyCOqpcxvsTHEferku4sW615lVj/UmmQ4dH/V7izX4GpxLm/HpWZ7oVqR9E/WLK4h0YruHWNosTLkicluRQoK/QxWmLy/6M/0iZC0KKUzq6TMF/wDiIAP3MXNjkn4+WsTp1Jf4lJOSX/gMdWP3oy8iLCj8C6juckV7wTrPiZbxTDyo/wCz1QmpHQLT/mkxaYva4aKM4IVKhjuK02phNpUTN+aVt/ii9AACwIbtHNy0myxsye9ix8NV9QJI39xDFtw/pCLO123cQxtZRiI0QUDvYBrXiD8tT+cS1K7ANESSWJLvaEMHIOw94oXjK6870csrBHyUsW5OtcXwoKYkgNFEcYJSk55w6a2lMykl892mKH6xPj9cydrr+mfmi95I0IlS+QCU37ACKT4fShUcYcZnLAPw/mlX7zQP1i8CWUluo3ij+GU4J4q48gs8xFRvc2nAwV9WR3mf3qF4izWpM/j5hcpY8ImUaf1iwM5cQcLyktFGqnmVuIzEfEEmWQkISTYqUdnbYAmNFzFLSf8ASFwwuT+1pSSf4Y1riktSuI1clz4ZUlIfp8Mf5xKoKbin3GbPInjwunXzc9DbqXjdK1gVuXJgT1k1AU3opI+8bbhHE7J+LrTK/pA0c5RtLrU/D9lXT9Y5uLc1E+sRs1iW6RK8eD5FKvbGTB+80/l9jsUKCwFAjQoOCC4PkYDZN3BjlbA83Ziy6QMKxObLkg3kTPHKP8psPRosjC+NiNKZeN4MpKtjNo5jg99Cv0MVpY8ly4m1RteizhP3X9C4dtj4okCpmDD9Y0mi4o5Kq0grxdVIo8qiQtH1AI+sZiXnHKMxGtGZcObvUAfQxA4SXYaccmmXVmv3RntZfS4BHIwy58+9o1eq4iZJpEHXmCmmKGyacKmk/wB0RqeJ8acJk6kYThdVWrH555ElB9Ln7R0qpvkiOzNx6+tNevoWq4As57Rg8eyvgeZpWjFsORULAZM5PgmI8li/vaKQxTi5m+vdNLNp8MR//Xl6lf3lP+kY2jpc/ZveZTTMVxCWf94ucpMp/MkJ9omjRKPFvQzLNq02fDhW5/L/AL6G94nwOQrUvB8aUAP93WSdTfzJ/wAo148Lc+Uiiijqaco6ya4oB9LRrON4TmjKVfIkYlNn0k6cj4qDJqipw7bpNi8ZbBeKGbcI0pnVacTkD8lYnUf748X3ifSzTVPUynPD3922uUH4P7n3/wDpXnmrW1ZOpQP3p1YZjfQxnqDgrKkBMzHMeRLTuZdMgIf+Zf8AlGr47xVzLi8v4FLMRhEg7ilf4iv5zcejR8OCZMzTnHD52JUc2VVJlrKD8zVvMJ3Ni5HmWeF8TTWT0Ok8TpN2it2PxZ0Dl7LWAZdkPg9DKlKUNKqg/tJi/NZv6RmVFI22jl2pwvOmTp3zKpWIYWx/rpKyZZ9Ukp942bB+MmYqIJlYtSyMUlba2+FN902PqIhlRJ8U9TUp2pTX8OyDh6fx6F96uQv3IhkqZjqPo4jQMM4sZRxAJRU1M7DZh3TUyiUj+ZLj7Rt1BjmC4ijVh+NUVU9v2c9J+jvFdwkuaNivIpt6kkz73SlTKck28oTEDbfvHqEkcisdQH9o85umWCqZNEsDcrIDebxyT6aCAUB+IXhlt2f0jXcQznlPDHFbmGk1p/JKmfEV7JeNGxvjTRy0qk5ewtc9X/Gq/Akfyi59SIkjXKXJFO7Nx6V7816ltKUQCskAJDkk7DvGsYjxCydhZUmpxqTMmgsZdMDOU/8AK4jn/G84ZjzCpQxPFJi5J/8Aby/BKH8o39XjBNzHtFmOL/6Zh3bceulMf3+y+51NlvN2A5pmThhFStcyQAVypssoUA9ix3EVflAim474nTpYAzKxHo5MYPhNUTZPESlTLKmm085CgOml/uBGYy8Cf9IWv8NhUVZL/wAJhdGoOSXcdLKlkxoskuKnoemfgZHGjBqn980ii3aYR+kXZUpC5E6WWIUlSS3kYpXibMB4rYDLBDy0U7nznExdi1FlgnryiKzqxL+GvjXpd5Q3BhxnWsQBf5FY/wCtEX4WNi9u0UNwaQFZzxCYwOijUL8nmJ/yi+CVAs8O/rkeyV/TLzYwA4Kb8rQ2N3t9IYdhy7wioAsdz5NEBrCN+w6iIpZvDaJgK9ekNrXLE7sIAIAvYkgebxSPG+X8PG8HqRpZVKtII/srf9YutYCTdLpNnEU/xuplKosEqtJ8MybKPqlJ/QxNR10Z21I72JL5eqLco5/zFJTzkkH4kpC3fqAYpDKSv6M481dMVMmZU1Uk+upQ+oEWnkWvGI5Awapfx/LiUtmspHgP2+sVFmGeME4+fOqOmUa2TPKj+6tKQT9THVa4yiQZ09YUXrlqvqZDPk75DjfhdYolKf8AZJj9tWk/aMZxfoTS57TUMAmqpJa/MpJSfsIzPGvD5knEsGxZAIUuWuQVAbKSrUn7mPq4qSE45kfAc1yUaihCBNIuyZiQfosN6xLB9R/IoZNbftFfampff1KadPYnvAyXv7CCzM1ubwibWi4ecHyYFoRBG5eELByISiTbnABLU9m+sLfk0RCSAbvH0U1LVVtXKpKKRMqKiYWRKlpKlKPYCENJt6I82teMpgeXcYzHWmkwijVOUn+smHwy5Q6qVsPvG/4Lwrl0VEcYz1Xy8NpJY1GnEwA+S17DyS5iWN8S5FNRpy/kGg+SpR4E1CZbLV/8ad3P7xdR6RC7NeEOJpxw1Wt/Ke6u79T+3zPpTl3I3D+nRUZmnjG8a06kUUsOlJ5HQdh/aX6CMXMzfxBzlUqo8tUs2jpE+HRRJ0iWOi5pYD0byjI5S4V1VfPGL5wXOlhatYpCo/FmnrMVuPLfq0XPSUlLRUiKSip5VPTS7Ilyk6UpHkIrynGL72bNGLbbHh8OHcub83+eRTNDwZxjED81j2PolTlfiTLCp6/VSiB940vO2TKvJmKSaeZPFXS1CCuTPCNDtZSSLsQ4946fJuwF4qPjfOkjCsEkKBE9VRNWAf3QkA/UiHVdKU0mc52zqKseU4Liu3UrvJWTq3OWJTpMmcKSmp0hU6epOrS+yQOZLH2jcK/g/mDDVfMZfx6XOmp/K6qaZ28QJHuRGV4JTEHBsZkpYTE1Etam3YoIH1Bi109N+5gsulGbSDB2dRbjxnLm+3UoaTnPP+TpyaLMtJNq6VdtFcl9Y6Jmjf1eMl/QWReIUtU3Lk4YFjRTqVSKACVn+EWI7o9RFxVtDT4hRTKOupUVNNMDLlzU6kn0ihOImRZWUlU2M4JUTk0U2do0FR1U0xnSUqF2LFuYbnBCSm+HBhk49lENZfErXY+a8n+eRqWPZdxfLdb8pi9KZJJ/ZzB4pczulWx8t+0YZgVbAkc4tTL3E2RVUIwTPVInEKKYNJqTL1q/nTz/AIhfziWOcLJVZR/0xkWvlYjSLGoUxmhR8kL5/wAKmPeJ1Zo9J8DIlhxsjv4r3l3fqX3+RWKKurloCUVU9KRsEzVAD6x5TJs2aombNmTCf+Isqf3idTT1NHVLpKynm01RLLKlTUlKknyMeXPvE3Azm3yYgBszDlEiALf+ITnV+EekPUB1F4ZyL8O+/WF02YxMEMHJMDWs8AFj8GqT5nPU2oI8FNSLfzUpKR+sfZkZfz3GvFa6W6kg1cwHexXpH3j7+GNOcByJjua56QkzEr+Fqs6ZST91lvSPDglRibWYxic3fRLpwT+8olSvsIpTfXfyPR41bXs9fa25fb0PhzOo4nx8pKRRKky6qlk+g0qP3MXfis75bCqypO0qRMWSTYMkmKHy9MTjnHpVfK8cr52fUpINtKEkJP2i28+YgMN4eYxOBGtcgyEN1WQj9TEdi4xiXcKekL7+zV/QrXgegrxrF5vJNLLS/crf9IvLZJIF+sVDwRpdGH43VkAJVNlSknyST/iEW8BqFidusc3P32TbLjpix+fqPXZi0CpaPxAAjq7QgGvrBj0BKgC4HbeIjTPFC0TZeqUtK0uQ4O5FjDuDcWEIpuwDA9BDAOmygeUIYEIKNJUSP7W8V7xaww1fD2dPl+JVFOlzwHvpcpV9FfSN+WQC256R8+I0VPimE1WG1DGVVylSVk8gQz/r6R1GW7JMhvr6WqVfeiqOC+OlVLX5emqIVKV81KH9kslY99J9Yx3GnCxIxrDcZSPBUyTIUQNlILj6K+kaNh1fiOTM3JqEy/8Aa8PnKlTZS9pgHhUk9iP0MbtxBz3gGa8pUtHQoqkViahM7RNlMJYCSFeJ2O7Wi64NWKUeTPMxyIWYMqLHpKPL8+hjs0Z7p8ycP8LwqdImHF5E5JnTCnwkJSU6geqnDjsY2nhjjeFY1lSdkvG1SipAUiXLmq0/GlKL6Un95JfvsRtFLJSSQlLqJLAAOSY3in4V50qKJNWKCRIKgFJlTp4RM7W5HzIjqcIKO7roV8fKyJ3dKo73DR+K8TK5h4PY3h89a8EXLxKld0IWoS5yR0INleYN+kadPyjmmlWpNTlzEJbblNOpQ9w8bDLHFbLJ+GEYxLlJ5afmZfp+IR90vixnWgTorKClmFO5nUi5Z+hEJSsXLRjnDEb95Sg/LVfc0lOXsfUWTgeIqPQUsz/KMrQ8O854goGXl+okoP56giUn/qL/AEjYlcbcyHagwwHymH/FHkeI3EbGP2eHSSNdh8lQlRHkSDHW9Z3I4jXha9aUvJGWw3g7T0kj53NmYJVLITdUuSQlIHQzF29hHvUZ7yZkyRMoskYTLq6ghlVRfQfNZ8S/IMIwcjh7xBzRUioxydMp0u/xMRnFSh5IDt9I3/AeE+XcJUipxErxepSxHxxplA9kDf1JiGUo/rlr4GlTVa/8arc/2lzK1psKzvxLrk1lVMWqlSphUTgUU8rshI39PUxbuU8gYLlQJnyk/OYg3iq5qQ46hA2SPr3jbkJEqWEpSEoSGCQGAHQDpDsdm8uUQztclouCNPHwK6n0k/el3sRD7t6wlJA/OGbZrwjb8KiXgubMokRCaZNIcOXjnri/iqcRzsKKUt5eGyRKI3GtXiV/hHpHQqNSlJSeZAjnWgwyXj2H8QMQny0zsSkft5ZN1JaapSyOlktFijRPeZi7V3p1xpj26v8AZan08HsTTR5ym4dMUyMQkFKQ350eJP01Rf6ktsnfci8cnZZqptHm7B6qnutFXKIHV1AEexMdY7qIva0PIWktTjYtjlS4PsfqLUSpnJ7xq+f8Gn4zkTEqOnkmbUICZ8pIF1KQXYdyHEbOWBYAv5Qyq43fpFdPR6o2LIKyDg+TWhx5KlrnzkSZEtUyZMVpQhIJUonYADnG1yabPWQJ6MSFLV4bLm7lQC5MzssAkP5sekdCycCwenxVWKycIo5Ncp9VQiUAs9S7bnrGSmIlTZKpE1CFy5idKkrSClQ6EHeLUsjXs4GDVsZw1l0mkuxop6RnzJmcqaXQZ2wmVR1IGlNUHKAeyx4kerjvHjiPBtFRI+eytj0uokLuhFQXBHaYix9RGyY1wfy9iUxdRhc6bhE9X5JSQuS/8JuPQtGhVGQ+IeVKlU/BJk6dLBf4mGziCrzllj9DDi4/olp4M4urtXDKq3/9o8zB1/DzOVAo/EwGonpH56Yick/3b/SMScvY8hRQcDxFKunyq/8AKNylcRuImDKEvEpZWR//ADaEpPuNMe//AK15mTb5HDFW6LB/7ol3rO5GdKvCb60o+aNRpcl5tq1AU+Xq9T81SSge6mEbfgHCDHquqlrxydLw6lB8aJahNnEdABZPm58o8zxezvWq+FR0dGhR2EmlVNPo5MeM6XxazSjSpGLmSrlp+Wl+v4YTdna0iSuGGn7sZTf7L7m1cT8bwfCcpScm4MqUJqwlEyXLU4kyUlwCeqi1jfcneKioMwY3g9JV0mGYlOpJNWAJyJZHjs2+4LEhw0bLU8Ls60lKqpVQSahhqMuTUJXM7sOZ8rxpJT4iCCkgsRzBjqtR3dE9SDMtvdqsnFw4aLs4FscEsN+Ni2KYspDCnkpp0FvzLLn6J+sffxpxf4cnDsAlKUVTVGqnA9A6UD31H0jXcgcQMPyhhFbQV2HVE9Uyd8eWuQU+I6QNJc223vvGt4riGJ55ziJxktVV81MiTKSXEtOyU+guT5mONxuxyfJFt5NcMGNFb1lLn+/4i7eFGHCl4dU81SShddNmVG3J9Kfon6xu+kCxJLb94+bD6KVhuGUuHU6QiVTSkyUMOSQB/wCY+8BJsxHlFOT3pNnp6K+iqjX3I8wpLsPvEmTcly/mIakMxT4u0QOshiGPnHJKelmvfziBOly5iWpPMOYiCCq6gEjkYAGlQKXse1oj4H1K8MSOkbhn5xHWHYkj0hDK8z1w4kZon/0rhE5FPiYATMEz+rngWDkbKA58xv1isVcL88ip+B/Q6VB/6wVEsoPq8dKKWBswP1MRCnc3HpE8bpRWhlX7MovnvvVN9xVeSOFc3CcTlYzmGZJmVEk6pFLJVqShfJSjzI5AWe8WoAxu/kYAS+4v0ENXMggjoYilNzerLtGPXjw3K0LVoU6SzxFX7UlKgV9XMSNi4cHrAA4/zjksEE0lGL/KyX2dUtL/AGj1C9NkMB0ERtvzhpZn2EAlwC5LEv8AaGB4mHLrCID/AIg3nAS4sHEAye3OIjclR3iIAS5u59hDKmLMfaAAISDyLwayAwOkRHZlWvDLEWIHlAA7KY383il848Osw0+OV2N5TUtciu1fHp5M34cxOr8aWcBSCbt9IudtJAu8BUVfljuE3B6orZGNDIjuzKTyDw0xmRmGlxvMFKmkkUihNlyFKBXMWPwuA7AG/oIusi5N4A3RiPrHmTNKxpLdXhzm5vVixsavGhuVnoUl+Y84AAX3frygu3iUCYkAwszdHiMtCCfE4L+u0Ow3I8hAw7XhN0t5QABVLZyPR4Q8QuLe0MAj8tuVngYC97QD1GslSGV4gLsS8eAkUyi6qeT6yx/lHsGPJoGI7PygE/EQEtHhQkIYflGn7Q0r6qB/i3ESCiwYW7QtN3YeYgAS1MHcA+UVPnjhZUYtis3GsuzJEudUHXPpJp0BS+akq2D8wefnFspJYEWHQ8oH7e8dwk4PVFfIx68iG5YjmqXwtzxNn/CODJlh2K11EsJ93i0MicOJOVan+k8Rnoq8TKdKPhg/DkA7s+5Oz27RYjp22fYmJMneztEkrpSWhTo2ZRRLfWrfiIFx4UjziJJ77coY3uYl4dRty36xCahFK1H8wDdY9HOlitx5xEslVtRfmIWpIDbHrAIkoHkIiyfzBo9HTzL+fKIFIN9Nuu8ICJSDdJc/aEdAsUg+USBbe3SFo1Akq1Al/IdIAEEJVdID+UPwpNzz3hBkXBKe/WJBlDm3WAAYO4L9S0LTpFiw6mAKLeIFLdob+3eABkqABdvOInS9zeFcncgw2HMmABgNyceUN+ZufaEwBsbwDm94AJpIJJKA7c4iq5/EB2MRB2JBfuIdiYAGrSkXIeIgndrQyAzvCcPyLcoYEklJDBu8NhcBT+sebDdmfvBqS21+pgAkQWb7xHQDvZrwxyIHrDs3fm0ADVpIA/C3J7xBWzbwa3tt2iTMdKiAfKABA7OLiHy2Ce5MJxtu8MJIuLwAMqI5g+UA0qFyz8nvCA3sxHSJPpD7A9IADmCCT6wjtzhEONgR5wMzhz5GEAgzA2aJElrX9YgobeK8IAqsAD6wwJA3/CE9DErNyeEySWLvAEggjUfUwAMm/QwmLh/rAwLONXZ3hpABZIY+cAANILKaF8NzqDJtsYG5hRccokQCL8urwAAAA3hunmWe0Q0A7FoeoJZ5n0gAkpw1n7NEHJL6SDEnBPM9oZBYs7DlvABEgnY3gFhuSecMrBNh6xBjqsPOEMegl7+sBBSGaGHJ79N4GGxEMQlIJ3JB7xABWwBPrDL878xDYtqflABIOLEKHeEXdybwwTsSzQb3f6wAAGp3CTzcwgGG7CG5S7E36QF+Yv7wgGLsBdo89R2IZ+giRJ2vByLuSdyRAABPMue0SukeED1hagP/ABEUlSy6wzGGAXKdgfKGPDc7wyEi+kHziIUSWAPrAAmvYwaAfxARItsQxhE31aYAIiWq5At1j0DpcJUW5xAkpBIDNDBURtbrvABEggkh/wBYRdJBBAHN49AoA8jbkISVEggW7QARLs5Dw3UWID9jyhsdiLDvAGNwXHN4AJA2eGSSHAhWeze8DkbAGAAJcfiEQD7g28obuoi55xIB0lyQeUAEW1CwEBBb8I9IDa4BPWJAKNzaANSL8tu0G5dz63hlwOXrA6nDMSYABiCS5P0gcm7M3WJMl/xecIqbYECABXvz7nnABawtAlTk2eAlQ5B/KAA0l9i0SBez/SEn6dIlqI6+UABpAP4r8oTEuQSSN4ZUSLg+TQgTp7c4BCUHNrntEddiCGMTNx0bqIiQno/ZoBjGlI8IAteArLbE36xG4uG8jDs1k2hACWJYFvMQWAtv/a3hEEjxXHSJADl9YYCB7e8Dly2ljATyIAfnEiLhi3WABFQtduVogpXLS0OwGzmBlNux5iAALab+8LsSXHd4kzEEXLWhG4dmP3gAklwGAsOUCil2IuYiGBe5P0ELUdPcwAB1FQCeXUQcwLQOwch/R4NXQ78oAEWckBuhZ4YPhYu/UQMq7hxADewIEAxsnm7jrCcnwhgP/vOBw9wTAzkqSABAAnCQ7GHqWWZQ08wzkwgQrYm3a0S7AN5GABu35b+cDXuTCYAMLecGpaRsCIAGSA5IcDmBCJTyDPEg5/Kz94ZGq1wOhLQAQsEsTaEnoL94mByYH1aGoJLh4BETuCXftDBsGe0RUANr9zEgR1LwADknS5hqCvwgp8xeBi7HzeEWZrkwCIgtsPaEN3bbreGedvrA5HaA6JE7eE29IQPiBb0MMc3SbdDCYb7+ZgAbpIcjYwwQXBI/UxEFy6jq7NE7EWHtygEIuGKL+kIA6STpHlE9FrKbpCAYXDjq8AH/2Q==";
     const EDITOR_EMAILS = ["0s1@hurv.team", "zeros@hurv.team"];
 
+    const DEPT_COLORS = {
+      "01": "#9D7BFF",
+      "02": "#C6F116",
+      "03": "#85A3C6",
+      "04": "#D27D7B",
+      "MS": "#FFFFFF"
+    };
+
     const UI = {
       tr: {
         navHome: "ANA EKRAN // TAKVİM",
         navSpec: "ŞARTNAME ÖZETİ",
         navNet: "BÜYÜK PLAN // AĞ",
+        navCrew: "EKİP ÜYELERİ",
         sidebarLabel: "DEPARTMANLAR",
         quickLinksTitle: "HIZLI LİNKLER",
-        tasksHead: "01 / GÖREVLERİN",
+        tasksHead: "01 / DEPARTMAN GÖREVLERİ",
         redlinesHead: "02 / KIRMIZI ÇİZGİLER & DİKKAT",
         roadmapHead: "03 / TESLİMAT YOL HARİTASI (TAKIM İÇİ HEDEF)",
         statusHintEdit: "DURUMU DEĞİŞTİRMEK İÇİN TIKLA",
-        noteLabel: "AKTİF NOT",
+        statusHintRead: "SALT OKUNUR",
+        noteLabel: "DEPARTMAN AKTİF NOTU",
         noteSave: "KAYDET",
-        notePlaceholder: "Bu üye için güncel tek satırlık not yaz...",
-        pendingText: "Şablon onaylandıktan ve bu departmanın logosu eklendikten sonra doldurulacak.",
+        notePlaceholder: "Bu departman için güncel tek satırlık not yaz...",
         statusLabels: { pending: "BEKLİYOR", in_progress: "DEVAM", done: "TAMAM" },
         calTitle: "HuRV // Aylık Görev Takvimi",
         calSub: "Aralık 2026 – Temmuz 2027 · Resmi tarihler ve etiketli ekip görevleri",
@@ -1135,54 +1270,52 @@
         daysUnit: "GÜN",
         specTitle: "Şartname Özeti // TEKNOFEST 2027 İDA (V1.0)",
         specSub: "Yasaklar, elenme tuzakları, ceza puanları ve tüm kritik şartname limitleri",
-        statusHintRead: "SALT OKUNUR",
+        crewTitle: "HuRV // Ekip Üyeleri",
+        crewSub: "Aktif ekip kadrosu, ana roller ve herkesin bağlı olduğu / destek verdiği departmanlar",
         logout: "ÇIKIŞ",
         editBadge: "YETKİLİ",
-        authSub: "TEKNOFEST 2027 // EKİP PORTALI",
-        lblEmail: "KULLANICI ADI",
-        lblPass: "ŞİFRE",
         loginBtn: "GİRİŞ YAP",
         loggingIn: "GİRİŞ YAPILIYOR...",
-        authFoot: "KAPALI EKİP ERİŞİMİ · HESAP İÇİN 0s1 İLE İLETİŞİME GEÇ",
         authErrBad: "Kullanıcı adı veya şifre hatalı.",
         netTitle: "Büyük Plan // Sinir Ağı Haritası",
-        netSub: "Kimin işi kimi bekliyor, kimden çıkan çıktı kime gidiyor — Firestore durumlarına canlı bağlı",
+        netSub: "Hangi departman kimi bekliyor, kimden çıkan çıktı nereye gidiyor — Firestore durumlarına canlı bağlı",
         netInHead: "← KİMİ BEKLİYOR (GİRDİ)",
         netOutHead: "→ KİME TESLİM EDİYOR (ÇIKTI)",
         netSelHead: "SEÇİLİ DÜĞÜM",
-        netOpenProfile: "PROFİLİ AÇ →",
+        netOpenDept: "DEPARTMANA GİT →",
         netShowAll: "TÜM AĞI GÖSTER",
-        netNoIn: "Ön bağımlılık yok — doğrudan başlangıç düğümü.",
+        netNoIn: "Ön bağımlılık yok — doğrudan başlangıç bloğu.",
         netNoOut: "Nihai yarışma teslimat kapısı.",
         netStages: ["TÜMÜ", "TYR (05.02)", "KTR (26.03)", "VİDEO (31.05)", "FİNAL (Tem 27)"],
         netLegDone: "TAMAMLANDI",
         netLegAct: "DEVAM EDİYOR",
         netLegPend: "BEKLİYOR",
-        netLayers: ["01 · GÖVDE", "02 · YAPI & DONANIM", "03 · SİM & OTONOMİ", "04 · OPERASYON", "05 · TESLİMAT"],
+        netLayers: ["01 · GÖVDE", "02 · DONANIM & SİM", "03 · OPERASYON", "04 · TESLİMAT"],
         infoHead: "INFO",
         infoIntro: "Kimse diğerinin işinin bitmesini beklemez — herkes kendi bloğunu aynı anda geliştirmeye başlar. Takıldığın veya yardıma ihtiyacın olan her noktada ilgili takım arkadaşından doğrudan destek al.",
         infoBlocks: [
-          ["01", "Blok 1 · Gövde & Mekanik (0s1)", "Ana boyut zarfını ve su geçirmez bölme arayüzünü dondurur."],
-          ["02", "Blok 2 · Ön Donatım / Masaüstü Test (Paşa & Toad)", "Gövde üretilmeden önce tezgâhta sub-GHz RF, çift güç kesici, YKİ ve 3-dosya USB log hattını çalışır hale getirir."],
-          ["03", "Blok 3 · Dijital İkiz & Görsel (Timo & Feo)", "Aynı anda Unreal Engine Parkur-1/2/3 simülasyonunu ve RAL sentetik veri setini üretip Toad'ı besler."],
+          ["01", "Blok 1 · Gövde & Mekanik (0s1)", "Ana boyut zarfı, su geçirmez bölme arayüzü ve Rhino CAD / URDF geometrisini dondurur."],
+          ["02", "Blok 2 · Donanım, RF & Otonomi (Paşa & Toad)", "Gövde üretilmeden önce tezgâhta sub-GHz RF, çift güç kesici, YKİ, otonomi ve 3-dosya USB log hattını çalışır hale getirir."],
+          ["03", "Blok 3 · Gazebo Simülasyon (0s1, Paşa, Toad)", "ROS2 + Gazebo'da Sea State 2 ve RAL şamandıralı Parkur-1/2/3 ortamını kurup 26 Mart simülasyon videosunu üretir."],
           ["04", "Birleştirme Kapıları (Zeros)", "Tüm blokları 2 hafta erken TYR → KTR → Yetkinlik Videosu → Final kapılarında birleştirir."]
         ],
-        netPickHint: "DETAY İÇİN HARİTADAN BİR ÜYEYE VEYA TESLİMAT KAPISINA TIKLA — KİMİ BEKLEDİĞİNİ VE KİME TESLİM ETTİĞİNİ GÖR"
+        netPickHint: "DETAY İÇİN HARİTADAN BİR DEPARTMANA VEYA TESLİMAT KAPISINA TIKLA — KİMİ BEKLEDİĞİNİ VE KİME TESLİM ETTİĞİNİ GÖR"
       },
       en: {
         navHome: "HOME // CALENDAR",
         navSpec: "SPEC SUMMARY",
         navNet: "MASTER PLAN // NET",
+        navCrew: "CREW",
         sidebarLabel: "DEPARTMENTS",
         quickLinksTitle: "QUICK LINKS",
-        tasksHead: "01 / YOUR RESPONSIBILITIES",
+        tasksHead: "01 / DEPARTMENT SCOPE",
         redlinesHead: "02 / RED LINES & CONSTRAINTS",
         roadmapHead: "03 / DELIVERY ROADMAP (INTERNAL TARGET)",
         statusHintEdit: "CLICK TO CYCLE STATUS",
-        noteLabel: "ACTIVE NOTE",
+        statusHintRead: "READ ONLY",
+        noteLabel: "DEPARTMENT ACTIVE NOTE",
         noteSave: "SAVE",
-        notePlaceholder: "Write a single-line active note for this member...",
-        pendingText: "Will be populated once the template is approved and this department's logo is attached.",
+        notePlaceholder: "Write a single-line active note for this department...",
         statusLabels: { pending: "PENDING", in_progress: "ACTIVE", done: "DONE" },
         calTitle: "HuRV // Monthly Mission Calendar",
         calSub: "Dec 2026 – Jul 2027 · Official deadlines and tagged crew tasks",
@@ -1194,39 +1327,36 @@
         daysUnit: "DAYS",
         specTitle: "Spec Summary // TEKNOFEST 2027 USV (V1.0)",
         specSub: "Prohibitions, elimination traps, penalties & hard competition limits",
-        statusHintRead: "READ ONLY",
+        crewTitle: "HuRV // Crew Roster",
+        crewSub: "Core team members, primary responsibilities, and department links",
         logout: "SIGN OUT",
         editBadge: "EDITOR",
-        authSub: "TEKNOFEST 2027 // CREW PORTAL",
-        lblEmail: "USERNAME",
-        lblPass: "PASSWORD",
         loginBtn: "SIGN IN",
         loggingIn: "SIGNING IN...",
-        authFoot: "CLOSED CREW ACCESS · CONTACT 0s1 FOR CREDENTIALS",
         authErrBad: "Invalid username or password.",
         netTitle: "Master Plan // Neural Dependency Map",
-        netSub: "Who is waiting on whom & where every handoff flows — live-synced to Firestore statuses",
+        netSub: "Which department waits on whom & where every handoff flows — live-synced to Firestore statuses",
         netInHead: "← WAITING ON (INCOMING)",
         netOutHead: "→ DELIVERS TO (OUTGOING)",
         netSelHead: "SELECTED NODE",
-        netOpenProfile: "OPEN PROFILE →",
+        netOpenDept: "OPEN DEPARTMENT →",
         netShowAll: "SHOW FULL NETWORK",
-        netNoIn: "No upstream blocker — primary starting node.",
+        netNoIn: "No upstream blocker — primary starting block.",
         netNoOut: "Final competition milestone gate.",
         netStages: ["ALL", "TQR (05 Feb)", "CDR (26 Mar)", "VIDEO (31 May)", "FINALS (Jul 27)"],
         netLegDone: "DONE",
         netLegAct: "ACTIVE",
         netLegPend: "PENDING",
-        netLayers: ["01 · HULL", "02 · CAD & HW", "03 · SIM & AI", "04 · OPS", "05 · GATES"],
+        netLayers: ["01 · HULL", "02 · HW & SIM", "03 · OPS", "04 · GATES"],
         infoHead: "INFO",
         infoIntro: "Nobody waits for someone else to finish first — everyone starts building their block in parallel. Whenever you need help or input, reach out directly to your teammates.",
         infoBlocks: [
-          ["01", "Block 1 · Hull & Mechanics (0s1)", "Freezes the main hull envelope and watertight bay interfaces."],
-          ["02", "Block 2 · Bench Pre-Outfitting (Paşa & Toad)", "Gets sub-GHz RF, dual kill-switch, GCS, and 3-file USB logging running on the bench before hull fabrication."],
-          ["03", "Block 3 · Digital Twin & Visuals (Timo & Feo)", "Builds the Unreal Courses 1–3 simulation and RAL synthetic dataset in parallel to feed Toad."],
+          ["01", "Block 1 · Hull & Mechanics (0s1)", "Freezes the main hull envelope, watertight bay interfaces, and Rhino CAD / URDF geometry."],
+          ["02", "Block 2 · Hardware, RF & Autonomy (Paşa & Toad)", "Gets sub-GHz RF, dual kill-switch, GCS, autonomy & 3-file USB logging running on the bench before hull fabrication."],
+          ["03", "Block 3 · Gazebo Simulation (0s1, Paşa, Toad)", "Builds the ROS2 + Gazebo Sea State 2 & RAL Courses 1–3 world and records the mandatory 26 Mar simulation video."],
           ["04", "Integration Gates (Zeros)", "Merges all blocks 2 weeks early at the TQR → CDR → Demo Video → Finals gates."]
         ],
-        netPickHint: "CLICK ANY MEMBER OR GATE NODE ABOVE TO INSPECT WHO THEY WAIT ON & WHO THEY DELIVER TO"
+        netPickHint: "CLICK ANY DEPARTMENT OR GATE NODE ABOVE TO INSPECT WHO THEY WAIT ON & WHO THEY DELIVER TO"
       }
     };
 
@@ -1434,467 +1564,366 @@
     const DEPARTMENTS = [
       {
         code: "01",
+        logo: LOGO_01,
         name: { tr: "İDA Tasarım & Mekanik", en: "USV Design & Mechanics" },
-        members: [
-          {
-            id: "0s1",
-            label: "0s1",
-            tag: { tr: "Kaptan", en: "Lead" },
-            ready: true,
-            logo: LOGO_01,
-            role: {
-              tr: "Takım Kaptanı · Gövde, Hidrodinamik & Mekanik",
-              en: "Team Captain · Hull, Hydrodynamics & Mechanics"
-            },
-            specs: {
-              tr: ["MİN 75×75×30 CM", "< 50 KG", "SEA STATE 2"],
-              en: ["MIN 75×75×30 CM", "< 50 KG", "SEA STATE 2"]
-            },
-            tasks: {
-              tr: [
-                ["HuRV-1 Ana Gövde", "2027 şartnamesine tam uyan gövde formu, hidrostatik, stabilite ve CFD doğrulaması."],
-                ["İtki & Mekanik", "Diferansiyel çift itki düzeni, sızdırmaz batarya bölmesi, çeki noktası ve gövde üretimi."],
-                ["Güvenlik & Denetim", "Fiziksel kırmızı güç kesme anahtarı, pervane nozulu/el koruma kafesi ve keskin köşesiz dış form."],
-                ["Kaptanlık & Onay", "T3 KYS yükleme/itiraz yetkisi (maks. 2), teknik kontrol ve 15 dk final jüri sunumu liderliği."]
-              ],
-              en: [
-                ["HuRV-1 Main Hull", "Hull form fully compliant with 2027 specs, hydrostatics, stability, and CFD verification."],
-                ["Propulsion & Mechanics", "Differential twin-propulsion layout, watertight battery bay, towing point, and hull fabrication."],
-                ["Safety & Inspection", "Physical red main-power cut-off switch, shrouded propeller guards, and rounded hull edges."],
-                ["Captaincy & Sign-Off", "T3 KYS submission/objection authority (max 2), technical inspection, and 15-min jury presentation."]
-              ]
-            },
-            redlines: {
-              tr: [
-                ["Boyut Zarfı", "Gövde en az 75×75×30 cm, mast dâhil en fazla 150×200×200 cm, ağırlık < 50 kg. DALGA (70×25×10,5 cm) yarışmaya giremez, yalnızca erken testbed olur."],
-                ["Sızdırmazlık & Deniz", "Sea State 2 ve yağmurda sıfır su alma zorunlu. Mayıs videosunda kapaklar açılıp su girişi olmadığı kanıtlanacak."],
-                ["Zorunlu İşaretleme", "İskele, sancak ve kıçta gövde ölçüsünün en az yarısı boyutta HuRV + tüm üniversite adları."],
-                ["Yetki Sınırı", "Su altı hidrodinamik form, ağırlık merkezi ve yapısal mukavemetin tek son onayı 0s1'dedir."]
-              ],
-              en: [
-                ["Dimension Envelope", "Hull min 75×75×30 cm, max 150×200×200 cm (incl. mast), weight < 50 kg. DALGA (70×25×10.5 cm) is below spec—early testbed only."],
-                ["Waterproofing & Sea", "Must operate in Sea State 2 and rain with zero water ingress; hull covers open on camera in May demo video."],
-                ["Mandatory Markings", "HuRV team name on port, starboard, and stern (>= 50% hull size) plus all represented university names."],
-                ["Design Authority", "Final sign-off on underwater hull geometry, center of gravity (LCG/VCG), and structural integrity rests solely with 0s1."]
-              ]
-            },
-            roadmap: {
-              tr: [
-                ["Başvuru", "Aralık Sonu", "10.01", "HuRV-1 gövde tipi ve ana boyut zarfının dondurulması; T3 KYS kaydı."],
-                ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: gövde formu, hidrostatik, ağırlık bütçesi, itki ve mekanik yerleşim."],
-                ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin CAD, CFD/stabilite doğrulaması, üretim planı ve kilitli 3B model."],
-                ["Video", "Mayıs Ortası", "31.05", "Üretilmiş HuRV-1 su testi; kapak açılışında sıfır su girişi kanıtı."],
-                ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (itki testi), 15 dk sunum ve 3 parkurda saha yönetimi."]
-              ],
-              en: [
-                ["Apply", "Late Dec", "10 Jan", "Freeze HuRV-1 hull type and main dimension envelope; T3 KYS registration."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: hull form, hydrostatics, weight budget, propulsion & layout."],
-                ["CDR", "Early March", "26 Mar", "Critical Design Report: final CAD, CFD/stability verification, build plan & locked 3D model."],
-                ["Video", "Mid May", "31 May", "Water trials of fabricated HuRV-1; proof of zero water ingress on camera."],
-                ["Finals", "July 2027", "Jul 27", "Technical inspection (propulsion test), 15-min presentation & field lead."]
-              ]
-            },
-            defaultNote: {
-              tr: "Öncelik: 10 Ocak başvurusu öncesi HuRV-1 katamaran/monohull en kararını kilitle.",
-              en: "Priority: Lock HuRV-1 catamaran vs. monohull beam envelope before Jan 10 registration."
-            }
-          }
-        ]
+        sub: {
+          tr: "Gövde Formu, Hidrodinamik, Mekanik, Üretim & Teknik CAD Görselleri",
+          en: "Hull Form, Hydrodynamics, Mechanics, Fabrication & Technical CAD Visuals"
+        },
+        crew: [
+          { nick: "0s1", role: { tr: "Lider", en: "Lead" } }
+        ],
+        specs: {
+          tr: ["MİN 75×75×30 CM", "< 50 KG", "SEA STATE 2"],
+          en: ["MIN 75×75×30 CM", "< 50 KG", "SEA STATE 2"]
+        },
+        tasks: {
+          tr: [
+            ["HuRV-1 Ana Gövde & CFD", "2027 şartnamesine tam uyan gövde formu, hidrostatik, stabilite, direnç ve OpenFOAM CFD doğrulaması."],
+            ["İtki, Mekanik & Üretim", "Diferansiyel çift itki düzeni, su geçirmez batarya/elektronik bölmesi, çeki noktası ve gövde üretimi."],
+            ["Güvenlik & Teknik CAD", "Fiziksel kırmızı güç kesme anahtarı, pervane nozul/el koruma kafesi, keskin köşesiz form, Rhino 3 görünüş / patlatılmış görseller ve Gazebo için URDF/mesh aktarımı."],
+            ["Zorunlu İşaretleme & Denetim", "İskele, sancak ve kıçta ≥%50 boyutta HuRV + üniversite adları; teknik kontrol itki testi ve 15 dk final jüri sunumu."]
+          ],
+          en: [
+            ["HuRV-1 Main Hull & CFD", "2027-compliant hull form, hydrostatics, intact stability, resistance, and OpenFOAM CFD verification."],
+            ["Propulsion & Fabrication", "Differential twin-propulsion layout, watertight battery/electronics bay, towing point, and full hull build."],
+            ["Safety & Technical CAD", "Physical red main-power cut-off, shrouded prop guards, rounded edges, Rhino 3-view / exploded drawings & URDF/mesh export for Gazebo."],
+            ["Markings & Inspection", "Port, starboard & stern HuRV (≥50% hull size) + university markings; tech inspection thrust test & 15-min jury pitch."]
+          ]
+        },
+        redlines: {
+          tr: [
+            ["Boyut Zarfı", "Gövde en az 75×75×30 cm, mast dâhil en fazla 150×200×200 cm, ağırlık < 50 kg. DALGA (70×25×10,5 cm) yarışmaya giremez, yalnızca erken testbed olur."],
+            ["Sızdırmazlık & Yağmur", "Sea State 2 ve yağmur altında sıfır su alma zorunlu. 31 Mayıs videosunda kapaklar açılıp su girişi olmadığı kanıtlanacak."],
+            ["Mekanik Güvenlik", "İçten yanmalı motor ve keskin gövde köşesi YASAK; pervane nozul/el koruma kafesi ve ≥1 çeki noktası zorunlu."],
+            ["Tasarım Kilidi", "Su altı hidrodinamik form, ağırlık merkezi (LCG/VCG) ve yapısal mukavemet son onayı 01 departmanındadır."]
+          ],
+          en: [
+            ["Dimension Envelope", "Hull min 75×75×30 cm, max 150×200×200 cm (incl. mast), weight < 50 kg. DALGA (70×25×10.5 cm) is below spec—early testbed only."],
+            ["Waterproofing & Rain", "Zero water ingress in Sea State 2 and rain; hull covers must open on camera in the 31 May demo video."],
+            ["Mechanical Safety", "No internal combustion engines or sharp hull edges; shrouded prop guards and ≥1 towing point are mandatory."],
+            ["Design Authority", "Final sign-off on underwater hull geometry, center of gravity (LCG/VCG), and structural integrity rests with Dept 01."]
+          ]
+        },
+        roadmap: {
+          tr: [
+            ["Başvuru", "Aralık Sonu", "10.01", "HuRV-1 gövde tipi ve ana boyut zarfının dondurulması; T3 KYS kaydı."],
+            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: gövde formu, hidrostatik, ağırlık bütçesi, itki ve 3 görünüş."],
+            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin CAD, CFD/stabilite doğrulaması, Gazebo mesh/URDF ve üretim planı."],
+            ["Video", "Mayıs Ortası", "31.05", "Üretilmiş HuRV-1 su testi, ≥%50 işaretleme ve kapak açılışında sıfır su girişi kanıtı."],
+            ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (itki testi), 15 dk jüri sunumu ve 3 parkurda saha yönetimi."]
+          ],
+          en: [
+            ["Apply", "Late Dec", "10 Jan", "Freeze HuRV-1 hull type and main dimension envelope; T3 KYS registration."],
+            ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: hull form, hydrostatics, weight budget, propulsion & 3-views."],
+            ["CDR", "Early March", "26 Mar", "Critical Design Report: final CAD, CFD/stability verification, Gazebo mesh/URDF & build plan."],
+            ["Video", "Mid May", "31 May", "Water trials of fabricated HuRV-1, ≥50% markings & on-camera proof of zero water ingress."],
+            ["Finals", "July 2027", "Jul 27", "Technical inspection (thrust test), 15-min jury presentation & field lead."]
+          ]
+        },
+        defaultNote: {
+          tr: "Öncelik: 10 Ocak başvurusu öncesi HuRV-1 katamaran/monohull en kararını ve su geçirmez kutu ölçülerini kilitle.",
+          en: "Priority: Lock HuRV-1 catamaran vs. monohull beam envelope and watertight bay dimensions before Jan 10."
+        }
       },
       {
         code: "02",
-        name: { tr: "Haberleşme & Otonomi", en: "Comms & Automation" },
-        members: [
-          {
-            id: "pasa",
-            label: "Paşa",
-            tag: { tr: "Elektronik / Saha", en: "HW / Field" },
-            ready: true,
-            logo: LOGO_02,
-            role: {
-              tr: "Elektronik, Haberleşme & Saha YKİ Operatörü",
-              en: "Electronics, Comms & On-Site GCS Operator"
-            },
-            specs: {
-              tr: ["SUB-GHZ RF", "ÇİFT GÜÇ KESİCİ", "20 DK USB TESLİM"],
-              en: ["SUB-GHZ RF", "DUAL KILL-SWITCH", "20-MIN USB LOGS"]
-            },
-            tasks: {
-              tr: [
-                ["Elektronik & Güç Dağıtımı", "Su geçirmez bölme içi güç dağıtımı, ESC, görev bilgisayarı (yerli T3 Gemstone O1 opsiyonu), GNSS/IMU/kamera kablolaması ve akım koruması."],
-                ["Sub-GHz Haberleşme", "Seçilebilir kanallı (jüri kanal atamasına uygun) telekomut/telemetri hattı ve YKİ anten kurulumu; tüm dahili Wi-Fi'ların kapatılması."],
-                ["Çift Güç Kesme Sistemi", "0s1 ile birlikte gövde üstü kırmızı fiziksel anahtar + YKİ/RC uzaktan güç kesici (motor/aktüatör enerjisini tamamen kesen devre)."],
-                ["Saha YKİ & 20 Dk USB", "Kapalı çadırda YKİ operatörlüğü, jüri USB'siyle koordinat yükleme, kablosuz görev başlatma ve 20 dk içinde 3 zorunlu log dosyasını teslim."]
-              ],
-              en: [
-                ["Electronics & Power Bus", "Watertight bay power distribution, ESCs, mission computer (domestic T3 Gemstone O1 option), GNSS/IMU/camera wiring & protection."],
-                ["Sub-GHz Comms Link", "Selectable-channel telemetry/telecommand link (jury channel allocation), GCS antenna setup & disabling all internal Wi-Fi modules."],
-                ["Dual Power Cut-Off", "With 0s1: physical red on-board switch + remote GCS/RC cut-off circuit that physically severs motor and actuator power."],
-                ["Field GCS & 20-Min USB", "Blind-tent GCS operation, jury USB coordinate upload, wireless mission start & delivering all 3 mandatory logs on team USB within 20 min."]
-              ]
-            },
-            redlines: {
-              tr: [
-                ["Yasaklı RF Bantları (-55 / -150)", "2,4–2,8 GHz, 5,15–5,85 GHz ve 4G/LTE tüm sistemlerde (RC, telemetri, RTK-GPS) YASAK. Başka takım yarışırken RF açma -150 puan."],
-                ["Sinyal Kesmek Yetmez", "Fiziksel veya uzaktan güç kesici yalnızca PWM sinyalini değil, motor ve aktüatör enerjisini elektriksel olarak kesmek zorundadır."],
-                ["Görüntü & Komut Yasağı (-50)", "Kıyıya görüntü/FPV aktarımı YASAK. İDA harekete geçtikten sonra acil durdurma hariç hiçbir YKİ/RC komutu gönderilemez."],
-                ["Çadır & USB Disiplini", "Suya indiren ekip ile kapalı çadırdaki 2 kişi iletişim KURAMAZ. 20 dk içinde eksik kalan her USB log dosyası -5 puan kaybettirir."]
-              ],
-              en: [
-                ["Prohibited RF (-55 / -150)", "2.4–2.8 GHz, 5.15–5.85 GHz & 4G/LTE BANNED across all systems (RC, telemetry, RTK-GPS). Active RF during another run = -150 pts."],
-                ["True Power Severance", "Physical and remote kill-switches must electrically cut motor & actuator power—cutting PWM signal alone is invalid."],
-                ["Video & Command Ban (-50)", "Zero image/FPV transfer to shore. Once USV starts moving, zero GCS/RC commands allowed except emergency cut-off."],
-                ["Tent & USB Discipline", "Zero communication between deployment crew and blind tent. Each missing log file past the 20-min USB window = -5 pts."]
-              ]
-            },
-            roadmap: {
-              tr: [
-                ["Başvuru", "Aralık Sonu", "10.01", "Öğrenci belgesi ve T3 KYS kaydı; sub-GHz RF ve görev bilgisayarı donanım mimarisinin seçimi."],
-                ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: elektronik blok şema, güç bütçesi, RF frekans planı ve çift güç kesici."],
-                ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin kablolama/PCB şemaları, kanal seçim testi, kutu yerleşimi ve BOM."],
-                ["Video", "Mayıs Ortası", "31.05", "Yetkinlik videosunda canlı YKİ ekranı, senkron grafikler ve kamera karşısında uzaktan güç kesme testi."],
-                ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (RF/kill-switch denetimi), kapalı çadırda YKİ operatörlüğü ve 20 dk USB veri teslimi."]
-              ],
-              en: [
-                ["Apply", "Late Dec", "10 Jan", "Student certificate & T3 KYS registration; select sub-GHz RF and mission computer hardware."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: electronics block diagram, power budget, RF plan & dual kill-switch."],
-                ["CDR", "Early March", "26 Mar", "Critical Design Report: final wiring/PCB schematics, channel-select bench test, bay layout & BOM."],
-                ["Video", "Mid May", "31 May", "Live GCS pane, synced telemetry graphs & on-camera remote power cut-off test for May demo video."],
-                ["Finals", "July 2027", "Jul 27", "Technical inspection (RF/kill-switch check), blind-tent GCS operation & 20-min USB log handover."]
-              ]
-            },
-            defaultNote: {
-              tr: "Öncelik: TYR öncesi seçilebilir kanallı sub-GHz telemetri + çift güç kesici blok şemasını netleştir.",
-              en: "Priority: Finalize selectable-channel sub-GHz telemetry & dual kill-switch block diagram before TQR."
-            }
-          },
-          {
-            id: "toad",
-            label: "Toad",
-            tag: { tr: "Otonomi / AI", en: "AI / Dev" },
-            ready: true,
-            logo: LOGO_02,
-            role: {
-              tr: "Otonomi, Görüntü İşleme & YKİ Yazılımı (Arka Plan)",
-              en: "Autonomy, Computer Vision & GCS Software (Behind-the-Scenes)"
-            },
-            specs: {
-              tr: ["ARAÇ ÜZERİ AI", "RAL ŞAMANDIRA", "≥1 HZ LOG"],
-              en: ["ONBOARD AI", "RAL BUOYS", "≥1 HZ LOGS"]
-            },
-            tasks: {
-              tr: [
-                ["Araç Üzeri Görüntü İşleme", "Parkur-1 kırmızı (RAL 3020), Parkur-2 sarı (RAL 1026) armut şamandıralar ve Parkur-3 hedefleri (RAL 9005/2004/6037) için gerçek zamanlı tespit modeli; Feo'nun sentetik verisiyle eğitim."],
-                ["Otonom Seyir & Costmap", "Sabit şamandıra sayısına bağlı kalmayan rota planlama, dinamik yerel/engel haritası, waypoint takibi ve Parkur-1 → 2 → 3 otomatik geçişleri."],
-                ["YKİ & Jüri USB Arayüzü", "Jüri USB'sinden dd.ddddddd koordinatlarını kod çalıştırmadan yükleyen YKİ yazılımı, kablosuz başlatma ve Mayıs videosu için senkron hız/rota/itki grafikleri."],
-                ["Otomatik 3-Dosya Log Hattı", "Paşa'nın 20 dk içinde teslim edebilmesi için ≥1 Hz zaman damgalı işlenmiş kamera .mp4 (box + sınıf etiketli), telemetri .mp4 ve yerel harita kayıt sistemi."]
-              ],
-              en: [
-                ["Onboard Computer Vision", "Real-time detector for Course-1 red (RAL 3020), Course-2 yellow (RAL 1026) pear buoys & Course-3 targets (RAL 9005/2004/6037), trained on Feo's synthetic data."],
-                ["Autonomous Nav & Costmap", "Dynamic path planning without hardcoded buoy counts, local/obstacle costmap, waypoint tracking & automatic Course-1 → 2 → 3 transitions."],
-                ["GCS & Jury USB Loader", "GCS software loading dd.ddddddd coordinates from jury USB without code execution, wireless start & synced speed/heading/thrust plots for May video."],
-                ["Automated 3-File Logger", "One-click ≥1 Hz timestamped logging pipeline for Paşa's 20-min USB handover: processed camera .mp4 (boxes + labels), telemetry .mp4 & local map."]
-              ]
-            },
-            redlines: {
-              tr: [
-                ["Sıfır Kıyı İşleme & Video", "Tüm AI, görüntü işleme ve karar algoritmaları İDA üzerinde çalışmalı; kıyıya/YKİ'ye canlı görüntü aktarımı kesinlikle YASAK."],
-                ["Parkur-3 Yanlış Hedef Cezası", "Yanlış hedefe temas puanı 60→15→5→2→1 düşürür. Parkur-1 ve 2 tamamlanmadan ödül sıralamasına girilemez."],
-                ["Sabit Sayıya Kod Yazma", "Jüri şamandıra sayısını sahaya göre belirler; görev akışı dinamik algılamayla çalışmak zorunda."],
-                ["Saha Devir & Kayıt Kuralı", "Mezuniyet durumu nedeniyle resmi T3 KYS listesinde/sahada yer alamaz; tüm yazılım, kalibrasyon ve USB log akışı yarışma öncesi Paşa'ya eksiksiz devredilir."]
-              ],
-              en: [
-                ["Zero Offboard Compute/Video", "All AI, vision, and autonomy must run strictly onboard the USV; zero image or video transmission to shore/GCS."],
-                ["Course-3 Wrong Target Drop", "Hitting a wrong target drops score 60→15→5→2→1. Completing Course-1 & Course-2 is mandatory for award ranking."],
-                ["No Hardcoded Buoy Counts", "Jury sets buoy counts per venue; mission logic must adapt dynamically rather than assuming fixed counts."],
-                ["Field Handover & Eligibility", "Works behind the scenes (cannot be registered on T3 KYS as a graduate); full software, calibration & USB handover to Paşa before finals."]
-              ]
-            },
-            roadmap: {
-              tr: [
-                ["Başvuru", "Aralık Sonu", "10.01", "Yazılım mimarisi, araç üzeri işlemci uyumu ve Feo ile sentetik veri/etiket formatının kilitlenmesi."],
-                ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: otonomi akış şeması, görüntü işleme stratejisi, costmap ve YKİ tasarımı."],
-                ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: simülasyonda çalışan Parkur-1/2/3 algoritmaları, RAL renk doğrulaması ve log hattı."],
-                ["Video", "Mayıs Ortası", "31.05", "4 noktalı dikdörtgen otonom görev kodu, senkron YKİ grafikleri ve kesintisiz tek çekim saha testi."],
-                ["Final", "Temmuz 2027", "Tem 27", "Saha öncesi son model kalibrasyonu, Paşa'ya eksiksiz YKİ/USB operasyon devri ve uzaktan destek."]
-              ],
-              en: [
-                ["Apply", "Late Dec", "10 Jan", "Software architecture, onboard compute fit & locking synthetic dataset/label format with Feo."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: autonomy flowchart, vision pipeline, costmap & GCS UI design."],
-                ["CDR", "Early March", "26 Mar", "Critical Design Report: Course-1/2/3 algorithms running in sim, RAL vision validation & log pipeline."],
-                ["Video", "Mid May", "31 May", "4-point rectangle autonomous mission code, synced GCS plots & uninterrupted water trial."],
-                ["Finals", "July 2027", "Jul 27", "Pre-final model calibration, complete GCS/USB operational handover to Paşa & remote support."]
-              ]
-            },
-            defaultNote: {
-              tr: "Öncelik: Feo ile RAL 3020/1026/9005/2004/6037 sentetik veri seti formatını ve log şemasını netleştir.",
-              en: "Priority: Align with Feo on RAL 3020/1026/9005/2004/6037 synthetic dataset format and logging schema."
-            }
-          }
-        ]
+        logo: LOGO_02,
+        name: { tr: "Haberleşme & Otonomi", en: "Comms & Autonomy" },
+        sub: {
+          tr: "Elektronik, Sub-GHz RF, Çift Güç Kesici, Araç Üzeri AI, YKİ & 20 Dk USB Log",
+          en: "Electronics, Sub-GHz RF, Dual Kill-Switch, Onboard AI, GCS & 20-Min USB Logs"
+        },
+        crew: [
+          { nick: "Paşa", role: { tr: "Elektronik / Saha", en: "HW / Field" } },
+          { nick: "Toad", role: { tr: "Otonomi / AI", en: "AI / Dev" } }
+        ],
+        specs: {
+          tr: ["SUB-GHZ RF", "ARAÇ ÜZERİ AI", "20 DK USB LOG"],
+          en: ["SUB-GHZ RF", "ONBOARD AI", "20-MIN USB LOGS"]
+        },
+        tasks: {
+          tr: [
+            ["Elektronik, Güç & Çift Kill-Switch", "Su geçirmez bölme içi güç dağıtımı, ESC, görev bilgisayarı (yerli T3 Gemstone O1 opsiyonu), GNSS/IMU/kamera kablolaması ve fiziksel + uzaktan tam güç kesici."],
+            ["Sub-GHz Haberleşme & YKİ", "Seçilebilir kanallı telekomut/telemetri hattı, dahili Wi-Fi'ların kapatılması, jüri USB'sinden dd.ddddddd koordinat yükleyici ve kablosuz görev başlatma."],
+            ["Araç Üzeri Görüntü İşleme & Seyir", "RAL 3020 (kırmızı), RAL 1026 (sarı) şamandıralar ve RAL 9005/2004/6037 hedefler için gerçek zamanlı tespit; sabit şamandıra sayısına bağlı kalmayan dinamik costmap ve otomatik parkur geçişi."],
+            ["Saha Operasyonu & 20 Dk USB Teslimi", "Kapalı çadırda YKİ operatörlüğü (Paşa) ve araç sudan çıktıktan sonraki 20 dk içinde ≥1 Hz zaman damgalı 3 zorunlu log dosyasını (kamera .mp4, telemetri .mp4, yerel harita) kendi USB'mizle teslim."]
+          ],
+          en: [
+            ["Electronics & Dual Kill-Switch", "Watertight power bus, ESCs, mission computer (domestic T3 Gemstone O1 option), GNSS/IMU/camera wiring, plus physical & remote true power cut-off."],
+            ["Sub-GHz Comms & GCS", "Selectable-channel telemetry/telecommand link, disabling all internal Wi-Fi, jury USB dd.ddddddd coordinate loader & wireless mission start."],
+            ["Onboard Vision & Autonomy", "Real-time detector for RAL 3020/1026 pear buoys & RAL 9005/2004/6037 targets; dynamic costmap (no hardcoded buoy counts) & automatic course transitions."],
+            ["Field Ops & 20-Min USB Logs", "Blind-tent GCS operation (Paşa) & delivering all 3 mandatory ≥1 Hz timestamped logs (camera .mp4, telemetry .mp4, local map) on team USB within 20 min."]
+          ]
+        },
+        redlines: {
+          tr: [
+            ["Yasaklı RF Bantları (-55 / -150)", "2,4–2,8 GHz, 5,15–5,85 GHz ve 4G/LTE tüm sistemlerde (RC, telemetri, RTK-GPS) YASAK. Başka takım yarışırken RF açmak -150 puan."],
+            ["Sinyal Kesmek Yetmez", "Fiziksel veya uzaktan acil durdurma yalnızca PWM sinyalini değil, motor ve aktüatör enerjisini elektriksel olarak kesmek zorundadır."],
+            ["Görüntü & Komut Yasağı (-50)", "Tüm AI araç üzerinde çalışır; kıyıya canlı görüntü/FPV aktarımı YASAK. İDA harekete geçtikten sonra acil durdurma hariç komut gönderilemez."],
+            ["Çadır, USB & Saha Devri", "Suya indiren ekip ile çadır arası iletişim YASAK; eksik USB dosyası -5 puan. Toad mezuniyeti nedeniyle resmi sahada yer almadığından tüm yazılım/USB akışı önceden Paşa'ya devredilir."]
+          ],
+          en: [
+            ["Prohibited RF (-55 / -150)", "2.4–2.8 GHz, 5.15–5.85 GHz & 4G/LTE BANNED across all systems (RC, telemetry, RTK-GPS). Active RF during another run = -150 pts."],
+            ["True Power Severance", "Physical and remote kill-switches must electrically sever motor & actuator power—cutting PWM signal alone is invalid."],
+            ["Video & Command Ban (-50)", "All AI runs onboard; zero live video/FPV to shore. Once moving, zero GCS/RC commands allowed except emergency cut-off."],
+            ["Tent, USB & Handover", "Zero comms between deployment crew & blind tent; missing USB log = -5 pts. Toad stays behind the scenes—full software/USB ops hand off to Paşa before finals."]
+          ]
+        },
+        roadmap: {
+          tr: [
+            ["Başvuru", "Aralık Sonu", "10.01", "Donanım & ROS2 yazılım mimarisi kilidi; sub-GHz RF ve görev bilgisayarı seçimi."],
+            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: elektronik blok şema, RF planı, çift güç kesici, otonomi akışı ve YKİ."],
+            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin kablolama/BOM, Gazebo'da çalışan Parkur-1/2/3 algoritmaları ve log hattı."],
+            ["Video", "Mayıs Ortası", "31.05", "4 noktalı otonom görev, canlı YKİ + senkron hız/rota/itki grafikleri ve uzaktan güç kesme testi."],
+            ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (RF/kill-switch), kapalı çadır YKİ operatörlüğü ve 20 dk USB veri teslimi."]
+          ],
+          en: [
+            ["Apply", "Late Dec", "10 Jan", "Lock hardware & ROS2 software architecture; select sub-GHz RF and mission computer."],
+            ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: electronics block diagram, RF plan, dual kill-switch, autonomy & GCS."],
+            ["CDR", "Early March", "26 Mar", "Critical Design Report: final wiring/BOM, Courses 1–3 running in Gazebo & logging pipeline."],
+            ["Video", "Mid May", "31 May", "4-point autonomous mission, live GCS + synced speed/heading/thrust plots & remote cut-off test."],
+            ["Finals", "July 2027", "Jul 27", "Tech inspection (RF/kill-switch), blind-tent GCS operation & 20-min USB log handover."]
+          ]
+        },
+        defaultNote: {
+          tr: "Öncelik: TYR öncesi seçilebilir kanallı sub-GHz telemetri + çift güç kesici blok şemasını ve ROS2 düğüm mimarisini netleştir.",
+          en: "Priority: Finalize selectable-channel sub-GHz telemetry, dual kill-switch block diagram & ROS2 node architecture before TQR."
+        }
       },
       {
         code: "03",
-        name: { tr: "Simülasyon & Render", en: "Simulation & Rendering" },
-        members: [
-          {
-            id: "feo",
-            label: "Feo",
-            tag: { tr: "Simülasyon", en: "Sim" },
-            ready: true,
-            logo: LOGO_03,
-            role: {
-              tr: "Simülasyon, Dijital İkiz & Sentetik Veri",
-              en: "Simulation, Digital Twin & Synthetic Data"
-            },
-            specs: {
-              tr: ["UNREAL ENGINE", "1–2 DK KTR VİDEO", "SENTETİK VERİ"],
-              en: ["UNREAL ENGINE", "1–2 MIN CDR VIDEO", "SYNTHETIC DATA"]
-            },
-            tasks: {
-              tr: [
-                ["Dijital İkiz & Sea State 2", "0s1'in HuRV-1 hidrodinamik ve boyut verilerine uygun Unreal Engine deniz/dalga ortamı, Parkur-1/2/3 düzeni ve diferansiyel çift itki fiziği."],
-                ["Zorunlu KTR Simülasyon Videosu", "26 Mart KTR eki için 1–2 dakikalık; Parkur-1 sınır takibi, Parkur-2 engel kaçınma ve Parkur-3 hedef angajmanını gösteren simülasyon videosu."],
-                ["Toad İçin Sentetik Veri Seti", "RAL 3020 (kırmızı), RAL 1026 (sarı) armut şamandıralar ve RAL 9005/2004/6037 hedefler için farklı ışık, yağmur ve dalga açılarında etiketli görüntü seti."],
-                ["Final Fazı İnteraktif Oyun", "Yarışma standı ve sponsorluk sunumları için HuRV İDA'yı tanıtan interaktif mini oyun (yalnızca KTR videosu ve sentetik veri bittikten sonra)."]
-              ],
-              en: [
-                ["Digital Twin & Sea State 2", "Unreal Engine sea/wave environment matched to 0s1's HuRV-1 dimensions & hydrodynamics, Courses 1–3 layout, and differential twin-thrust physics."],
-                ["Mandatory CDR Sim Video", "1–2 min simulation video appendix for the 26 Mar CDR demonstrating Course-1 tracking, Course-2 obstacle avoidance, and Course-3 engagement."],
-                ["Synthetic Dataset for Toad", "Auto-labeled image dataset for RAL 3020/1026 pear buoys & RAL 9005/2004/6037 targets across rain, glare, lighting, and wave pitch/roll variations."],
-                ["Finals Interactive Game", "Interactive HuRV USV mini-game for booth demos and sponsors—strictly scheduled after CDR video and synthetic dataset delivery."]
-              ]
-            },
-            redlines: {
-              tr: [
-                ["KTR Video Süresi & Elenme", "26 Mart KTR ile 1–2 dk simülasyon videosu zorunludur; süre dışı veya geciken video KTR değerlendirmesini doğrudan riske atar."],
-                ["Birebir RAL & Ölçü Sadakati", "Şamandıralar tam Ø30×50 cm (RAL 3020 / RAL 1026), Parkur-3 hedefleri Ø640×950 mm (RAL 9005/2004/6037) olacak; yanlış renk Toad'ın modelini bozar."],
-                ["Öncelik Sırası", "Final fazı interaktif oyunu kesinlikle KTR simülasyon videosu ve Toad'ın sentetik veri seti teslim edilmeden öne alınamaz."],
-                ["Gövde Fiziği Sadakati", "Simülasyondaki gövde boyutları, ağırlık merkezi ve itki tepkisi 0s1'in kilitlediği HuRV-1 verileriyle birebir uyumlu olmalıdır."]
-              ],
-              en: [
-                ["CDR Video Cap & Risk", "1–2 min simulation video is mandatory with the 26 Mar CDR; out-of-spec duration or delay directly jeopardizes CDR evaluation."],
-                ["Exact RAL & Scale Fidelity", "Buoys must be Ø30×50 cm (RAL 3020 / RAL 1026) and Course-3 targets Ø640×950 mm (RAL 9005/2004/6037)—off-spec colors break Toad's detector."],
-                ["Strict Priority Order", "The finals interactive mini-game must never take priority over the CDR simulation video or Toad's synthetic dataset."],
-                ["Hull Physics Fidelity", "Simulated hull envelope, center of gravity, and thrust response must stay strictly synced with 0s1's locked HuRV-1 parameters."]
-              ]
-            },
-            roadmap: {
-              tr: [
-                ["Başvuru", "Aralık Sonu", "10.01", "Öğrenci belgesi ve T3 KYS kaydı; Unreal Engine proje iskeleti ve Toad ile veri/etiket formatı kilidi."],
-                ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: simülasyon mimarisi, parkur ortamı planı ve sentetik veri üretim stratejisi."],
-                ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu + 1–2 dk zorunlu simülasyon videosu (Parkur-1/2/3) ve Toad'a tam sentetik veri seti."],
-                ["Video", "Mayıs Ortası", "31.05", "Saha testinde çıkan ışık/yansıma kenar durumları için Toad'a ek sentetik veri yamaları."],
-                ["Final", "Temmuz 2027", "Tem 27", "Stant ve jüri/sponsor sunumları için HuRV interaktif mini oyunu ve canlı simülasyon demosu."]
-              ],
-              en: [
-                ["Apply", "Late Dec", "10 Jan", "Student certificate & T3 KYS registration; Unreal project scaffold & locking dataset format with Toad."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: simulation architecture, course environment plan & synthetic data strategy."],
-                ["CDR", "Early March", "26 Mar", "Critical Design Report + mandatory 1–2 min sim video (Courses 1–3) & full synthetic dataset to Toad."],
-                ["Video", "Mid May", "31 May", "Targeted synthetic data patches for real-world glare/lighting edge cases found during water trials."],
-                ["Finals", "July 2027", "Jul 27", "Interactive HuRV booth game and live simulation demo for jury and sponsor showcases."]
-              ]
-            },
-            defaultNote: {
-              tr: "Öncelik: KTR'ye (Mart Başı iç teslim) yetişecek 1–2 dk simülasyon videosu ve RAL sentetik veri hattını kur.",
-              en: "Priority: Build the RAL synthetic dataset pipeline and 1–2 min CDR simulation video for Early March internal deadline."
-            }
-          },
-          {
-            id: "timo",
-            label: "Timo",
-            tag: { tr: "3B / Görsel", en: "3D / Vis" },
-            ready: true,
-            logo: LOGO_03,
-            role: {
-              tr: "3B Katı Modelleme, Üst Yapı & Teknik Render",
-              en: "3D Solid Modeling, Superstructure & Technical Renders"
-            },
-            specs: {
-              tr: ["3B KATI MODEL", "TEKNİK RENDER", "≥%50 MARKALAMA"],
-              en: ["3D SOLID CAD", "TECH RENDERS", "≥50% MARKINGS"]
-            },
-            tasks: {
-              tr: [
-                ["Üst Yapı & Sensör Yuvaları", "0s1'in kilitlediği ana gövde üzerine kamera/LiDAR mastı, su geçirmez üst kapak, anten kuleleri ve koruyucu dış kabuk 3B modellemesi."],
-                ["Rapor & Sunum Renderları", "TYR ve KTR için patlatılmış görünüm (exploded view), iç yerleşim kesitleri, boyutlu ortografik şemalar ve yüksek kontrastlı teknik görseller."],
-                ["Zorunlu İşaretleme & Giydirme", "İskele, sancak ve kıçta gövde ölçüsünün ≥%50'si boyutta HuRV yazısı + temsil edilen tüm üniversite adlarının üretim/sticker şablonları."],
-                ["Simülasyon & Sponsorluk Varlıkları", "Feo'nun Unreal Engine sahnesi için optimize 3B HuRV-1 mesh/materyalleri ve Zeros'un sponsorluk dosyası için vitrin renderları."]
-              ],
-              en: [
-                ["Superstructure & Pods", "3D solid modeling of camera/LiDAR mast, watertight top hatch, antenna mounts & protective fairing atop 0s1's locked main hull."],
-                ["Report & Deck Renders", "Exploded views, internal layout cutaways, dimensioned orthographic drawings & crisp technical renders for TQR and CDR."],
-                ["Mandatory Hull Markings", "Production/decal layouts for HuRV lettering (≥50% hull size) on port, starboard & stern plus all represented university names."],
-                ["Sim & Sponsor Assets", "Optimized 3D HuRV-1 meshes/materials for Feo's Unreal scene and hero renders for Zeros's sponsorship deck."]
-              ]
-            },
-            redlines: {
-              tr: [
-                ["Su Altı Formuna Dokunma", "0s1'in onayladığı su altı hidrodinamik gövde formu, ağırlık merkezi ve ana boyutlar (min 75×75×30 cm, mast dâhil maks 150×200×200 cm) estetik uğruna değiştirilemez."],
-                ["Keskin Köşe & Erişim Kuralı", "Dış üst yapıda keskin/sivri çıkıntı YASAK; pervane nozulları, kırmızı güç kesici ve çeki noktası görünür ve engelsiz kalacak."],
-                ["Zorunlu ≥%50 İşaretleme", "İskele, sancak ve kıçtaki HuRV yazısı gövde ölçüsünün en az %50'si olacak ve temsil edilen tüm üniversite adları eksiksiz yer alacak."],
-                ["KTR 30 Sayfa Bütçesi", "Rapor görselleri okunaklı ama sayfayı şişirmeyen kompakt, bilgi yoğun mühendislik diyagramları halinde teslim edilir."]
-              ],
-              en: [
-                ["Never Alter Underwater Hull", "0s1's approved underwater hull geometry, CG, and envelope (min 75×75×30 cm, max incl. mast 150×200×200 cm) cannot be altered for aesthetics."],
-                ["No Sharp Edges / Clear Access", "No sharp exterior protrusions; shrouded prop guards, red physical kill-switch & towing point must stay visible and unobstructed."],
-                ["Mandatory ≥50% Sizing", "HuRV on port, starboard & stern must be ≥50% of hull dimensions, with every represented university name clearly displayed."],
-                ["CDR 30-Page Budget", "Deliver clean, compact, information-dense engineering visuals that communicate clearly without bloating the 30-page CDR cap."]
-              ]
-            },
-            roadmap: {
-              tr: [
-                ["Başvuru", "Aralık Sonu", "10.01", "Öğrenci belgesi ve T3 KYS kaydı; 0s1'in HuRV-1 baz gövdesi için üst yapı konsept eskizleri."],
-                ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: genel görünüm, boyutlu 3 görünüş ve ön iç yerleşim teknik renderları."],
-                ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin üst yapı CAD, patlatılmış montaj renderları ve Feo'ya optimize Unreal mesh."],
-                ["Video", "Mayıs Ortası", "31.05", "Üretilmiş gövdeye ≥%50 HuRV + üniversite işaretleme uygulaması ve dış kapak son rötuşları."],
-                ["Final", "Temmuz 2027", "Tem 27", "15 dk final jüri sunumu görselleri, En İyi Tasarım ödülü teknik vitrin renderları ve stant grafikleri."]
-              ],
-              en: [
-                ["Apply", "Late Dec", "10 Jan", "Student certificate & T3 KYS registration; superstructure concept sketches for 0s1's HuRV-1 hull."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: hero views, dimensioned 3-view drawings & preliminary internal layout renders."],
-                ["CDR", "Early March", "26 Mar", "Critical Design Report: final superstructure CAD, exploded assembly renders & optimized Unreal mesh for Feo."],
-                ["Video", "Mid May", "31 May", "Apply ≥50% HuRV + university markings to fabricated hull and finalize exterior hatch finish."],
-                ["Finals", "July 2027", "Jul 27", "15-min jury presentation visuals, Best Design award showcase renders & competition booth graphics."]
-              ]
-            },
-            defaultNote: {
-              tr: "Öncelik: 0s1 HuRV-1 baz gövdeyi kilitler kilitlemez TYR için 3 görünüş ve üst yapı renderlarını hazırla.",
-              en: "Priority: As soon as 0s1 locks the HuRV-1 base hull, prepare 3-view drawings and superstructure renders for TQR."
-            }
-          }
-        ]
+        logo: LOGO_03,
+        name: { tr: "Simülasyon", en: "Simulation" },
+        sub: {
+          tr: "ROS2 + Gazebo (VRX) Dijital İkizi, Sea State 2 Ortamı & Zorunlu KTR Videosu",
+          en: "ROS2 + Gazebo (VRX) Digital Twin, Sea State 2 World & Mandatory CDR Video"
+        },
+        crew: [
+          { nick: "0s1", role: { tr: "Gövde / Gazebo", en: "Hull / Gazebo" } },
+          { nick: "Paşa", role: { tr: "Gazebo / ROS2", en: "Gazebo / ROS2" } },
+          { nick: "Toad", role: { tr: "ROS2 Destek", en: "ROS2 Support" } }
+        ],
+        specs: {
+          tr: ["GAZEBO / VRX", "ROS2 KÖPRÜSÜ", "1–2 DK KTR VİDEO"],
+          en: ["GAZEBO / VRX", "ROS2 BRIDGE", "1–2 MIN CDR VIDEO"]
+        },
+        tasks: {
+          tr: [
+            ["HuRV-1 URDF/SDF & Fizik", "01'in kilitlediği HuRV-1 CAD geometrisini, kütle/atalet ve diferansiyel çift itki katsayılarını Gazebo/VRX hidrodinamik eklentileriyle (yüzme, sürüklenme, Sea State 2 dalga) modelleme."],
+            ["Parkur-1/2/3 Sanal Dünyası", "RAL 3020 kırmızı ve RAL 1026 sarı armut şamandıralar (Ø30×50 cm) ile Parkur-3 hedeflerinin (Ø640×950 mm; RAL 9005/2004/6037) birebir ölçülü Gazebo dünyasını kurma."],
+            ["ROS2 Sensör Köprüsü", "Sanal kamera, GNSS, IMU ve LiDAR topic'lerini gerçek HuRV-1 üzerindeki ROS2 arayüzüyle birebir aynı formatta yayınlayarak 02'nin otonomi kodunu doğrudan simülasyonda test etme."],
+            ["Zorunlu KTR Simülasyon Videosu", "26 Mart KTR eki için 1–2 dakikalık; Parkur-1 sınır takibi, Parkur-2 engel kaçınma ve Parkur-3 angajmanını kesintisiz gösteren doğrulama videosunun kaydı."]
+          ],
+          en: [
+            ["HuRV-1 URDF/SDF & Physics", "Port 01's locked HuRV-1 geometry, inertia, and differential twin-thrust parameters into Gazebo/VRX hydrodynamics plugins (buoyancy, drag, Sea State 2 waves)."],
+            ["Courses 1–3 Virtual World", "Build exact-scale Gazebo worlds with RAL 3020 red & RAL 1026 yellow pear buoys (Ø30×50 cm) and Course-3 targets (Ø640×950 mm; RAL 9005/2004/6037)."],
+            ["ROS2 Sensor Bridge", "Publish simulated camera, GNSS, IMU, and LiDAR topics matching real HuRV-1 ROS2 interfaces so Dept 02's autonomy stack runs identically in sim and at sea."],
+            ["Mandatory CDR Sim Video", "Record the mandatory 1–2 min simulation video appendix for the 26 Mar CDR demonstrating Courses 1, 2, and 3 end-to-end."]
+          ]
+        },
+        redlines: {
+          tr: [
+            ["KTR Video Zorunluluğu", "26 Mart KTR ile 1–2 dk simülasyon videosu zorunludur; süre dışı veya geciken video KTR değerlendirmesini doğrudan riske atar."],
+            ["Birebir Ölçü & RAL Sadakati", "Şamandıralar tam Ø30×50 cm (RAL 3020/1026), hedefler Ø640×950 mm (RAL 9005/2004/6037) olacak; yanlış renk/ölçek görüntü işleme testini yanıltır."],
+            ["Gerçekle Aynı ROS2 Arayüzü", "Simülasyon için ayrı/sahte kod yazılmayacak; gerçek İDA'da çalışacak ROS2 düğümleri ve topic isimleri doğrudan Gazebo'ya bağlanacak."],
+            ["Kapsam Disiplini", "Oyun veya gereksiz görsel efekt yok — öncelik tamamen doğrulanmış hidrodinamik/otonomi testi ve 26 Mart KTR videosudur."]
+          ],
+          en: [
+            ["Mandatory CDR Video", "1–2 min simulation video is mandatory with the 26 Mar CDR; out-of-spec duration or delay directly jeopardizes CDR evaluation."],
+            ["Exact Scale & RAL Fidelity", "Buoys must be Ø30×50 cm (RAL 3020/1026) and targets Ø640×950 mm (RAL 9005/2004/6037) so vision tests stay true to the competition."],
+            ["Identical ROS2 Interface", "No throwaway sim-only scripts—the exact ROS2 nodes and topic names destined for HuRV-1 must drive Gazebo directly."],
+            ["Strict Scope Discipline", "No side games or extra visual fluff—100% focus on verified autonomy/hydrodynamics testing and the 26 Mar CDR video."]
+          ]
+        },
+        roadmap: {
+          tr: [
+            ["Başvuru", "Aralık Sonu", "10.01", "Ubuntu + ROS2 + Gazebo (VRX) kurulumunun 0s1 ve Paşa bilgisayarlarında ayağa kaldırılması."],
+            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: Gazebo/VRX simülasyon mimarisi, sensör modelleri ve test planı."],
+            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu + HuRV-1 URDF ile Parkur-1/2/3 çalışan 1–2 dk zorunlu simülasyon videosu."],
+            ["Video", "Mayıs Ortası", "31.05", "Gerçek su testi öncesi 4 noktalı dikdörtgen görevin Gazebo'da son doğrulaması."],
+            ["Final", "Temmuz 2027", "Tem 27", "Final öncesi algoritma parametre ayarları ve yeni parkur senaryoları için hızlı regresyon testi."]
+          ],
+          en: [
+            ["Apply", "Late Dec", "10 Jan", "Stand up Ubuntu + ROS2 + Gazebo (VRX) dev environments on 0s1 and Paşa's machines."],
+            ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: Gazebo/VRX simulation architecture, sensor plugins & test plan."],
+            ["CDR", "Early March", "26 Mar", "Critical Design Report + mandatory 1–2 min sim video running HuRV-1 URDF across Courses 1–3."],
+            ["Video", "Mid May", "31 May", "Final Gazebo pre-validation of the 4-point rectangle mission before live water trials."],
+            ["Finals", "July 2027", "Jul 27", "Rapid pre-finals regression testing and autonomy parameter tuning against varied buoy layouts."]
+          ]
+        },
+        defaultNote: {
+          tr: "Öncelik: 0s1 ve Paşa için ROS2 + Gazebo (VRX) ortamını kurup baz bir İDA örneğini dalgalı suda yüzdür.",
+          en: "Priority: Install ROS2 + Gazebo (VRX) for 0s1 & Paşa and get a baseline USV running in Sea State 2 waves."
+        }
       },
       {
         code: "04",
+        logo: LOGO_04,
         name: { tr: "Operasyon", en: "Operations" },
-        members: [
-          {
-            id: "zeros",
-            label: "Zeros",
-            tag: { tr: "Operasyon", en: "Ops" },
-            ready: true,
-            logo: LOGO_04,
-            role: {
-              tr: "İletişim Sorumlusu, T3 KYS, Rapor & Sponsorluk",
-              en: "Communication Officer, T3 KYS, Reports & Sponsorship"
-            },
-            specs: {
-              tr: ["T3 KYS & İLETİŞİM", "KTR ≤ 30 SAYFA", "SPONSORLUK"],
-              en: ["T3 KYS & COMMS", "CDR ≤ 30 PAGES", "SPONSORSHIP"]
-            },
-            tasks: {
-              tr: [
-                ["T3 KYS & Resmi İletişim", "Yarışma İletişim Sorumlusu olarak T3 KYS kaydı, ıslak imzalı öğrenci belgeleri, İDA E-posta Grubu ve Q&A duyurularının günlük takibi."],
-                ["Rapor & Video Koordinasyonu", "TYR (05.02) ve KTR (26.03) bölümlerini 2 hafta önceden toplayıp birleştirme, 30 sayfa sınırını koruma; 31 Mayıs 3 bölmeli Yetkinlik Videosunu kurgulayıp YouTube Liste Dışı yükleme."],
-                ["Sponsorluk & Bütçe Yönetimi", "Sponsorluk dosyası, malzeme/üretim bütçesi, TYR maddi destek başvurusu ve donanım/komponent tedarik takibi."],
-                ["Takvim, Toplantı & Lojistik", "0s1 ile birlikte portal görev/takvim/aktif not yönetimi, haftalık toplantı takibi, final ulaşım/konaklama ve saha ekipmanı (tripod, uzatma kablosu, yedek USB) planlaması."]
-              ],
-              en: [
-                ["T3 KYS & Official Comms", "Communication Officer managing T3 KYS registration, wet-signed student certificates, USV Email Group & daily Q&A monitoring."],
-                ["Report & Video Coordination", "Gather TQR (05 Feb) & CDR (26 Mar) sections 2 weeks early, enforce the 30-page CDR cap, and assemble/upload the 31 May 3-pane demo video to YouTube Unlisted."],
-                ["Sponsorship & Budget", "Lead sponsor outreach deck, hardware/build budget, TQR financial support request & component procurement tracking."],
-                ["Schedule, Meetings & Logistics", "Co-manage portal calendar/status/notes with 0s1, run weekly check-ins, and plan finals travel, lodging & field kit (tripod, extension cord, backup USBs)."]
-              ]
-            },
-            redlines: {
-              tr: [
-                ["KTR Kesin 30 Sayfa Sınırı", "Kapak, içindekiler ve kaynakça dâhil 30 sayfayı 1 sayfa bile aşan KTR değerlendirilmez; yükleme öncesi PDF sayfa sayısı kesin kontrol edilecek."],
-                ["YouTube Link & Elenme Riski", "31 Mayıs Yetkinlik Videosu yalnızca YouTube (Liste Dışı), 2–5 dk, ≥720p, kesintisiz tek çekim olacak; bozuk link veya başka platform doğrudan elenme sebebidir."],
-                ["Üye Kayıt & 26 Mart Kilidi", "T3 KYS'ye yalnızca aktif yükseköğretim öğrencileri kaydedilebilir (Toad resmi listede yer almaz). Üye ekleme/çıkarma ve kaptan değişikliği son gün 26.03.2027."],
-                ["Resmi Duyuru & 17:00 Sınırı", "İDA E-posta Grubu/Q&A güncellemelerini kaçırmak takım sorumluluğundadır; tüm teslimler 17:00 (GMT+3) öncesi son ana bırakılmadan yüklenir."]
-              ],
-              en: [
-                ["CDR Hard 30-Page Cap", "Exceeding 30 pages (incl. cover, ToC & refs) by even 1 page disqualifies the CDR from evaluation—verify final PDF page count before upload."],
-                ["YouTube Link Elimination", "31 May Demo Video must be YouTube Unlisted only, 2–5 min, ≥720p, uninterrupted single take; broken link or other host = instant elimination."],
-                ["Roster & 26 Mar Lock", "Only active higher-ed students may be registered on T3 KYS (Toad stays off the official roster). Final deadline for roster/captain changes: 26.03.2027."],
-                ["Official Q&A & 17:00 Cutoff", "Missing USV Email Group / Q&A updates is the team's liability; upload all T3 KYS deliverables well ahead of the 17:00 (GMT+3) cutoff."]
-              ]
-            },
-            roadmap: {
-              tr: [
-                ["Başvuru", "Aralık Sonu", "10.01", "Aktif öğrencilerin ıslak imzalı belgeleri, İletişim Sorumlusu ataması ve T3 KYS takım kaydı."],
-                ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu tüm bölümlerinin derlenmesi, format kontrolü, maddi destek ve T3 KYS yüklemesi."],
-                ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu (≤30 sayfa kilidi) + Feo'nun 1–2 dk simülasyon videosu kontrolü, T3 KYS teslimi ve kadro kilidi."],
-                ["Video", "Mayıs Ortası", "31.05", "3 bölmeli Yetkinlik Videosu (YKİ + senkron grafik + dış çekim) kurgusu, YouTube Liste Dışı yüklemesi ve link testi."],
-                ["Final", "Temmuz 2027", "Tem 27", "Finalist evrakları, ulaşım/konaklama, saha kiti (yedek USB, tripod, kablo) ve 3 dk teknik kontrol intikal takibi."]
-              ],
-              en: [
-                ["Apply", "Late Dec", "10 Jan", "Collect wet-signed student certificates, assign Communication Officer & complete T3 KYS registration."],
-                ["TQR", "Mid–Late Jan", "05 Feb", "Compile all Technical Qualification Report sections, format-check, submit financial support & upload to T3 KYS."],
-                ["CDR", "Early March", "26 Mar", "Enforce ≤30-page CDR cap, verify Feo's 1–2 min sim video, submit on T3 KYS & lock final team roster."],
-                ["Video", "Mid May", "31 May", "Edit 3-pane Autonomy Demo Video (GCS + synced plots + external shot), upload YouTube Unlisted & verify link."],
-                ["Finals", "July 2027", "Jul 27", "Finalist paperwork, travel/lodging, field kit (spare USBs, tripod, power) & 3-min tech inspection arrival tracking."]
-              ]
-            },
-            defaultNote: {
-              tr: "Öncelik: 10 Ocak başvurusu için aktif öğrenci belgelerini topla ve T3 KYS + İDA E-posta Grubu kaydını aç.",
-              en: "Priority: Collect wet-signed student certificates for Jan 10 registration and activate T3 KYS + USV Email Group."
-            }
-          }
+        sub: {
+          tr: "T3 KYS, İletişim Sorumluluğu, Rapor & Video Koordinasyonu, Sponsorluk & Lojistik",
+          en: "T3 KYS, Communication Officer, Report & Video Coordination, Sponsorship & Logistics"
+        },
+        crew: [
+          { nick: "Zeros", role: { tr: "Lider", en: "Lead" } }
+        ],
+        specs: {
+          tr: ["T3 KYS & İLETİŞİM", "KTR ≤ 30 SAYFA", "SPONSORLUK"],
+          en: ["T3 KYS & COMMS", "CDR ≤ 30 PAGES", "SPONSORSHIP"]
+        },
+        tasks: {
+          tr: [
+            ["T3 KYS & Resmi İletişim", "Yarışma İletişim Sorumlusu olarak T3 KYS kaydı, ıslak imzalı öğrenci belgeleri, İDA E-posta Grubu ve Q&A duyurularının günlük takibi."],
+            ["Rapor & Video Koordinasyonu", "TYR (05.02) ve KTR (26.03) bölümlerini 2 hafta önceden toplayıp birleştirme, 30 sayfa sınırını koruma; 31 Mayıs 3 bölmeli Yetkinlik Videosunu kurgulayıp YouTube Liste Dışı yükleme."],
+            ["Sponsorluk & Bütçe Yönetimi", "Sponsorluk dosyası, malzeme/üretim bütçesi, TYR maddi destek başvurusu ve donanım/komponent tedarik takibi."],
+            ["Takvim, Toplantı & Final Lojistiği", "0s1 ile birlikte portal görev/takvim/aktif not yönetimi, haftalık ekip takibi, final ulaşım/konaklama ve saha ekipmanı (tripod, uzatma kablosu, yedek USB) planlaması."]
+          ],
+          en: [
+            ["T3 KYS & Official Comms", "Communication Officer managing T3 KYS registration, wet-signed student certificates, USV Email Group & daily Q&A monitoring."],
+            ["Report & Video Coordination", "Gather TQR (05 Feb) & CDR (26 Mar) sections 2 weeks early, enforce the 30-page CDR cap, and assemble/upload the 31 May 3-pane demo video to YouTube Unlisted."],
+            ["Sponsorship & Budget", "Lead sponsor outreach deck, hardware/build budget, TQR financial support request & component procurement tracking."],
+            ["Schedule, Meetings & Logistics", "Co-manage portal calendar/status/notes with 0s1, run weekly check-ins, and plan finals travel, lodging & field kit (tripod, extension cord, backup USBs)."]
+          ]
+        },
+        redlines: {
+          tr: [
+            ["KTR Kesin 30 Sayfa Sınırı", "Kapak, içindekiler ve kaynakça dâhil 30 sayfayı 1 sayfa bile aşan KTR değerlendirilmez; yükleme öncesi PDF sayfa sayısı kesin kontrol edilecek."],
+            ["YouTube Link & Elenme Riski", "31 Mayıs Yetkinlik Videosu yalnızca YouTube (Liste Dışı), 2–5 dk, ≥720p, kesintisiz tek çekim olacak; bozuk link veya başka platform doğrudan elenme sebebidir."],
+            ["3 Öğrenci Alt Sınırı & 26 Mart Kilidi", "T3 KYS'de en az 3 aktif öğrenci zorunlu (şu an 0s1, Paşa, Zeros = tam sınırda; Toad resmi listede yok). Üye ekleme/çıkarma son gün 26.03.2027."],
+            ["Resmi Duyuru & 17:00 Sınırı", "İDA E-posta Grubu/Q&A güncellemelerini kaçırmak takım sorumluluğundadır; tüm teslimler 17:00 (GMT+3) öncesi son ana bırakılmadan yüklenir."]
+          ],
+          en: [
+            ["CDR Hard 30-Page Cap", "Exceeding 30 pages (incl. cover, ToC & refs) by even 1 page disqualifies the CDR from evaluation—verify final PDF page count before upload."],
+            ["YouTube Link Elimination", "31 May Demo Video must be YouTube Unlisted only, 2–5 min, ≥720p, uninterrupted single take; broken link or other host = instant elimination."],
+            ["3-Student Floor & 26 Mar Lock", "Minimum 3 active students required on T3 KYS (currently 0s1, Paşa, Zeros = exact floor; Toad stays off roster). Roster/captain lock: 26.03.2027."],
+            ["Official Q&A & 17:00 Cutoff", "Missing USV Email Group / Q&A updates is the team's liability; upload all T3 KYS deliverables well ahead of the 17:00 (GMT+3) cutoff."]
+          ]
+        },
+        roadmap: {
+          tr: [
+            ["Başvuru", "Aralık Sonu", "10.01", "Aktif öğrencilerin ıslak imzalı belgeleri, İletişim Sorumlusu ataması ve T3 KYS takım kaydı."],
+            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu tüm bölümlerinin derlenmesi, format kontrolü, maddi destek ve T3 KYS yüklemesi."],
+            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu (≤30 sayfa kilidi) + Gazebo 1–2 dk simülasyon videosu kontrolü, T3 KYS teslimi ve kadro kilidi."],
+            ["Video", "Mayıs Ortası", "31.05", "3 bölmeli Yetkinlik Videosu (YKİ + senkron grafik + dış çekim) kurgusu, YouTube Liste Dışı yüklemesi ve link testi."],
+            ["Final", "Temmuz 2027", "Tem 27", "Finalist evrakları, ulaşım/konaklama, saha kiti (yedek USB, tripod, kablo) ve 3 dk teknik kontrol intikal takibi."]
+          ],
+          en: [
+            ["Apply", "Late Dec", "10 Jan", "Collect wet-signed student certificates, assign Communication Officer & complete T3 KYS registration."],
+            ["TQR", "Mid–Late Jan", "05 Feb", "Compile all Technical Qualification Report sections, format-check, submit financial support & upload to T3 KYS."],
+            ["CDR", "Early March", "26 Mar", "Enforce ≤30-page CDR cap, verify Gazebo 1–2 min sim video, submit on T3 KYS & lock final team roster."],
+            ["Video", "Mid May", "31 May", "Edit 3-pane Autonomy Demo Video (GCS + synced plots + external shot), upload YouTube Unlisted & verify link."],
+            ["Finals", "July 2027", "Jul 27", "Finalist paperwork, travel/lodging, field kit (spare USBs, tripod, power) & 3-min tech inspection arrival tracking."]
+          ]
+        },
+        defaultNote: {
+          tr: "Öncelik: 10 Ocak başvurusu için 3 aktif öğrenci belgesini topla, T3 KYS kaydını aç ve Mart öncesi +1 yedek öğrenci arayışını takip et.",
+          en: "Priority: Collect all 3 wet-signed student certificates for Jan 10 T3 KYS registration and track recruiting +1 backup student before Mar 26."
+        }
+      }
+    ];
+
+    const CREW_MEMBERS = [
+      {
+        id: "0s1",
+        nick: "0s1",
+        role: { tr: "Takım Kaptanı · Gemi İnşaatı & Gemi Makineleri Müh.", en: "Team Captain · Naval Architecture & Marine Eng." },
+        status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
+        focus: {
+          tr: "HuRV-1 ana gövde tasarımı, hidrostatik, stabilite, OpenFOAM CFD, mekanik üretim, Rhino teknik CAD görselleri ve Gazebo URDF/gövde modeli.",
+          en: "HuRV-1 main hull design, hydrostatics, stability, OpenFOAM CFD, mechanical fabrication, Rhino technical CAD visuals & Gazebo URDF/hull model."
+        },
+        depts: [
+          { code: "01", label: { tr: "01 · İDA Tasarım (Lider)", en: "01 · USV Design (Lead)" } },
+          { code: "03", label: { tr: "03 · Simülasyon (Gazebo)", en: "03 · Simulation (Gazebo)" } }
+        ]
+      },
+      {
+        id: "pasa",
+        nick: "Paşa",
+        role: { tr: "Elektronik, Haberleşme & Saha Operatörü · Yapay Zeka Müh. (BAU)", en: "Electronics, Comms & Field Operator · AI Eng. (BAU)" },
+        status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
+        focus: {
+          tr: "Sub-GHz RF haberleşme, güç dağıtımı, çift güç kesici, kapalı çadır YKİ operatörlüğü, 20 dk USB veri teslimi ve Gazebo/ROS2 ortak kurulumu.",
+          en: "Sub-GHz RF comms, power distribution, dual kill-switch, blind-tent GCS operation, 20-min USB log handover & Gazebo/ROS2 co-setup."
+        },
+        depts: [
+          { code: "02", label: { tr: "02 · Haberleşme & Otonomi (Donanım/Saha)", en: "02 · Comms & Autonomy (HW/Field)" } },
+          { code: "03", label: { tr: "03 · Simülasyon (Gazebo)", en: "03 · Simulation (Gazebo)" } }
+        ]
+      },
+      {
+        id: "toad",
+        nick: "Toad",
+        role: { tr: "Otonomi, Görüntü İşleme & YKİ Yazılımı · Siber Güvenlik", en: "Autonomy, Computer Vision & GCS Software · Cybersecurity" },
+        status: { tr: "ARKA PLAN · YAZILIM", en: "BEHIND THE SCENES", muted: true },
+        focus: {
+          tr: "Araç üzeri RAL şamandıra/hedef görüntü işleme, dinamik costmap, jüri USB koordinat yükleyici, 3-dosya otomatik log hattı ve ROS2-Gazebo köprü desteği.",
+          en: "Onboard RAL buoy/target computer vision, dynamic costmap, jury USB coordinate loader, automated 3-file logger & ROS2-Gazebo bridge guidance."
+        },
+        depts: [
+          { code: "02", label: { tr: "02 · Haberleşme & Otonomi (AI/Dev)", en: "02 · Comms & Autonomy (AI/Dev)" } },
+          { code: "03", label: { tr: "03 · Simülasyon (ROS2 Destek)", en: "03 · Simulation (ROS2 Support)" } }
+        ]
+      },
+      {
+        id: "zeros",
+        nick: "Zeros",
+        role: { tr: "İletişim Sorumlusu & Operasyon · Yapay Zeka Müh. (BAU)", en: "Communication Officer & Operations · AI Eng. (BAU)" },
+        status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
+        focus: {
+          tr: "T3 KYS ve resmi İDA E-posta Grubu/Q&A takibi, TYR ve KTR (≤30 sayfa) koordinasyonu, 31 Mayıs 3 bölmeli video kurgusu, sponsorluk ve final lojistiği.",
+          en: "T3 KYS & official USV Email Group/Q&A tracking, TQR & CDR (≤30p) coordination, 31 May 3-pane video assembly, sponsorship & finals logistics."
+        },
+        depts: [
+          { code: "04", label: { tr: "04 · Operasyon (Lider)", en: "04 · Operations (Lead)" } }
         ]
       }
     ];
 
-
-    const DEPT_COLORS = {
-      "01": "#9D7BFF",
-      "02": "#C6F116",
-      "03": "#85A3C6",
-      "04": "#D27D7B",
-      "MS": "#FFFFFF"
-    };
-
     const NET_NODES = [
-      { id: "0s1",    type: "member", dept: "01", label: "0s1",   sub: { tr: "Gövde & Mekanik", en: "Hull & Mech" },      x: 105, y: 245 },
-      { id: "timo",   type: "member", dept: "03", label: "Timo",  sub: { tr: "3B & Render", en: "3D & Renders" },         x: 325, y: 125 },
-      { id: "pasa",   type: "member", dept: "02", label: "Paşa",  sub: { tr: "Elektronik & Saha", en: "HW & Field" },     x: 325, y: 365 },
-      { id: "feo",    type: "member", dept: "03", label: "Feo",   sub: { tr: "Simülasyon", en: "Simulation" },            x: 555, y: 125 },
-      { id: "toad",   type: "member", dept: "02", label: "Toad",  sub: { tr: "Otonomi & AI", en: "Autonomy & AI" },       x: 555, y: 365 },
-      { id: "zeros",  type: "member", dept: "04", label: "Zeros", sub: { tr: "T3 KYS & Ops", en: "T3 KYS & Ops" },        x: 785, y: 245 },
-      { id: "ms_tyr", type: "gate",   dept: "MS", label: "TYR",   labelEn: "TQR",   sub: { tr: "05 Şub", en: "05 Feb" },  x: 1015, y: 80,  stageIdx: 1 },
-      { id: "ms_ktr", type: "gate",   dept: "MS", label: "KTR",   labelEn: "CDR",   sub: { tr: "26 Mar", en: "26 Mar" },  x: 1015, y: 190, stageIdx: 2 },
-      { id: "ms_vid", type: "gate",   dept: "MS", label: "VİDEO", labelEn: "VIDEO", sub: { tr: "31 May", en: "31 May" },  x: 1015, y: 300, stageIdx: 3 },
-      { id: "ms_fin", type: "gate",   dept: "MS", label: "FİNAL", labelEn: "FINAL", sub: { tr: "Tem 27", en: "Jul 27" },  x: 1015, y: 410, stageIdx: 4 }
+      { id: "01",     type: "dept", dept: "01", label: "01 // GÖVDE",    labelEn: "01 // HULL",     sub: { tr: "0s1", en: "0s1" },                    x: 130, y: 235 },
+      { id: "02",     type: "dept", dept: "02", label: "02 // OTONOMİ",  labelEn: "02 // AUTONOMY", sub: { tr: "Paşa · Toad", en: "Paşa · Toad" },    x: 425, y: 125 },
+      { id: "03",     type: "dept", dept: "03", label: "03 // GAZEBO",   labelEn: "03 // GAZEBO",   sub: { tr: "0s1 · Paşa · Toad", en: "0s1 · Paşa · Toad" }, x: 425, y: 345 },
+      { id: "04",     type: "dept", dept: "04", label: "04 // OPERASYON",labelEn: "04 // OPS",      sub: { tr: "Zeros", en: "Zeros" },                x: 725, y: 235 },
+      { id: "ms_tyr", type: "gate", dept: "MS", label: "TYR",            labelEn: "TQR",            sub: { tr: "05 Şub", en: "05 Feb" },              x: 995, y: 75,  stageIdx: 1 },
+      { id: "ms_ktr", type: "gate", dept: "MS", label: "KTR",            labelEn: "CDR",            sub: { tr: "26 Mar", en: "26 Mar" },              x: 995, y: 185, stageIdx: 2 },
+      { id: "ms_vid", type: "gate", dept: "MS", label: "VİDEO",          labelEn: "VIDEO",          sub: { tr: "31 May", en: "31 May" },              x: 995, y: 295, stageIdx: 3 },
+      { id: "ms_fin", type: "gate", dept: "MS", label: "FİNAL",          labelEn: "FINAL",          sub: { tr: "Tem 27", en: "Jul 27" },              x: 995, y: 405, stageIdx: 4 }
     ];
 
     const NET_EDGES = [
-      { from: "0s1",   to: "timo",   stageIdx: 1, tr: "HuRV-1 baz gövde CAD & boyut zarfı", en: "HuRV-1 base hull CAD & envelope" },
-      { from: "0s1",   to: "feo",    stageIdx: 1, tr: "Gövde ölçüleri & hidrodinamik parametreler", en: "Hull dimensions & hydrodynamic params" },
-      { from: "0s1",   to: "pasa",   stageIdx: 1, tr: "Su geçirmez bölme & fiziksel güç kesici yeri", en: "Watertight bay & physical kill-switch mount" },
-      { from: "pasa",  to: "0s1",    stageIdx: 1, tr: "Elektronik ağırlık & batarya ölçü bütçesi", en: "Electronics weight & battery volume budget" },
-      { from: "timo",  to: "feo",    stageIdx: 2, tr: "Optimize 3B HuRV-1 üst yapı mesh'i", en: "Optimized 3D HuRV-1 superstructure mesh" },
-      { from: "timo",  to: "zeros",  stageIdx: 1, tr: "3 görünüş, patlatılmış render & sponsorluk görseli", en: "3-view, exploded renders & sponsor visuals" },
-      { from: "feo",   to: "toad",   stageIdx: 2, tr: "RAL 3020/1026/9005/2004/6037 sentetik veri seti", en: "RAL 3020/1026/9005/2004/6037 synthetic dataset" },
-      { from: "pasa",  to: "toad",   stageIdx: 2, tr: "Görev bilgisayarı, sensör & sub-GHz telemetri", en: "Mission computer, sensors & sub-GHz link" },
-      { from: "toad",  to: "feo",    stageIdx: 2, tr: "Otonomi & Parkur-1/2/3 kontrol akışı (KTR sim)", en: "Autonomy & Courses 1–3 logic (CDR sim)" },
-      { from: "toad",  to: "pasa",   stageIdx: 3, tr: "YKİ yazılımı, jüri USB yükleyici & 3-dosya log", en: "GCS software, jury USB loader & 3-file logger" },
-      { from: "0s1",   to: "zeros",  stageIdx: 1, tr: "TYR/KTR gövde, stabilite & CFD bölümleri", en: "TQR/CDR hull, stability & CFD sections" },
-      { from: "pasa",  to: "zeros",  stageIdx: 1, tr: "TYR/KTR elektronik, RF planı & çift güç kesici", en: "TQR/CDR electronics, RF plan & dual kill-switch" },
-      { from: "feo",   to: "zeros",  stageIdx: 2, tr: "1–2 dk zorunlu KTR simülasyon videosu", en: "Mandatory 1–2 min CDR simulation video" },
-      { from: "zeros", to: "ms_tyr", stageIdx: 1, tr: "TYR T3 KYS yüklemesi & maddi destek (05.02)", en: "TQR T3 KYS upload & financial support (05 Feb)" },
-      { from: "zeros", to: "ms_ktr", stageIdx: 2, tr: "KTR (≤30 sayfa) + sim videosu & kadro kilidi (26.03)", en: "CDR (≤30p) + sim video & roster lock (26 Mar)" },
-      { from: "pasa",  to: "ms_vid", stageIdx: 3, tr: "3 bölmeli su testi, güç kesme & kuru kapak çekimi", en: "3-pane water trial, kill-switch & dry hatch shoot" },
-      { from: "zeros", to: "ms_vid", stageIdx: 3, tr: "YouTube Liste Dışı Yetkinlik Videosu (31.05)", en: "YouTube Unlisted Autonomy Demo Video (31 May)" },
-      { from: "0s1",   to: "ms_fin", stageIdx: 4, tr: "Teknik kontrol (itki testi) & 15 dk jüri sunumu", en: "Tech inspection (thrust) & 15-min jury pitch" },
-      { from: "pasa",  to: "ms_fin", stageIdx: 4, tr: "Kapalı çadır YKİ & 20 dk USB veri teslimi", en: "Blind-tent GCS & 20-min USB log handover" },
-      { from: "zeros", to: "ms_fin", stageIdx: 4, tr: "Final lojistik, saha kiti & 3 dk intikal takibi", en: "Finals logistics, field kit & 3-min arrival" }
+      { from: "01", to: "02",     stageIdx: 1, tr: "Su geçirmez bölme ölçüleri & fiziksel güç kesici montaj yeri", en: "Watertight bay dimensions & physical kill-switch mount" },
+      { from: "02", to: "01",     stageIdx: 1, tr: "Elektronik & batarya ağırlık/hacim bütçesi (LCG/VCG için)", en: "Electronics & battery weight/volume budget (for LCG/VCG)" },
+      { from: "01", to: "03",     stageIdx: 2, tr: "HuRV-1 Rhino CAD mesh, URDF/atalet & hidrodinamik katsayılar", en: "HuRV-1 Rhino CAD mesh, URDF/inertia & hydrodynamic params" },
+      { from: "03", to: "02",     stageIdx: 2, tr: "Sea State 2 & RAL şamandıralı Gazebo ROS2 sensör akışı", en: "Sea State 2 & RAL buoy Gazebo ROS2 sensor streams" },
+      { from: "02", to: "03",     stageIdx: 2, tr: "Parkur-1/2/3 otonomi & kontrol düğümleri (KTR simülasyon testi)", en: "Courses 1–3 autonomy & control nodes (CDR sim test)" },
+      { from: "01", to: "04",     stageIdx: 1, tr: "TYR/KTR gövde, stabilite, CFD ve 3 görünüş bölümleri", en: "TQR/CDR hull, stability, CFD & 3-view sections" },
+      { from: "02", to: "04",     stageIdx: 1, tr: "TYR/KTR elektronik, RF planı, çift güç kesici ve otonomi bölümleri", en: "TQR/CDR electronics, RF plan, dual kill-switch & autonomy sections" },
+      { from: "03", to: "04",     stageIdx: 2, tr: "1–2 dk zorunlu Gazebo KTR simülasyon videosu", en: "Mandatory 1–2 min Gazebo CDR simulation video" },
+      { from: "04", to: "ms_tyr", stageIdx: 1, tr: "TYR T3 KYS yüklemesi & maddi destek başvurusu (05.02)", en: "TQR T3 KYS upload & financial support request (05 Feb)" },
+      { from: "04", to: "ms_ktr", stageIdx: 2, tr: "KTR (≤30 sayfa) + Gazebo sim videosu & kadro kilidi (26.03)", en: "CDR (≤30p) + Gazebo sim video & roster lock (26 Mar)" },
+      { from: "02", to: "ms_vid", stageIdx: 3, tr: "Canlı YKİ, senkron grafikler ve uzaktan güç kesme su testi", en: "Live GCS, synced plots & remote power cut-off water trial" },
+      { from: "04", to: "ms_vid", stageIdx: 3, tr: "3 bölmeli YouTube Liste Dışı Yetkinlik Videosu (31.05)", en: "3-pane YouTube Unlisted Autonomy Demo Video (31 May)" },
+      { from: "01", to: "ms_fin", stageIdx: 4, tr: "Teknik kontrol itki testi, gövde işaretleme & 15 dk sunum", en: "Tech inspection thrust test, hull markings & 15-min pitch" },
+      { from: "02", to: "ms_fin", stageIdx: 4, tr: "Kapalı çadır YKİ operasyonu & 20 dk 3-dosya USB teslimi", en: "Blind-tent GCS operation & 20-min 3-file USB handover" },
+      { from: "04", to: "ms_fin", stageIdx: 4, tr: "Final lojistiği, saha kiti & 3 dk teknik kontrol intikali", en: "Finals logistics, field kit & 3-min tech inspection arrival" }
     ];
 
     const DEFAULT_EVENTS = [
-      { id: "e1", date: "2026-12-28", tag: "0s1", official: false, tr: "HuRV-1 ana boyut & gövde tipi kilidi", en: "Lock HuRV-1 hull type & dimensions" },
-      { id: "e2", date: "2026-12-30", tag: "Zeros", official: false, tr: "T3 KYS takım kaydı & belgeler", en: "T3 KYS registration & certificates" },
-      { id: "e3", date: "2027-01-10", tag: "Tümü", official: true, tr: "RESMİ: Yarışma Başvuru Son Günü", en: "OFFICIAL: Application Deadline" },
-      { id: "e4", date: "2027-01-22", tag: "Tümü", official: false, tr: "İç Teslim: TYR — Teknik Yeterlilik Raporu (-2 hf)", en: "Internal: TQR — Technical Qualification Report (-2w)" },
-      { id: "e5", date: "2027-02-05", tag: "Tümü", official: true, tr: "RESMİ: TYR — Teknik Yeterlilik Raporu (17:00)", en: "OFFICIAL: TQR — Technical Qualification Report (17:00)" },
-      { id: "e5b", date: "2027-02-15", tag: "Tümü", official: true, tr: "RESMİ: TYR Sonuç İlanı", en: "OFFICIAL: TQR Results Announced" },
-      { id: "e6", date: "2027-03-12", tag: "Feo", official: false, tr: "İç Teslim: KTR — Kritik Tasarım + Sim Videosu", en: "Internal: CDR — Critical Design + Sim Video" },
-      { id: "e7", date: "2027-03-26", tag: "Tümü", official: true, tr: "RESMİ: KTR — Kritik Tasarım + Sim Videosu (17:00)", en: "OFFICIAL: CDR — Critical Design + Sim Video (17:00)" },
-      { id: "e7b", date: "2027-04-16", tag: "Tümü", official: true, tr: "RESMİ: KTR & Simülasyon Sonuçları", en: "OFFICIAL: CDR & Sim Results" },
-      { id: "e8", date: "2027-05-17", tag: "Paşa", official: false, tr: "İç Teslim: Yetkinlik Videosu Çekimi", en: "Internal: Autonomy Demo Shoot" },
-      { id: "e9", date: "2027-05-31", tag: "Tümü", official: true, tr: "RESMİ: Yetkinlik Videosu (17:00)", en: "OFFICIAL: Demo Video Deadline (17:00)" },
-      { id: "e10", date: "2027-06-07", tag: "Tümü", official: true, tr: "RESMİ: Finalist Takımlar İlanı", en: "OFFICIAL: Finalist Teams Announced" },
-      { id: "e11", date: "2027-07-01", tag: "Tümü", official: true, tr: "RESMİ: TEKNOFEST 2027 Final Ayı", en: "OFFICIAL: TEKNOFEST 2027 Finals Month" }
+      { id: "e1",  date: "2026-12-28", tag: "0s1",   official: false, tr: "HuRV-1 ana boyut & gövde tipi kilidi", en: "Lock HuRV-1 hull type & dimensions" },
+      { id: "e2",  date: "2026-12-30", tag: "Zeros", official: false, tr: "T3 KYS takım kaydı & 3 öğrenci belgesi", en: "T3 KYS registration & 3 student certificates" },
+      { id: "e3",  date: "2027-01-10", tag: "Tümü",  official: true,  tr: "RESMİ: Yarışma Başvuru Son Günü", en: "OFFICIAL: Application Deadline" },
+      { id: "e4",  date: "2027-01-22", tag: "Tümü",  official: false, tr: "İç Teslim: TYR — Teknik Yeterlilik Raporu (-2 hf)", en: "Internal: TQR — Technical Qualification Report (-2w)" },
+      { id: "e5",  date: "2027-02-05", tag: "Tümü",  official: true,  tr: "RESMİ: TYR — Teknik Yeterlilik Raporu (17:00)", en: "OFFICIAL: TQR — Technical Qualification Report (17:00)" },
+      { id: "e5b", date: "2027-02-15", tag: "Tümü",  official: true,  tr: "RESMİ: TYR Sonuç İlanı", en: "OFFICIAL: TQR Results Announced" },
+      { id: "e6",  date: "2027-03-12", tag: "03",    official: false, tr: "İç Teslim: KTR + Gazebo Simülasyon Videosu", en: "Internal: CDR + Gazebo Simulation Video" },
+      { id: "e7",  date: "2027-03-26", tag: "Tümü",  official: true,  tr: "RESMİ: KTR — Kritik Tasarım + Sim Videosu (17:00)", en: "OFFICIAL: CDR — Critical Design + Sim Video (17:00)" },
+      { id: "e7b", date: "2027-04-16", tag: "Tümü",  official: true,  tr: "RESMİ: KTR & Simülasyon Sonuçları", en: "OFFICIAL: CDR & Sim Results" },
+      { id: "e8",  date: "2027-05-17", tag: "Paşa",  official: false, tr: "İç Teslim: Yetkinlik Videosu Çekimi", en: "Internal: Autonomy Demo Shoot" },
+      { id: "e9",  date: "2027-05-31", tag: "Tümü",  official: true,  tr: "RESMİ: Yetkinlik Videosu (17:00)", en: "OFFICIAL: Demo Video Deadline (17:00)" },
+      { id: "e10", date: "2027-06-07", tag: "Tümü",  official: true,  tr: "RESMİ: Finalist Takımlar İlanı", en: "OFFICIAL: Finalist Teams Announced" },
+      { id: "e11", date: "2027-07-01", tag: "Tümü",  official: true,  tr: "RESMİ: TEKNOFEST 2027 Final Ayı", en: "OFFICIAL: TEKNOFEST 2027 Finals Month" }
     ];
 
     let savedStatuses = {};
@@ -1905,16 +1934,14 @@
     let state = {
       lang: "en",
       user: null,
-      view: "home", // "home" | "spec" | "member"
-      openFolder: null,
-      activeMemberId: "0s1",
+      view: "home", // "home" | "spec" | "network" | "crew" | "dept"
+      activeDeptCode: "01",
       calYear: 2026,
       calMonth: 11,
       calFilter: "ALL",
-      selectedDate: "2026-12-24",
+      selectedDate: "2026-12-26",
       netSelected: null,
-      netStageFilter: 0,
-      ihopOpen: true
+      netStageFilter: 0
     };
 
     const isEditor = () => !!state.user && EDITOR_EMAILS.includes((state.user.email || "").toLowerCase());
@@ -1959,13 +1986,21 @@
       }));
     }
 
-    function findMember(id) {
-      for (const d of DEPARTMENTS) {
-        for (const m of d.members) {
-          if (m.id === id) return { dept: d, member: m };
-        }
+    function findDept(code) {
+      return DEPARTMENTS.find(d => d.code === code) || DEPARTMENTS[0];
+    }
+
+    function getDeptStageStatus(code, stageIdx) {
+      const key = `dept_${code}_stage_${stageIdx}`;
+      return savedStatuses[key] || (stageIdx === 0 ? "in_progress" : "pending");
+    }
+
+    function getDeptProgress(code) {
+      let done = 0;
+      for (let i = 0; i < 5; i++) {
+        if (getDeptStageStatus(code, i) === "done") done++;
       }
-      return null;
+      return done;
     }
 
     function cycleStatus(key) {
@@ -1992,86 +2027,48 @@
       document.getElementById("navHomeText").textContent = t.navHome;
       document.getElementById("navSpecText").textContent = t.navSpec;
       document.getElementById("navNetText").textContent = t.navNet;
+      document.getElementById("navCrewText").textContent = t.navCrew;
       document.getElementById("navHomeBtn").classList.toggle("active", state.view === "home");
       document.getElementById("navSpecBtn").classList.toggle("active", state.view === "spec");
       document.getElementById("navNetBtn").classList.toggle("active", state.view === "network");
+      document.getElementById("navCrewBtn").classList.toggle("active", state.view === "crew");
       document.getElementById("sidebarLabel").textContent = t.sidebarLabel;
 
-      const tree = document.getElementById("folderTree");
-      tree.innerHTML = "";
-
+      const nav = document.getElementById("deptNav");
+      nav.innerHTML = "";
       DEPARTMENTS.forEach(d => {
-        const isOpen = state.openFolder === d.code;
-        const folder = document.createElement("div");
-        folder.className = "folder" + (isOpen ? " open" : "");
-
-        const trigger = document.createElement("button");
-        trigger.className = "folder-trigger";
-        trigger.innerHTML = `
+        const btn = document.createElement("button");
+        btn.className = "dept-nav-btn" + (state.view === "dept" && state.activeDeptCode === d.code ? " active" : "");
+        btn.innerHTML = `
+          <span class="dept-dot" style="background:${DEPT_COLORS[d.code]};"></span>
           <span class="code">${d.code}</span>
           <span class="name">${d.name[state.lang]}</span>
-          <span class="arrow">${isOpen ? "▾" : "▸"}</span>
         `;
-        trigger.onclick = () => {
-          state.openFolder = (state.openFolder === d.code) ? null : d.code;
+        btn.onclick = () => {
+          state.view = "dept";
+          state.activeDeptCode = d.code;
           renderSidebar();
+          renderMain();
+          if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
         };
-
-        const items = document.createElement("div");
-        items.className = "folder-items";
-
-        d.members.forEach(m => {
-          const btn = document.createElement("button");
-          btn.className = "member-btn" + (state.view === "member" && state.activeMemberId === m.id ? " active" : "");
-          btn.innerHTML = `<span>${m.label}</span><span class="tag">${m.tag[state.lang]}</span>`;
-          btn.onclick = () => {
-            state.view = "member";
-            state.activeMemberId = m.id;
-            renderSidebar();
-            renderMain();
-            if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
-          };
-          items.appendChild(btn);
-        });
-
-        folder.appendChild(trigger);
-        folder.appendChild(items);
-        tree.appendChild(folder);
+        nav.appendChild(btn);
       });
 
       renderQuickLinks();
     }
 
-    function renderMemberView() {
+    function renderDeptView() {
       const t = UI[state.lang];
-      const found = findMember(state.activeMemberId);
+      const dept = findDept(state.activeDeptCode);
       const root = document.getElementById("root");
-      if (!found) return;
-      const { dept, member } = found;
 
-      if (!member.ready) {
-        root.innerHTML = `
-          <section class="hero">
-            <div class="hero-left">
-              <div class="logo-box">${dept.code}</div>
-              <div>
-                <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
-                <h1 class="member-title">${member.label}</h1>
-                <p class="member-sub">${member.tag[state.lang]}</p>
-              </div>
-            </div>
-          </section>
-          <div class="placeholder-box">${t.pendingText}</div>
-        `;
-        return;
-      }
+      const specsHtml = dept.specs[state.lang].map(s => `<span class="spec-pill">${s}</span>`).join("");
+      const crewPillsHtml = dept.crew.map(c => `<button class="crew-mini-pill" data-go-crew="1">@${c.nick} · ${c.role[state.lang]}</button>`).join("");
+      const tasksHtml = dept.tasks[state.lang].map(([k, v]) => `<li><span class="mark">—</span><span><strong>${k}:</strong> ${v}</span></li>`).join("");
+      const redlinesHtml = dept.redlines[state.lang].map(([k, v]) => `<li><span class="mark">!</span><span><strong>${k}:</strong> ${v}</span></li>`).join("");
 
-      const specsHtml = member.specs[state.lang].map(s => `<span class="spec-pill">${s}</span>`).join("");
-      const tasksHtml = member.tasks[state.lang].map(([k, v]) => `<li><span class="mark">—</span><span><strong>${k}:</strong> ${v}</span></li>`).join("");
-      const redlinesHtml = member.redlines[state.lang].map(([k, v]) => `<li><span class="mark">!</span><span><strong>${k}:</strong> ${v}</span></li>`).join("");
-
-      const roadmapHtml = member.roadmap[state.lang].map(([stage, win, off, desc], idx) => {
-        const key = `${member.id}_stage_${idx}`;
+      const roadmapHtml = dept.roadmap[state.lang].map(([stage, win, off, desc], idx) => {
+        const key = `dept_${dept.code}_stage_${idx}`;
         const st = savedStatuses[key] || (idx === 0 ? "in_progress" : "pending");
         const stLabel = t.statusLabels[st];
         const editCls = isEditor() ? "editable" : "";
@@ -2090,17 +2087,18 @@
         `;
       }).join("");
 
-      const noteKey = `${member.id}_${state.lang}`;
-      const currentNote = savedNotes[noteKey] !== undefined ? savedNotes[noteKey] : member.defaultNote[state.lang];
+      const noteKey = `dept_${dept.code}_${state.lang}`;
+      const currentNote = savedNotes[noteKey] !== undefined ? savedNotes[noteKey] : dept.defaultNote[state.lang];
 
       root.innerHTML = `
         <section class="hero">
           <div class="hero-left">
-            <div class="logo-box"><img src="${member.logo}" alt="HuRV ${dept.code}" /></div>
+            <div class="logo-box"><img src="${dept.logo}" alt="HuRV ${dept.code}" /></div>
             <div>
-              <div class="dept-code">${dept.code} // ${dept.name[state.lang]}</div>
-              <h1 class="member-title">${member.label}</h1>
-              <p class="member-sub">${member.role[state.lang]}</p>
+              <div class="dept-code" style="color:${DEPT_COLORS[dept.code]};">${dept.code} // HuRV</div>
+              <h1 class="member-title">${dept.name[state.lang]}</h1>
+              <p class="member-sub">${dept.sub[state.lang]}</p>
+              <div class="dept-crew-pills">${crewPillsHtml}</div>
             </div>
           </div>
           <div class="hero-specs">${specsHtml}</div>
@@ -2138,6 +2136,14 @@
         btn.onclick = () => cycleStatus(btn.dataset.skey);
       });
 
+      root.querySelectorAll("[data-go-crew]").forEach(btn => {
+        btn.onclick = () => {
+          state.view = "crew";
+          renderSidebar();
+          renderMain();
+        };
+      });
+
       const saveBtn = document.getElementById("saveNoteBtn");
       if (saveBtn) {
         saveBtn.onclick = () => {
@@ -2148,6 +2154,51 @@
           setTimeout(() => { saveBtn.textContent = t.noteSave; }, 900);
         };
       }
+    }
+
+    function renderCrewView() {
+      const t = UI[state.lang];
+      const root = document.getElementById("root");
+      const cardsHtml = CREW_MEMBERS.map(m => {
+        const deptBtns = m.depts.map(d => `
+          <button class="crew-dept-btn" data-open-dept="${d.code}" style="border-left: 2px solid ${DEPT_COLORS[d.code]};">
+            <span class="dept-dot" style="background:${DEPT_COLORS[d.code]};"></span>
+            <span>${d.label[state.lang]}</span>
+          </button>
+        `).join("");
+        return `
+          <div class="crew-card">
+            <div class="crew-card-top">
+              <div>
+                <div class="crew-nick">@${m.nick}</div>
+                <div class="crew-role">${m.role[state.lang]}</div>
+              </div>
+              <span class="crew-status ${m.status.muted ? "muted" : ""}">${m.status[state.lang]}</span>
+            </div>
+            <div class="crew-focus">${m.focus[state.lang]}</div>
+            <div class="crew-dept-tags">${deptBtns}</div>
+          </div>
+        `;
+      }).join("");
+
+      root.innerHTML = `
+        <section class="cal-header">
+          <div class="cal-title-group">
+            <h1>${t.crewTitle}</h1>
+            <p>${t.crewSub}</p>
+          </div>
+        </section>
+        <section class="crew-grid">${cardsHtml}</section>
+      `;
+
+      root.querySelectorAll("[data-open-dept]").forEach(btn => {
+        btn.onclick = () => {
+          state.view = "dept";
+          state.activeDeptCode = btn.dataset.openDept;
+          renderSidebar();
+          renderMain();
+        };
+      });
     }
 
     function renderSpecView() {
@@ -2174,22 +2225,8 @@
       `;
     }
 
-
-    function getMemberStageStatus(memberId, stageIdx) {
-      const key = `${memberId}_stage_${stageIdx}`;
-      return savedStatuses[key] || (stageIdx === 0 ? "in_progress" : "pending");
-    }
-
-    function getMemberProgress(memberId) {
-      let done = 0;
-      for (let i = 0; i < 5; i++) {
-        if (getMemberStageStatus(memberId, i) === "done") done++;
-      }
-      return done;
-    }
-
     function getNodeLabel(node) {
-      if (node.type === "gate" && state.lang === "en" && node.labelEn) return node.labelEn;
+      if (state.lang === "en" && node.labelEn) return node.labelEn;
       return node.label;
     }
 
@@ -2197,22 +2234,20 @@
       const t = UI[state.lang];
       const root = document.getElementById("root");
       const selId = state.netSelected;
-      const stageF = state.netStageFilter; // 0 = all, 1..4 = specific milestone
+      const stageF = state.netStageFilter;
 
       const nodeMap = {};
       NET_NODES.forEach(n => { nodeMap[n.id] = n; });
 
-      // Filter edges by stage if active
       const visibleEdges = NET_EDGES.filter(e => stageF === 0 || e.stageIdx === stageF);
 
-      // Build SVG defs for colored arrowheads
       const markerColors = [
         ["01", DEPT_COLORS["01"]],
         ["02", DEPT_COLORS["02"]],
         ["03", DEPT_COLORS["03"]],
         ["04", DEPT_COLORS["04"]],
         ["MS", DEPT_COLORS["MS"]],
-        ["DIM", "rgba(255,255,255,0.22)"]
+        ["DIM", "rgba(255,255,255,0.25)"]
       ];
       const defsHtml = markerColors.map(([k, col]) => `
         <marker id="arr_${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -2220,63 +2255,58 @@
         </marker>
       `).join("");
 
-      // Layer column headers
-      const layerXs = [105, 325, 555, 785, 1015];
+      const layerXs = [130, 425, 725, 995];
       const layersHtml = t.netLayers.map((lbl, idx) => `
         <text x="${layerXs[idx]}" y="22" text-anchor="middle" fill="rgba(255,255,255,0.34)" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">${lbl}</text>
       `).join("");
 
-      // Edges SVG
-      const edgesHtml = visibleEdges.map((e) => {
+      const edgesHtml = visibleEdges.map(e => {
         const a = nodeMap[e.from];
         const b = nodeMap[e.to];
-        const st = getMemberStageStatus(e.from, e.stageIdx);
+        const st = getDeptStageStatus(e.from, e.stageIdx);
         const deptColor = DEPT_COLORS[a.dept] || "#ffffff";
         const isConnected = !selId || e.from === selId || e.to === selId;
 
-        const wA = a.type === "gate" ? 56 : 74;
-        const wB = b.type === "gate" ? 56 : 74;
+        const wA = a.type === "gate" ? 56 : 86;
+        const wB = b.type === "gate" ? 56 : 86;
         let x1, y1, x2, y2, d;
 
         if (a.x < b.x) {
           x1 = a.x + wA; y1 = a.y;
           x2 = b.x - wB - 4; y2 = b.y;
-          const dx = Math.max(44, (x2 - x1) * 0.48);
+          const dx = Math.max(52, (x2 - x1) * 0.48);
           d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
         } else if (a.x > b.x) {
-          // Feedback edge (e.g. pasa -> 0s1): arc smoothly below
-          x1 = a.x - wA; y1 = a.y + 16;
-          x2 = b.x + wB + 4; y2 = b.y + 20;
+          x1 = a.x - wA; y1 = a.y - 16;
+          x2 = b.x + wB + 4; y2 = b.y - 18;
           const midX = (x1 + x2) / 2;
-          const bowY = Math.max(y1, y2) + 54;
+          const bowY = Math.min(y1, y2) - 52;
           d = `M ${x1} ${y1} Q ${midX} ${bowY}, ${x2} ${y2}`;
         } else {
-          // Same column vertical handoff (e.g. feo <-> toad)
           const goingDown = a.y < b.y;
-          const offsetX = goingDown ? -22 : 22;
-          x1 = a.x + offsetX; y1 = goingDown ? a.y + 30 : a.y - 30;
-          x2 = b.x + offsetX; y2 = goingDown ? b.y - 34 : b.y + 34;
-          const bowX = x1 + (goingDown ? -38 : 38);
+          const offsetX = goingDown ? -24 : 24;
+          x1 = a.x + offsetX; y1 = goingDown ? a.y + 32 : a.y - 32;
+          x2 = b.x + offsetX; y2 = goingDown ? b.y - 36 : b.y + 36;
+          const bowX = x1 + (goingDown ? -42 : 42);
           const midY = (y1 + y2) / 2;
           d = `M ${x1} ${y1} Q ${bowX} ${midY}, ${x2} ${y2}`;
         }
 
-        const strokeColor = isConnected ? (st === "pending" && !selId ? "rgba(255,255,255,0.22)" : deptColor) : "rgba(255,255,255,0.07)";
-        const markerKey = isConnected ? (st === "pending" && !selId ? "DIM" : a.dept) : "DIM";
-        const strokeWidth = isConnected ? (selId ? 2.2 : (st === "done" ? 2.0 : st === "in_progress" ? 1.8 : 1.1)) : 1;
+        const strokeColor = isConnected ? deptColor : "rgba(255,255,255,0.07)";
+        const markerKey = isConnected ? a.dept : "DIM";
+        const strokeWidth = isConnected ? (selId ? 2.3 : (st === "done" ? 2.1 : st === "in_progress" ? 1.8 : 1.25)) : 1;
         const dash = st === "done" ? "" : (st === "in_progress" ? "7 5" : "3 5");
-        const opacity = isConnected ? (st === "pending" && selId ? 0.65 : 0.95) : 0.25;
+        const opacity = isConnected ? (st === "pending" ? (selId ? 0.72 : 0.45) : 0.95) : 0.22;
         const flowCls = (st === "in_progress" && isConnected) ? "flowing" : "";
 
         return `<path class="net-edge ${flowCls}" d="${d}" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="${opacity}" marker-end="url(#arr_${markerKey})" />`;
       }).join("");
 
-      // Nodes SVG
       const nodesHtml = NET_NODES.map(n => {
         const col = DEPT_COLORS[n.dept];
         const isSel = selId === n.id;
         const isNeighbor = !selId || isSel || visibleEdges.some(e => (e.from === selId && e.to === n.id) || (e.to === selId && e.from === n.id));
-        const op = isNeighbor ? 1 : 0.28;
+        const op = isNeighbor ? 1 : 0.26;
 
         if (n.type === "gate") {
           const w = 112, h = 50;
@@ -2290,24 +2320,23 @@
           `;
         }
 
-        const w = 148, h = 60;
+        const w = 172, h = 64;
         const x = n.x - w / 2, y = n.y - h / 2;
-        const doneCount = getMemberProgress(n.id);
-        const progW = Math.round(((w - 20) * doneCount) / 5);
+        const doneCount = getDeptProgress(n.id);
+        const progW = Math.round(((w - 24) * doneCount) / 5);
         return `
           <g class="net-node" data-nid="${n.id}" opacity="${op}">
-            <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" fill="#000000" stroke="${isSel ? col : "rgba(255,255,255,0.38)"}" stroke-width="${isSel ? 2.4 : 1.1}" />
+            <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" fill="#000000" stroke="${isSel ? col : "rgba(255,255,255,0.4)"}" stroke-width="${isSel ? 2.4 : 1.1}" />
             <rect x="${x}" y="${y}" width="4" height="${h}" fill="${col}" />
-            <text x="${x + 14}" y="${y + 22}" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">${n.label}</text>
-            <text x="${x + w - 10}" y="${y + 21}" text-anchor="end" fill="${col}" font-family="ui-monospace, monospace" font-size="10" font-weight="700">${doneCount}/5</text>
-            <text x="${x + 14}" y="${y + 38}" fill="rgba(255,255,255,0.58)" font-family="ui-monospace, monospace" font-size="9.5">${n.sub[state.lang]}</text>
-            <rect x="${x + 14}" y="${y + 47}" width="${w - 24}" height="3" fill="rgba(255,255,255,0.12)" />
-            <rect x="${x + 14}" y="${y + 47}" width="${progW}" height="3" fill="${col}" />
+            <text x="${x + 14}" y="${y + 23}" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">${getNodeLabel(n)}</text>
+            <text x="${x + w - 10}" y="${y + 22}" text-anchor="end" fill="${col}" font-family="ui-monospace, monospace" font-size="10" font-weight="700">${doneCount}/5</text>
+            <text x="${x + 14}" y="${y + 40}" fill="rgba(255,255,255,0.62)" font-family="ui-monospace, monospace" font-size="9.5">${n.sub[state.lang]}</text>
+            <rect x="${x + 14}" y="${y + 50}" width="${w - 24}" height="3" fill="rgba(255,255,255,0.12)" />
+            <rect x="${x + 14}" y="${y + 50}" width="${progW}" height="3" fill="${col}" />
           </g>
         `;
       }).join("");
 
-      // Stage filter bar
       const stageBarHtml = t.netStages.map((lbl, idx) => `
         <button class="filter-chip ${stageF === idx ? "active" : ""}" data-sf="${idx}">${lbl}</button>
       `).join("");
@@ -2331,7 +2360,7 @@
             const peer = nodeMap[dir === "in" ? e.from : e.to];
             const srcNode = nodeMap[e.from];
             const col = DEPT_COLORS[srcNode.dept];
-            const st = getMemberStageStatus(e.from, e.stageIdx);
+            const st = getDeptStageStatus(e.from, e.stageIdx);
             const stLbl = t.statusLabels[st];
             return `
               <li class="dep-item" style="border-left: 2px solid ${col};">
@@ -2345,8 +2374,8 @@
           }).join("") + `</ul>`;
         };
 
-        const isMemberNode = activeNode.type === "member";
-        const doneCnt = isMemberNode ? getMemberProgress(activeNode.id) : null;
+        const isDeptNode = activeNode.type === "dept";
+        const doneCnt = isDeptNode ? getDeptProgress(activeNode.id) : null;
 
         inspectorHtml = `
           <section class="net-inspector">
@@ -2360,12 +2389,12 @@
                 <div class="block-head">${t.netSelHead}</div>
                 <div class="net-sel-title" style="color:${activeCol};">${getNodeLabel(activeNode)}</div>
                 <div class="net-sel-sub">${activeNode.sub[state.lang]}</div>
-                ${isMemberNode ? `
+                ${isDeptNode ? `
                   <div class="net-sel-sub" style="margin-top:10px; color:#fff;">${doneCnt} / 5 ${t.statusLabels.done}</div>
                   <div class="net-prog-bar"><div class="net-prog-fill" style="width:${(doneCnt/5)*100}%; background:${activeCol};"></div></div>
                 ` : ""}
               </div>
-              ${isMemberNode ? `<button class="btn-sm" id="netOpenProfBtn" data-mid="${activeNode.id}">${t.netOpenProfile}</button>` : ""}
+              ${isDeptNode ? `<button class="btn-sm" id="netOpenDeptBtn" data-dcode="${activeNode.id}">${t.netOpenDept}</button>` : ""}
             </div>
 
             <div class="box">
@@ -2396,7 +2425,7 @@
 
         <section class="net-main-grid">
           <div class="net-canvas-box">
-            <svg class="net-svg" viewBox="0 0 1120 470" role="img" aria-label="HuRV Master Plan Map">
+            <svg class="net-svg" viewBox="0 0 1100 460" role="img" aria-label="HuRV Master Plan Map">
               <defs>${defsHtml}</defs>
               ${layersHtml}
               ${edgesHtml}
@@ -2437,18 +2466,13 @@
         };
       }
 
-      const openProfBtn = document.getElementById("netOpenProfBtn");
-      if (openProfBtn) {
-        openProfBtn.onclick = () => {
-          const mid = openProfBtn.dataset.mid;
-          const found = findMember(mid);
-          if (found) {
-            state.view = "member";
-            state.openFolder = found.dept.code;
-            state.activeMemberId = mid;
-            renderSidebar();
-            renderMain();
-          }
+      const openDeptBtn = document.getElementById("netOpenDeptBtn");
+      if (openDeptBtn) {
+        openDeptBtn.onclick = () => {
+          state.view = "dept";
+          state.activeDeptCode = openDeptBtn.dataset.dcode;
+          renderSidebar();
+          renderMain();
         };
       }
     }
@@ -2459,7 +2483,6 @@
       const year = state.calYear;
       const month = state.calMonth;
 
-      // Countdown strip relative to current date (fallback to 2026-12-24 if clock differs)
       const now = new Date();
       const cdHtml = COUNTDOWN_TARGETS.map((item, idx) => {
         const target = new Date(item.date + "T17:00:00+03:00");
@@ -2481,20 +2504,21 @@
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const startOffset = (firstDay.getDay() + 6) % 7;
 
-      const memberTags = ["ALL", "0s1", "Paşa", "Toad", "Feo", "Timo", "Zeros"];
-      const filterHtml = memberTags.map(tag => {
+      const filterTags = ["ALL", "0s1", "Paşa", "Toad", "Zeros", "01", "02", "03", "04"];
+      const filterHtml = filterTags.map(tag => {
         const label = tag === "ALL" ? t.allFilter : `@${tag}`;
         return `<button class="filter-chip ${state.calFilter === tag ? "active" : ""}" data-tag="${tag}">${label}</button>`;
       }).join("");
 
       const dowsHtml = t.dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
 
+      const todayIso = new Date().toISOString().slice(0, 10);
       let cellsHtml = "";
       for (let i = 0; i < startOffset; i++) cellsHtml += `<div class="cal-cell empty"></div>`;
 
       for (let day = 1; day <= daysInMonth; day++) {
         const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const isToday = iso === "2026-12-24";
+        const isToday = iso === todayIso;
         const dayEvents = calendarEvents.filter(ev => {
           if (ev.date !== iso) return false;
           if (state.calFilter === "ALL") return true;
@@ -2513,7 +2537,7 @@
           `;
         }).join("");
 
-        const addMini = isEditor() ? `<button class="cal-add-btn" data-pick="${iso}" title="Tarih seç">+</button>` : "";
+        const addMini = isEditor() ? `<button class="cal-add-btn" data-pick="${iso}" title="Pick date">+</button>` : "";
         cellsHtml += `
           <div class="cal-cell ${isToday ? "today" : ""}">
             <div class="cal-day-top"><span class="cal-num">${day}</span>${addMini}</div>
@@ -2551,9 +2575,11 @@
             <option value="0s1">@0s1</option>
             <option value="Paşa">@Paşa</option>
             <option value="Toad">@Toad</option>
-            <option value="Feo">@Feo</option>
-            <option value="Timo">@Timo</option>
             <option value="Zeros">@Zeros</option>
+            <option value="01">@01</option>
+            <option value="02">@02</option>
+            <option value="03">@03</option>
+            <option value="04">@04</option>
             <option value="Tümü">${state.lang === "tr" ? "@Tümü" : "@All"}</option>
           </select>
           <input type="text" id="evText" placeholder="${t.addTaskPlaceholder}" />
@@ -2630,7 +2656,8 @@
       if (state.view === "home") renderHomeCalendar();
       else if (state.view === "spec") renderSpecView();
       else if (state.view === "network") renderNetworkView();
-      else renderMemberView();
+      else if (state.view === "crew") renderCrewView();
+      else renderDeptView();
     }
 
     document.getElementById("menuToggle").onclick = () => {
@@ -2661,13 +2688,16 @@
       if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
     };
 
+    document.getElementById("navCrewBtn").onclick = () => {
+      state.view = "crew";
+      renderSidebar();
+      renderMain();
+      if (window.innerWidth <= 760) document.body.classList.add("sidebar-closed");
+    };
+
     function renderAuthChrome() {
       const t = UI[state.lang];
-      const lblEmail = document.getElementById("lblEmail");
-      const lblPass = document.getElementById("lblPass");
       const loginSubmit = document.getElementById("loginSubmit");
-      if (lblEmail) lblEmail.textContent = t.lblEmail;
-      if (lblPass) lblPass.textContent = t.lblPass;
       if (loginSubmit) loginSubmit.textContent = t.loginBtn;
       document.getElementById("logoutBtn").textContent = t.logout;
 
