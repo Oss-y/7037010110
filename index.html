@@ -1101,14 +1101,31 @@
     /* Tactical TCG Flip Cards — Option 1 (Black Front <-> Inverted Color Back) */
     .crew-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
       gap: 20px;
       align-items: stretch;
     }
     .tcg-scene {
-      perspective: 1300px;
-      height: 515px;
-      cursor: pointer;
+      height: auto;
+      cursor: default;
+    }
+    .tcg-card.static-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.2s ease;
+    }
+    .tcg-scene:hover .tcg-card.static-card {
+      transform: translateY(-3px);
+    }
+    .tcg-face.static-face {
+      position: relative;
+      inset: auto;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
     .tcg-card {
       position: relative;
@@ -2572,7 +2589,7 @@
         specTitle: "Şartname Özeti // TEKNOFEST 2027 İDA (V1.0)",
         specSub: "Yasaklar, elenme tuzakları, ceza puanları ve tüm kritik şartname limitleri",
         crewTitle: "HuRV // Ekip Üyeleri",
-        crewSub: "Aktif ekip kadrosu, ana roller ve herkesin bağlı olduğu / destek verdiği departmanlar",
+        crewSub: "Aktif ekip kadrosu ve bağlı olunan ana departmanlar",
         logout: "ÇIKIŞ",
         editBadge: "YETKİLİ",
         loginBtn: "GİRİŞ YAP",
@@ -2595,10 +2612,10 @@
         infoHead: "INFO",
         infoIntro: "Kimse diğerinin işinin bitmesini beklemez — herkes kendi bloğunu aynı anda geliştirmeye başlar. Takıldığın veya yardıma ihtiyacın olan her noktada ilgili takım arkadaşından doğrudan destek al.",
         infoBlocks: [
-          ["01", "Blok 1 · Gövde & Mekanik (0s1)", "Ana boyut zarfı, su geçirmez bölme arayüzü ve Rhino CAD / URDF geometrisini dondurur."],
-          ["02", "Blok 2 · Donanım, RF & Otonomi (paşa & Toad)", "Gövde üretilmeden önce tezgâhta sub-GHz RF, çift güç kesici, YKİ, otonomi ve 3-dosya USB log hattını çalışır hale getirir."],
-          ["03", "Blok 3 · Gazebo Simülasyon (0s1, paşa, Toad)", "ROS2 + Gazebo'da Sea State 2 ve RAL şamandıralı Parkur-1/2/3 ortamını kurup 26 Mart simülasyon videosunu üretir."],
-          ["04", "Birleştirme Kapıları (Zeros)", "Tüm blokları 2 hafta erken TYR → KTR → Yetkinlik Videosu → Final kapılarında birleştirir."]
+          ["01", "Blok 1 · Tasarım & Mekanik", "Ana boyut zarfı, hidrodinamik/CFD, su geçirmez bölme arayüzü, mekanik montaj ve gövde üretimini yürütür."],
+          ["02", "Blok 2 · Haberleşme & Enerji", "V/A/W güç bütçesi, batarya/ESC dağıtımı, çift güç kesici ve yasaksız sub-GHz RF + YKİ hattını kurar."],
+          ["03", "Blok 3 · Simülasyon & Otonomi", "ROS2 + Gazebo Sea State 2 parkuru, 26 Mart simülasyon videosu, otonom sürüş ve 3-dosya USB logger hattını geliştirir."],
+          ["04", "Blok 4 · Operasyon & Teslim Kapıları", "Tüm çıktıları 2 hafta erken TYR → KTR → Yetkinlik Videosu → Final kapılarında denetler ve birleştirir."]
         ],
         netPickHint: "DETAY İÇİN HARİTADAN BİR DEPARTMANA VEYA TESLİMAT KAPISINA TIKLA — KİMİ BEKLEDİĞİNİ VE KİME TESLİM ETTİĞİNİ GÖR"
       },
@@ -2671,7 +2688,7 @@
         specTitle: "Spec Summary // TEKNOFEST 2027 USV (V1.0)",
         specSub: "Prohibitions, elimination traps, penalties & hard competition limits",
         crewTitle: "HuRV // Crew Roster",
-        crewSub: "Core team members, primary responsibilities, and department links",
+        crewSub: "Active crew members and primary departments",
         logout: "SIGN OUT",
         editBadge: "EDITOR",
         loginBtn: "SIGN IN",
@@ -2694,10 +2711,10 @@
         infoHead: "INFO",
         infoIntro: "Nobody waits for someone else to finish first — everyone starts building their block in parallel. Whenever you need help or input, reach out directly to your teammates.",
         infoBlocks: [
-          ["01", "Block 1 · Hull & Mechanics (0s1)", "Freezes the main hull envelope, watertight bay interfaces, and Rhino CAD / URDF geometry."],
-          ["02", "Block 2 · Hardware, RF & Autonomy (paşa & Toad)", "Gets sub-GHz RF, dual kill-switch, GCS, autonomy & 3-file USB logging running on the bench before hull fabrication."],
-          ["03", "Block 3 · Gazebo Simulation (0s1, paşa, Toad)", "Builds the ROS2 + Gazebo Sea State 2 & RAL Courses 1–3 world and records the mandatory 26 Mar simulation video."],
-          ["04", "Integration Gates (Zeros)", "Merges all blocks 2 weeks early at the TQR → CDR → Demo Video → Finals gates."]
+          ["01", "Block 1 · Design & Mechanics", "Owns the hull envelope, hydrodynamics/CFD, watertight bay interfaces, mechanical mounts, and fabrication."],
+          ["02", "Block 2 · Comms & Energy", "Builds the V/A/W power budget, battery/ESC distribution, dual kill-switch, and sub-GHz RF + GCS link."],
+          ["03", "Block 3 · Simulation & Autonomy", "Delivers the ROS2 + Gazebo Sea State 2 world, 26 Mar sim video, onboard autonomy, and 3-file USB logger."],
+          ["04", "Block 4 · Operations & Gates", "Audits and merges all outputs 2 weeks early at the TQR → CDR → Demo Video → Finals gates."]
         ],
         netPickHint: "CLICK ANY DEPARTMENT OR GATE NODE ABOVE TO INSPECT WHO THEY WAIT ON & WHO THEY DELIVER TO"
       }
@@ -2909,13 +2926,14 @@
       {
         code: "01",
         logo: LOGO_01,
-        name: { tr: "İDA Tasarım & Mekanik", en: "USV Design & Mechanics" },
+        name: { tr: "Tasarım & Mekanik", en: "Design & Mechanics" },
         sub: {
-          tr: "Gövde Formu, Hidrodinamik, Mekanik, Üretim & Teknik CAD Görselleri",
-          en: "Hull Form, Hydrodynamics, Mechanics, Fabrication & Technical CAD Visuals"
+          tr: "Gövde Formu, Hidrodinamik/CFD, Mekanik Yerleşim, Üretim & Su Geçirmezlik",
+          en: "Hull Form, Hydrodynamics/CFD, Mechanical Layout, Fabrication & Waterproofing"
         },
         crew: [
-          { nick: "0s1", role: { tr: "Lider", en: "Lead" } }
+          { nick: "0s1" },
+          { nick: "paşa" }
         ],
         specs: {
           tr: ["MİN 75×75×30 CM", "< 50 KG", "SEA STATE 2"],
@@ -2923,182 +2941,169 @@
         },
         tasks: {
           tr: [
-            ["HuRV-1 Ana Gövde & CFD", "2027 şartnamesine tam uyan gövde formu, hidrostatik, stabilite, direnç ve OpenFOAM CFD doğrulaması."],
-            ["İtki, Mekanik & Üretim", "Diferansiyel çift itki düzeni, su geçirmez batarya/elektronik bölmesi, çeki noktası ve gövde üretimi."],
-            ["Güvenlik & Teknik CAD", "Fiziksel kırmızı güç kesme anahtarı, pervane nozul/el koruma kafesi, keskin köşesiz form, Rhino 3 görünüş / patlatılmış görseller ve Gazebo için URDF/mesh aktarımı."],
-            ["Zorunlu İşaretleme & Denetim", "İskele, sancak ve kıçta ≥%50 boyutta HuRV + üniversite adları; teknik kontrol itki testi ve 15 dk final jüri sunumu."]
+            ["HuRV-1 Ana Gövde & CFD", "2027 şartnamesine tam uyan gövde formu, hidrostatik/stabilite analizi, Rhino CAD ve OpenFOAM direnç/seakeeping doğrulaması."],
+            ["Mekanik & İtki Entegrasyonu", "Motor/thruster, şaft/pervane, dümen, batarya ve fiziksel acil durdurma (kırmızı kill-switch) mekanik yuvalarının tasarımı."],
+            ["Üretim & Su Geçirmezlik", "DALGA-0 3D baskı tecrübesiyle HuRV-1 gövde üretimi, bölme perdeleri, flanş sızdırmazlığı ve yağmur/Sea State 2 koruması."],
+            ["Organik İlerleme & Arşiv", "0s1 ve paşa koordinasyonunda tamamlanan her tasarım, baskı ve montaj aşamasının Portal Raporlar ve Galeri bölümüne yüklenmesi."]
           ],
           en: [
-            ["HuRV-1 Main Hull & CFD", "2027-compliant hull form, hydrostatics, intact stability, resistance, and OpenFOAM CFD verification."],
-            ["Propulsion & Fabrication", "Differential twin-propulsion layout, watertight battery/electronics bay, towing point, and full hull build."],
-            ["Safety & Technical CAD", "Physical red main-power cut-off, shrouded prop guards, rounded edges, Rhino 3-view / exploded drawings & URDF/mesh export for Gazebo."],
-            ["Markings & Inspection", "Port, starboard & stern HuRV (≥50% hull size) + university markings; tech inspection thrust test & 15-min jury pitch."]
+            ["HuRV-1 Hull & CFD", "2027-compliant hull geometry, hydrostatics/stability, Rhino CAD, and OpenFOAM resistance & seakeeping verification."],
+            ["Mechanical & Propulsion Integration", "Mechanical mounts for thrusters/motors, shaft/propeller, rudder, battery tray, and physical red emergency kill-switch."],
+            ["Fabrication & Waterproofing", "HuRV-1 hull build informed by DALGA-0 prints, watertight bulkheads, flange sealing, and rain/Sea State 2 protection."],
+            ["Organic Progress & Archive", "Upload CAD milestones, print trials, and assembly photos/briefs to Portal Reports & Gallery as 0s1 and paşa iterate."]
           ]
         },
         redlines: {
           tr: [
-            ["Boyut Zarfı", "Gövde en az 75×75×30 cm, mast dâhil en fazla 150×200×200 cm, ağırlık < 50 kg. DALGA (70×25×10,5 cm) yarışmaya giremez, yalnızca erken testbed olur."],
-            ["Sızdırmazlık & Yağmur", "Sea State 2 ve yağmur altında sıfır su alma zorunlu. 31 Mayıs videosunda kapaklar açılıp su girişi olmadığı kanıtlanacak."],
-            ["Mekanik Güvenlik", "İçten yanmalı motor ve keskin gövde köşesi YASAK; pervane nozul/el koruma kafesi ve ≥1 çeki noktası zorunlu."],
-            ["Tasarım Kilidi", "Su altı hidrodinamik form, ağırlık merkezi (LCG/VCG) ve yapısal mukavemet son onayı 01 departmanındadır."]
+            ["Boyut & Ağırlık Limiti", "Minimum 75×75×30 cm, maksimum 150×200×200 cm; tam yüklü ağırlık kesinlikle 50 kg altında olmalı."],
+            ["Sızdırmazlık & Deniz Durumu 2", "Yağmur altında ve Sea State 2 dalgasında elektronik bölme sıfır su almalı; 31 Mayıs videosunda su geçirmezlik kanıtı şart."],
+            ["Fiziksel Acil Durdurma", "Gövde üstünde kolay erişilebilir, kırmızı renkli fiziksel güç kesici buton bulunmalı."]
           ],
           en: [
-            ["Dimension Envelope", "Hull min 75×75×30 cm, max 150×200×200 cm (incl. mast), weight < 50 kg. DALGA (70×25×10.5 cm) is below spec—early testbed only."],
-            ["Waterproofing & Rain", "Zero water ingress in Sea State 2 and rain; hull covers must open on camera in the 31 May demo video."],
-            ["Mechanical Safety", "No internal combustion engines or sharp hull edges; shrouded prop guards and ≥1 towing point are mandatory."],
-            ["Design Authority", "Final sign-off on underwater hull geometry, center of gravity (LCG/VCG), and structural integrity rests with Dept 01."]
+            ["Dimensions & Weight Envelope", "Min 75×75×30 cm, max 150×200×200 cm; fully loaded weight strictly under 50 kg."],
+            ["Waterproofing & Sea State 2", "Zero water ingress in electronics bay under rain and Sea State 2; waterproofing proof required in 31 May video."],
+            ["Physical Emergency Stop", "Easily accessible red physical power cut-off switch mounted externally on the hull."]
           ]
         },
         roadmap: {
           tr: [
-            ["Başvuru", "Aralık Sonu", "10.01", "HuRV-1 gövde tipi ve ana boyut zarfının dondurulması; T3 KYS kaydı."],
-            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: gövde formu, hidrostatik, ağırlık bütçesi, itki ve 3 görünüş."],
-            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin CAD, CFD/stabilite doğrulaması, Gazebo mesh/URDF ve üretim planı."],
-            ["Video", "Mayıs Ortası", "31.05", "Üretilmiş HuRV-1 su testi, ≥%50 işaretleme ve kapak açılışında sıfır su girişi kanıtı."],
-            ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (itki testi), 15 dk jüri sunumu ve 3 parkurda saha yönetimi."]
+            ["DALGA-0 & Ön Boyut", "Aralık–Ocak", "10 Oca", "DALGA-0 baskı/montaj doğrulaması + HuRV-1 gövde tipi ve ana ölçülerin kilitlenmesi."],
+            ["TYR Taslak", "Ocak Ortası", "05 Şub", "Ön tasarım, 3 görünüş, stabilite/ağırlık bütçesi ve mekanik konseptin TYR'ye işlenmesi."],
+            ["KTR & CAD Kilidi", "Şubat–Mart", "26 Mar", "Final Rhino CAD, OpenFOAM CFD sonuçları, URDF ihracı ve üretim planı."],
+            ["Üretim & Su Testi", "Nisan–Mayıs", "31 May", "HuRV-1 gövde üretimi, sızdırmazlık testi ve itki/denge denemeleri."]
           ],
           en: [
-            ["Apply", "Late Dec", "10 Jan", "Freeze HuRV-1 hull type and main dimension envelope; T3 KYS registration."],
-            ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: hull form, hydrostatics, weight budget, propulsion & 3-views."],
-            ["CDR", "Early March", "26 Mar", "Critical Design Report: final CAD, CFD/stability verification, Gazebo mesh/URDF & build plan."],
-            ["Video", "Mid May", "31 May", "Water trials of fabricated HuRV-1, ≥50% markings & on-camera proof of zero water ingress."],
-            ["Finals", "July 2027", "Jul 27", "Technical inspection (thrust test), 15-min jury presentation & field lead."]
+            ["DALGA-0 & Sizing", "Dec–Jan", "10 Jan", "Validate DALGA-0 print/assembly and lock HuRV-1 hull type & principal dimensions."],
+            ["TQR Draft", "Mid Jan", "05 Feb", "Deliver preliminary hull, 3-view drawings, stability/mass budget, and mechanical concept."],
+            ["CDR & CAD Lock", "Feb–Mar", "26 Mar", "Freeze final Rhino CAD, OpenFOAM CFD results, URDF export, and build plan."],
+            ["Build & Water Trials", "Apr–May", "31 May", "Fabricate HuRV-1 hull, verify waterproofing, and run thrust/trim water trials."]
           ]
         },
         defaultNote: {
-          tr: "Öncelik: 10 Ocak başvurusu öncesi HuRV-1 katamaran/monohull en kararını ve su geçirmez kutu ölçülerini kilitle.",
-          en: "Priority: Lock HuRV-1 catamaran vs. monohull beam envelope and watertight bay dimensions before Jan 10."
+          tr: "Güncel odak: DALGA-0 3 parçalı PETG baskısı ve montaj doğrulaması sonrası HuRV-1 gövde boyutlarını kilitlemek.",
+          en: "Current focus: Validate DALGA-0 3-slice PETG print & assembly, then lock HuRV-1 hull dimensions."
         }
       },
       {
         code: "02",
         logo: LOGO_02,
-        name: { tr: "Haberleşme & Otonomi", en: "Comms & Autonomy" },
+        name: { tr: "Haberleşme & Enerji", en: "Comms & Energy" },
         sub: {
-          tr: "Elektronik, Sub-GHz RF, Çift Güç Kesici, Araç Üzeri AI, YKİ & 20 Dk USB Log",
-          en: "Electronics, Sub-GHz RF, Dual Kill-Switch, Onboard AI, GCS & 20-Min USB Logs"
+          tr: "Güç Bütçesi, Batarya & ESC Dağıtımı, Çift Güç Kesici ve Sub-GHz RF Haberleşme",
+          en: "Power Budget, Battery & ESC Distribution, Dual Kill-Switch & Sub-GHz RF Comms"
         },
         crew: [
-          { nick: "paşa", role: { tr: "Elektronik / Saha", en: "HW / Field" } },
-          { nick: "Toad", role: { tr: "Otonomi / AI", en: "AI / Dev" } }
+          { nick: "paşa" },
+          { nick: "0s1" }
         ],
         specs: {
-          tr: ["SUB-GHZ RF", "ARAÇ ÜZERİ AI", "20 DK USB LOG"],
-          en: ["SUB-GHZ RF", "ONBOARD AI", "20-MIN USB LOGS"]
+          tr: ["SUB-GHZ RF", "ÇİFT GÜÇ KESİCİ", "SIFIR GÖRÜNTÜ AKTARIMI"],
+          en: ["SUB-GHZ RF", "DUAL KILL-SWITCH", "ZERO VIDEO STREAM"]
         },
         tasks: {
           tr: [
-            ["Elektronik, Güç & Çift Kill-Switch", "Su geçirmez bölme içi güç dağıtımı, ESC, görev bilgisayarı (yerli T3 Gemstone O1 opsiyonu), GNSS/IMU/kamera kablolaması ve fiziksel + uzaktan tam güç kesici."],
-            ["Sub-GHz Haberleşme & YKİ", "Seçilebilir kanallı telekomut/telemetri hattı, dahili Wi-Fi'ların kapatılması, jüri USB'sinden dd.ddddddd koordinat yükleyici ve kablosuz görev başlatma."],
-            ["Araç Üzeri Görüntü İşleme & Seyir", "RAL 3020 (kırmızı), RAL 1026 (sarı) şamandıralar ve RAL 9005/2004/6037 hedefler için gerçek zamanlı tespit; sabit şamandıra sayısına bağlı kalmayan dinamik costmap ve otomatik parkur geçişi."],
-            ["Saha Operasyonu & 20 Dk USB Teslimi", "Kapalı çadırda YKİ operatörlüğü (paşa) ve araç sudan çıktıktan sonraki 20 dk içinde ≥1 Hz zaman damgalı 3 zorunlu log dosyasını (kamera .mp4, telemetri .mp4, yerel harita) kendi USB'mizle teslim."]
+            ["Güç Bütçesi & Enerji Dağıtımı", "Motor, ESC, bilgisayar ve sensörler için V/A/W güç bütçesi, batarya seçimi, sigorta ve güvenli kablolama (DALGA-0 & HuRV-1)."],
+            ["Çift Donanımsal Güç Kesici", "Hem gövde üstü kırmızı fiziksel buton hem de uzaktan RF kumanda ile motor/aktüatör gücünü donanımsal kesen röle/devre."],
+            ["Yasaksız Sub-GHz RF & Telemetri", "2.4/5 GHz, LTE ve Wi-Fi kullanmadan seçilebilir sub-GHz RF haberleşme hattı ve kapalı çadır YKİ bağlantısı."],
+            ["Organik İlerleme & Arşiv", "Tezgâh devre testleri, güç ölçümleri ve RF menzil denemelerinin fotoğraf/kısa rapor olarak portala yüklenmesi."]
           ],
           en: [
-            ["Electronics & Dual Kill-Switch", "Watertight power bus, ESCs, mission computer (domestic T3 Gemstone O1 option), GNSS/IMU/camera wiring, plus physical & remote true power cut-off."],
-            ["Sub-GHz Comms & GCS", "Selectable-channel telemetry/telecommand link, disabling all internal Wi-Fi, jury USB dd.ddddddd coordinate loader & wireless mission start."],
-            ["Onboard Vision & Autonomy", "Real-time detector for RAL 3020/1026 pear buoys & RAL 9005/2004/6037 targets; dynamic costmap (no hardcoded buoy counts) & automatic course transitions."],
-            ["Field Ops & 20-Min USB Logs", "Blind-tent GCS operation (paşa) & delivering all 3 mandatory ≥1 Hz timestamped logs (camera .mp4, telemetry .mp4, local map) on team USB within 20 min."]
+            ["Power Budget & Distribution", "V/A/W power budget for motors, ESCs, onboard compute & sensors; battery sizing, fusing, and clean wiring (DALGA-0 & HuRV-1)."],
+            ["Dual Hardware Kill-Switch", "Physical red hull switch plus remote RF cut-off that physically cuts motor/actuator power via relay/contactor."],
+            ["Compliant Sub-GHz RF & Telemetry", "Selectable sub-GHz RF link (zero 2.4/5 GHz, LTE, or Wi-Fi) and blind-tent GCS telemetry link."],
+            ["Organic Progress & Archive", "Log benchtop circuit tests, power measurements, and RF range checks to Portal Reports & Gallery."]
           ]
         },
         redlines: {
           tr: [
-            ["Yasaklı RF Bantları (-55 / -150)", "2,4–2,8 GHz, 5,15–5,85 GHz ve 4G/LTE tüm sistemlerde (RC, telemetri, RTK-GPS) YASAK. Başka takım yarışırken RF açmak -150 puan."],
-            ["Sinyal Kesmek Yetmez", "Fiziksel veya uzaktan acil durdurma yalnızca PWM sinyalini değil, motor ve aktüatör enerjisini elektriksel olarak kesmek zorundadır."],
-            ["Görüntü & Komut Yasağı (-50)", "Tüm AI araç üzerinde çalışır; kıyıya canlı görüntü/FPV aktarımı YASAK. İDA harekete geçtikten sonra acil durdurma hariç komut gönderilemez."],
-            ["Çadır, USB & Saha Devri", "Suya indiren ekip ile çadır arası iletişim YASAK; eksik USB dosyası -5 puan. Toad mezuniyeti nedeniyle resmi sahada yer almadığından tüm yazılım/USB akışı önceden paşa'ya devredilir."]
+            ["Yasaklı Frekanslar", "2.4–2.8 GHz, 5.15–5.85 GHz, 4G/LTE ve araç içi dahili Wi-Fi kesinlikle YASAK."],
+            ["Sıfır Görüntü Aktarımı", "Kıyıya/YKİ'ye kamera görüntüsü veya video akışı yasak; sadece düşük bantlı telemetri/komut."],
+            ["Gerçek Güç Kesme", "Acil durdurma sadece yazılımsal komut değil, motor/aktüatör beslemesini fiziksel olarak kesmeli."]
           ],
           en: [
-            ["Prohibited RF (-55 / -150)", "2.4–2.8 GHz, 5.15–5.85 GHz & 4G/LTE BANNED across all systems (RC, telemetry, RTK-GPS). Active RF during another run = -150 pts."],
-            ["True Power Severance", "Physical and remote kill-switches must electrically sever motor & actuator power—cutting PWM signal alone is invalid."],
-            ["Video & Command Ban (-50)", "All AI runs onboard; zero live video/FPV to shore. Once moving, zero GCS/RC commands allowed except emergency cut-off."],
-            ["Tent, USB & Handover", "Zero comms between deployment crew & blind tent; missing USB log = -5 pts. Toad stays behind the scenes—full software/USB ops hand off to paşa before finals."]
+            ["Banned Frequency Bands", "2.4–2.8 GHz, 5.15–5.85 GHz, 4G/LTE, and internal onboard Wi-Fi are strictly BANNED."],
+            ["Zero Video Transfer", "No live camera or video stream to shore/GCS; low-bandwidth telemetry & kill commands only."],
+            ["True Power Cut-Off", "Emergency stop must physically interrupt motor/actuator power, not just send a software stop."]
           ]
         },
         roadmap: {
           tr: [
-            ["Başvuru", "Aralık Sonu", "10.01", "Donanım & ROS2 yazılım mimarisi kilidi; sub-GHz RF ve görev bilgisayarı seçimi."],
-            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: elektronik blok şema, RF planı, çift güç kesici, otonomi akışı ve YKİ."],
-            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu: kesin kablolama/BOM, Gazebo'da çalışan Parkur-1/2/3 algoritmaları ve log hattı."],
-            ["Video", "Mayıs Ortası", "31.05", "4 noktalı otonom görev, canlı YKİ + senkron hız/rota/itki grafikleri ve uzaktan güç kesme testi."],
-            ["Final", "Temmuz 2027", "Tem 27", "Teknik kontrol (RF/kill-switch), kapalı çadır YKİ operatörlüğü ve 20 dk USB veri teslimi."]
+            ["Güç & RF Mimarisi", "Aralık–Ocak", "10 Oca", "DALGA-0 devre doğrulaması + HuRV-1 V/A/W güç bütçesi ve sub-GHz RF modül seçimi."],
+            ["TYR Elektronik", "Ocak Ortası", "05 Şub", "Blok güç diyagramı, çift güç kesici şeması ve frekans uyum planının TYR'ye işlenmesi."],
+            ["Tezgâh Entegrasyonu", "Şubat–Mart", "26 Mar", "KTR için donanım yerleşimi, uzaktan güç kesme testi ve YKİ telemetri doğrulaması."],
+            ["Saha & Video Testi", "Nisan–Mayıs", "31 May", "Su üstünde uzaktan güç kesme kanıtı ve kapalı çadır RF menzil testi."]
           ],
           en: [
-            ["Apply", "Late Dec", "10 Jan", "Lock hardware & ROS2 software architecture; select sub-GHz RF and mission computer."],
-            ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: electronics block diagram, RF plan, dual kill-switch, autonomy & GCS."],
-            ["CDR", "Early March", "26 Mar", "Critical Design Report: final wiring/BOM, Courses 1–3 running in Gazebo & logging pipeline."],
-            ["Video", "Mid May", "31 May", "4-point autonomous mission, live GCS + synced speed/heading/thrust plots & remote cut-off test."],
-            ["Finals", "July 2027", "Jul 27", "Tech inspection (RF/kill-switch), blind-tent GCS operation & 20-min USB log handover."]
+            ["Power & RF Architecture", "Dec–Jan", "10 Jan", "DALGA-0 bench wiring check + HuRV-1 V/A/W power budget & sub-GHz RF selection."],
+            ["TQR Electronics", "Mid Jan", "05 Feb", "Power block diagram, dual kill-switch schematic, and RF compliance plan for TQR."],
+            ["Bench Integration", "Feb–Mar", "26 Mar", "Hardware layout, remote power cut-off verification, and GCS telemetry link for CDR."],
+            ["Field & Video Trial", "Apr–May", "31 May", "On-water remote kill-switch proof and blind-tent RF range test."]
           ]
         },
         defaultNote: {
-          tr: "Öncelik: TYR öncesi seçilebilir kanallı sub-GHz telemetri + çift güç kesici blok şemasını ve ROS2 düğüm mimarisini netleştir.",
-          en: "Priority: Finalize selectable-channel sub-GHz telemetry, dual kill-switch block diagram & ROS2 node architecture before TQR."
+          tr: "Güncel odak: DALGA-0 elektronik tezgâh testi ve HuRV-1 için V/A/W güç bütçesi + sub-GHz RF mimarisini netleştirmek.",
+          en: "Current focus: Complete DALGA-0 bench electronics test and finalize HuRV-1 V/A/W power budget + sub-GHz RF link."
         }
       },
       {
         code: "03",
         logo: LOGO_03,
-        name: { tr: "Simülasyon", en: "Simulation" },
+        name: { tr: "Simülasyon & Otonomi", en: "Simulation & Autonomy" },
         sub: {
-          tr: "ROS2 + Gazebo (VRX) Dijital İkizi, Sea State 2 Ortamı & Zorunlu KTR Videosu",
-          en: "ROS2 + Gazebo (VRX) Digital Twin, Sea State 2 World & Mandatory CDR Video"
+          tr: "ROS2 + Gazebo (VRX), Yerleşik Yapay Zeka, Parkur 1–3 Otonomisi & 3-Dosya USB Logger",
+          en: "ROS2 + Gazebo (VRX), Onboard AI Vision, Courses 1–3 Autonomy & 3-File USB Logger"
         },
         crew: [
-          { nick: "0s1", role: { tr: "Gövde / Gazebo", en: "Hull / Gazebo" } },
-          { nick: "paşa", role: { tr: "Gazebo / ROS2", en: "Gazebo / ROS2" } },
-          { nick: "Toad", role: { tr: "ROS2 Destek", en: "ROS2 Support" } }
+          { nick: "0s1" },
+          { nick: "paşa" }
         ],
         specs: {
-          tr: ["GAZEBO / VRX", "ROS2 KÖPRÜSÜ", "1–2 DK KTR VİDEO"],
-          en: ["GAZEBO / VRX", "ROS2 BRIDGE", "1–2 MIN CDR VIDEO"]
+          tr: ["ROS2 + GAZEBO", "%100 ONBOARD AI", "≥1 HZ 3-DOSYA USB LOG"],
+          en: ["ROS2 + GAZEBO", "100% ONBOARD AI", "≥1 HZ 3-FILE USB LOG"]
         },
         tasks: {
           tr: [
-            ["HuRV-1 URDF/SDF & Fizik", "01'in kilitlediği HuRV-1 CAD geometrisini, kütle/atalet ve diferansiyel çift itki katsayılarını Gazebo/VRX hidrodinamik eklentileriyle (yüzme, sürüklenme, Sea State 2 dalga) modelleme."],
-            ["Parkur-1/2/3 Sanal Dünyası", "RAL 3020 kırmızı ve RAL 1026 sarı armut şamandıralar (Ø30×50 cm) ile Parkur-3 hedeflerinin (Ø640×950 mm; RAL 9005/2004/6037) birebir ölçülü Gazebo dünyasını kurma."],
-            ["ROS2 Sensör Köprüsü", "Sanal kamera, GNSS, IMU ve LiDAR topic'lerini gerçek HuRV-1 üzerindeki ROS2 arayüzüyle birebir aynı formatta yayınlayarak 02'nin otonomi kodunu doğrudan simülasyonda test etme."],
-            ["Zorunlu KTR Simülasyon Videosu", "26 Mart KTR eki için 1–2 dakikalık; Parkur-1 sınır takibi, Parkur-2 engel kaçınma ve Parkur-3 angajmanını kesintisiz gösteren doğrulama videosunun kaydı."]
+            ["Gazebo (VRX) & KTR Videosu", "Ubuntu + ROS2 + Gazebo'da Sea State 2 dalgalı ve RAL 3020/1026 şamandıralı parkur kurulumu; 26 Mart zorunlu 1–2 dk simülasyon videosu."],
+            ["Onboard Görüntü İşleme & Otonomi", "Kıyıdan bağımsız %100 araç üstü işlemle şamandıra/hedef algılama, maliyet haritası (costmap) ve Parkur 1–2–3 otomatik geçişleri."],
+            ["Jüri USB & Otomatik Logger", "Jürinin vereceği koordinat dosyasını okuma ve görev boyunca ≥1 Hz hızda 3 zorunlu zaman damgalı log dosyasını (kamera, harita/rota, telemetri) kaydetme."],
+            ["Organik İlerleme & Arşiv", "Simülasyon ekran kayıtları, algoritma test sonuçları ve otonomi notlarının portala düzenli yüklenmesi."]
           ],
           en: [
-            ["HuRV-1 URDF/SDF & Physics", "Port 01's locked HuRV-1 geometry, inertia, and differential twin-thrust parameters into Gazebo/VRX hydrodynamics plugins (buoyancy, drag, Sea State 2 waves)."],
-            ["Courses 1–3 Virtual World", "Build exact-scale Gazebo worlds with RAL 3020 red & RAL 1026 yellow pear buoys (Ø30×50 cm) and Course-3 targets (Ø640×950 mm; RAL 9005/2004/6037)."],
-            ["ROS2 Sensor Bridge", "Publish simulated camera, GNSS, IMU, and LiDAR topics matching real HuRV-1 ROS2 interfaces so Dept 02's autonomy stack runs identically in sim and at sea."],
-            ["Mandatory CDR Sim Video", "Record the mandatory 1–2 min simulation video appendix for the 26 Mar CDR demonstrating Courses 1, 2, and 3 end-to-end."]
+            ["Gazebo (VRX) & CDR Video", "Ubuntu + ROS2 + Gazebo world with Sea State 2 waves & RAL 3020/1026 buoys; mandatory 1–2 min CDR simulation video by 26 Mar."],
+            ["Onboard Vision & Autonomy", "100% onboard compute for buoy/target detection, local costmap, and autonomous Courses 1–3 transitions."],
+            ["Jury USB & Automated Logger", "Load jury mission coordinates via USB and record all 3 mandatory ≥1 Hz timestamped logs (camera, map/path, telemetry)."],
+            ["Organic Progress & Archive", "Upload simulation clips, algorithm benchmarks, and autonomy notes to Portal Reports & Gallery."]
           ]
         },
         redlines: {
           tr: [
-            ["KTR Video Zorunluluğu", "26 Mart KTR ile 1–2 dk simülasyon videosu zorunludur; süre dışı veya geciken video KTR değerlendirmesini doğrudan riske atar."],
-            ["Birebir Ölçü & RAL Sadakati", "Şamandıralar tam Ø30×50 cm (RAL 3020/1026), hedefler Ø640×950 mm (RAL 9005/2004/6037) olacak; yanlış renk/ölçek görüntü işleme testini yanıltır."],
-            ["Gerçekle Aynı ROS2 Arayüzü", "Simülasyon için ayrı/sahte kod yazılmayacak; gerçek İDA'da çalışacak ROS2 düğümleri ve topic isimleri doğrudan Gazebo'ya bağlanacak."],
-            ["Kapsam Disiplini", "Oyun veya gereksiz görsel efekt yok — öncelik tamamen doğrulanmış hidrodinamik/otonomi testi ve 26 Mart KTR videosudur."]
+            ["Zorunlu KTR Simülasyon Videosu", "26 Mart KTR tesliminde 1–2 dakikalık Gazebo simülasyon videosu zorunlu."],
+            ["%100 Araç Üstü Hesaplama", "Tüm algılama ve karar süreçleri araç içinde çalışmalı; kıyı bilgisayarına görüntü aktarımı yok."],
+            ["20 Dakika USB Teslimi", "Araç sudan çıktıktan sonra 20 dk içinde 3 zorunlu log dosyası teslim edilmeli (eksik dosya -5 puan)."]
           ],
           en: [
-            ["Mandatory CDR Video", "1–2 min simulation video is mandatory with the 26 Mar CDR; out-of-spec duration or delay directly jeopardizes CDR evaluation."],
-            ["Exact Scale & RAL Fidelity", "Buoys must be Ø30×50 cm (RAL 3020/1026) and targets Ø640×950 mm (RAL 9005/2004/6037) so vision tests stay true to the competition."],
-            ["Identical ROS2 Interface", "No throwaway sim-only scripts—the exact ROS2 nodes and topic names destined for HuRV-1 must drive Gazebo directly."],
-            ["Strict Scope Discipline", "No side games or extra visual fluff—100% focus on verified autonomy/hydrodynamics testing and the 26 Mar CDR video."]
+            ["Mandatory CDR Sim Video", "1–2 minute Gazebo simulation video is mandatory with the 26 Mar CDR submission."],
+            ["100% Onboard Compute", "All perception and navigation must run onboard; zero offboard vision processing."],
+            ["20-Minute USB Handover", "All 3 mandatory ≥1 Hz log files must be handed over within 20 min of recovery (missing file = -5 pts)."]
           ]
         },
         roadmap: {
           tr: [
-            ["Başvuru", "Aralık Sonu", "10.01", "Ubuntu + ROS2 + Gazebo (VRX) kurulumunun 0s1 ve paşa bilgisayarlarında ayağa kaldırılması."],
-            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu: Gazebo/VRX simülasyon mimarisi, sensör modelleri ve test planı."],
-            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu + HuRV-1 URDF ile Parkur-1/2/3 çalışan 1–2 dk zorunlu simülasyon videosu."],
-            ["Video", "Mayıs Ortası", "31.05", "Gerçek su testi öncesi 4 noktalı dikdörtgen görevin Gazebo'da son doğrulaması."],
-            ["Final", "Temmuz 2027", "Tem 27", "Final öncesi algoritma parametre ayarları ve yeni parkur senaryoları için hızlı regresyon testi."]
+            ["ROS2/Gazebo Kurulumu", "Ocak", "10 Oca", "0s1 ve paşa bilgisayarlarında Ubuntu + ROS2 + Gazebo (VRX) ortamının ayağa kaldırılması."],
+            ["TYR Otonomi Planı", "Ocak Ortası", "05 Şub", "Sensör mimarisi, yazılım düğüm şeması ve Parkur 1–3 karar akışının TYR'ye işlenmesi."],
+            ["KTR Simülasyon Videosu", "Şubat–Mart", "26 Mar", "HuRV-1 URDF ile Sea State 2 parkurunda 1–2 dk otonom simülasyon videosu kaydı."],
+            ["Canlı Otonomi & Logger", "Nisan–Mayıs", "31 May", "Su üstünde 3 bölmeli Yetkinlik Videosu (≥720p, 2–5 dk) ve ≥1 Hz 3-dosya USB logger doğrulaması."]
           ],
           en: [
-            ["Apply", "Late Dec", "10 Jan", "Stand up Ubuntu + ROS2 + Gazebo (VRX) dev environments on 0s1 and paşa's machines."],
-            ["TQR", "Mid–Late Jan", "05 Feb", "Technical Qualification Report: Gazebo/VRX simulation architecture, sensor plugins & test plan."],
-            ["CDR", "Early March", "26 Mar", "Critical Design Report + mandatory 1–2 min sim video running HuRV-1 URDF across Courses 1–3."],
-            ["Video", "Mid May", "31 May", "Final Gazebo pre-validation of the 4-point rectangle mission before live water trials."],
-            ["Finals", "July 2027", "Jul 27", "Rapid pre-finals regression testing and autonomy parameter tuning against varied buoy layouts."]
+            ["ROS2/Gazebo Setup", "Jan", "10 Jan", "Bring up Ubuntu + ROS2 + Gazebo (VRX) dev environments on 0s1 & paşa's machines."],
+            ["TQR Autonomy Plan", "Mid Jan", "05 Feb", "Document sensor stack, ROS2 node graph, and Courses 1–3 state machine for TQR."],
+            ["CDR Simulation Video", "Feb–Mar", "26 Mar", "Record mandatory 1–2 min autonomous Sea State 2 Gazebo video with HuRV-1 URDF."],
+            ["Live Autonomy & Logger", "Apr–May", "31 May", "Shoot 3-pane Autonomy Demo Video (≥720p, 2–5 min) & verify ≥1 Hz 3-file USB logger."]
           ]
         },
         defaultNote: {
-          tr: "Öncelik: 0s1 ve paşa için ROS2 + Gazebo (VRX) ortamını kurup baz bir İDA örneğini dalgalı suda yüzdür.",
-          en: "Priority: Install ROS2 + Gazebo (VRX) for 0s1 & paşa and get a baseline USV running in Sea State 2 waves."
+          tr: "Güncel odak: ROS2 + Gazebo (VRX) ortamını kurmak ve 26 Mart KTR simülasyon videosu için temel otonomi hattını hazırlamak.",
+          en: "Current focus: Set up ROS2 + Gazebo (VRX) and build the baseline autonomy pipeline for the 26 Mar CDR sim video."
         }
       },
       {
@@ -3106,63 +3111,59 @@
         logo: LOGO_04,
         name: { tr: "Operasyon", en: "Operations" },
         sub: {
-          tr: "T3 KYS, İletişim Sorumluluğu, Rapor & Video Koordinasyonu, Sponsorluk & Lojistik",
-          en: "T3 KYS, Communication Officer, Report & Video Coordination, Sponsorship & Logistics"
+          tr: "Şartname Uyumluluğu, T3 KYS, Raporlama & Teslimat Kalite Kontrolü, Sponsorluk & PR",
+          en: "Rulebook Compliance, T3 KYS, Reporting & Submission QA, Sponsorship & PR"
         },
         crew: [
-          { nick: "Zeros", role: { tr: "Lider", en: "Lead" } }
+          { nick: "Zeros" }
         ],
         specs: {
-          tr: ["T3 KYS & İLETİŞİM", "KTR ≤ 30 SAYFA", "SPONSORLUK"],
-          en: ["T3 KYS & COMMS", "CDR ≤ 30 PAGES", "SPONSORSHIP"]
+          tr: ["T3 KYS (3 ÖĞRENCİ)", "KTR ≤ 30 SAYFA", "SPONSOR & PR"],
+          en: ["T3 KYS (3 STUDENTS)", "CDR ≤ 30 PAGES", "SPONSOR & PR"]
         },
         tasks: {
           tr: [
-            ["T3 KYS & Resmi İletişim", "Yarışma İletişim Sorumlusu olarak T3 KYS kaydı, ıslak imzalı öğrenci belgeleri, İDA E-posta Grubu ve Q&A duyurularının günlük takibi."],
-            ["Rapor & Video Koordinasyonu", "TYR (05.02) ve KTR (26.03) bölümlerini 2 hafta önceden toplayıp birleştirme, 30 sayfa sınırını koruma; 31 Mayıs 3 bölmeli Yetkinlik Videosunu kurgulayıp YouTube Liste Dışı yükleme."],
-            ["Sponsorluk & Bütçe Yönetimi", "Sponsorluk dosyası, malzeme/üretim bütçesi, TYR maddi destek başvurusu ve donanım/komponent tedarik takibi."],
-            ["Takvim, Toplantı & Final Lojistiği", "0s1 ile birlikte portal görev/takvim/aktif not yönetimi, haftalık ekip takibi, final ulaşım/konaklama ve saha ekipmanı (tripod, uzatma kablosu, yedek USB) planlaması."]
+            ["T3 KYS & Şartname Takibi", "10 Ocak resmi başvuru, 3 aktif yükseköğretim öğrencisi (0s1, paşa, Zeros) belge kontrolü ve V1.0 şartname uyum denetimi."],
+            ["Raporlama & Teslimat QA", "Portal Raporlar ve Galeri'deki teknik çıktıları toplayıp TYR, KTR (≤30 sayfa) ve 31 Mayıs videosunu son tarihten önce paketleyip yüklemek."],
+            ["Sponsorluk & İletişim", "Sponsorluk dosyası, malzeme/atölye/bütçe görüşmeleri, dış yazışmalar ve HuRV web sitesi / sosyal medya görünürlüğü."],
+            ["İlerleme & Takvim Takibi", "Takım içi 2 hafta erken iç teslim kapılarını ve kritik tarihleri güncel tutmak."]
           ],
           en: [
-            ["T3 KYS & Official Comms", "Communication Officer managing T3 KYS registration, wet-signed student certificates, USV Email Group & daily Q&A monitoring."],
-            ["Report & Video Coordination", "Gather TQR (05 Feb) & CDR (26 Mar) sections 2 weeks early, enforce the 30-page CDR cap, and assemble/upload the 31 May 3-pane demo video to YouTube Unlisted."],
-            ["Sponsorship & Budget", "Lead sponsor outreach deck, hardware/build budget, TQR financial support request & component procurement tracking."],
-            ["Schedule, Meetings & Logistics", "Co-manage portal calendar/status/notes with 0s1, run weekly check-ins, and plan finals travel, lodging & field kit (tripod, extension cord, backup USBs)."]
+            ["T3 KYS & Rulebook Compliance", "10 Jan official registration, 3 active higher-ed student verification (0s1, paşa, Zeros), and V1.0 rulebook compliance checks."],
+            ["Reporting & Submission QA", "Compile technical briefs/photos from Portal Reports & Gallery into final TQR, CDR (≤30p), and 31 May video packages."],
+            ["Sponsorship & Outreach", "Sponsorship deck, hardware/workshop outreach, external communications, and HuRV website / social visibility."],
+            ["Schedule & Progress Tracking", "Maintain internal 2-week-early delivery gates and official competition deadlines."]
           ]
         },
         redlines: {
           tr: [
-            ["KTR Kesin 30 Sayfa Sınırı", "Kapak, içindekiler ve kaynakça dâhil 30 sayfayı 1 sayfa bile aşan KTR değerlendirilmez; yükleme öncesi PDF sayfa sayısı kesin kontrol edilecek."],
-            ["YouTube Link & Elenme Riski", "31 Mayıs Yetkinlik Videosu yalnızca YouTube (Liste Dışı), 2–5 dk, ≥720p, kesintisiz tek çekim olacak; bozuk link veya başka platform doğrudan elenme sebebidir."],
-            ["3 Öğrenci Alt Sınırı & 26 Mart Kilidi", "T3 KYS'de en az 3 aktif öğrenci zorunlu (şu an 0s1, paşa, Zeros = tam sınırda; Toad resmi listede yok). Üye ekleme/çıkarma son gün 26.03.2027."],
-            ["Resmi Duyuru & 17:00 Sınırı", "İDA E-posta Grubu/Q&A güncellemelerini kaçırmak takım sorumluluğundadır; tüm teslimler 17:00 (GMT+3) öncesi son ana bırakılmadan yüklenir."]
+            ["Minimum Kadro Sınırı", "T3 KYS'de en az 3 aktif öğrenci zorunlu (0s1, paşa, Zeros = tam sınırda). Kadro/kaptan değişikliği son gün 26.03.2027."],
+            ["KTR Sayfa & Format Limiti", "KTR kesinlikle 30 sayfayı geçmemeli; 17:00 sonrası T3 KYS yükleme kabul etmez."],
+            ["Yetkinlik Videosu Kuralları", "31 Mayıs 17:00'ye kadar YouTube Liste Dışı (Unlisted), 2–5 dk, ≥720p ve 3 bölmeli ekran zorunlu."]
           ],
           en: [
-            ["CDR Hard 30-Page Cap", "Exceeding 30 pages (incl. cover, ToC & refs) by even 1 page disqualifies the CDR from evaluation—verify final PDF page count before upload."],
-            ["YouTube Link Elimination", "31 May Demo Video must be YouTube Unlisted only, 2–5 min, ≥720p, uninterrupted single take; broken link or other host = instant elimination."],
-            ["3-Student Floor & 26 Mar Lock", "Minimum 3 active students required on T3 KYS (currently 0s1, paşa, Zeros = exact floor; Toad stays off roster). Roster/captain lock: 26.03.2027."],
-            ["Official Q&A & 17:00 Cutoff", "Missing USV Email Group / Q&A updates is the team's liability; upload all T3 KYS deliverables well ahead of the 17:00 (GMT+3) cutoff."]
+            ["Minimum Roster Floor", "Min 3 active students required on T3 KYS (0s1, paşa, Zeros = exact floor). Roster/captain lock: 26.03.2027."],
+            ["CDR Page & Deadline Cap", "CDR strictly ≤30 pages; T3 KYS hard-locks at 17:00 sharp."],
+            ["Autonomy Video Rules", "YouTube Unlisted, 2–5 min, ≥720p, 3-pane split screen due 31 May 17:00."]
           ]
         },
         roadmap: {
           tr: [
-            ["Başvuru", "Aralık Sonu", "10.01", "Aktif öğrencilerin ıslak imzalı belgeleri, İletişim Sorumlusu ataması ve T3 KYS takım kaydı."],
-            ["TYR", "Ocak 3. Hafta", "05.02", "Teknik Yeterlilik Raporu tüm bölümlerinin derlenmesi, format kontrolü, maddi destek ve T3 KYS yüklemesi."],
-            ["KTR", "Mart Başı", "26.03", "Kritik Tasarım Raporu (≤30 sayfa kilidi) + Gazebo 1–2 dk simülasyon videosu kontrolü, T3 KYS teslimi ve kadro kilidi."],
-            ["Video", "Mayıs Ortası", "31.05", "3 bölmeli Yetkinlik Videosu (YKİ + senkron grafik + dış çekim) kurgusu, YouTube Liste Dışı yüklemesi ve link testi."],
-            ["Final", "Temmuz 2027", "Tem 27", "Finalist evrakları, ulaşım/konaklama, saha kiti (yedek USB, tripod, kablo) ve 3 dk teknik kontrol intikal takibi."]
+            ["Resmi Başvuru", "Aralık–Ocak", "10 Oca", "T3 KYS takım kaydı ve 3 aktif öğrenci belgesinin tamamlanması."],
+            ["TYR & Maddi Destek", "Ocak–Şubat", "05 Şub", "TYR son format kontrolü, PDF yüklemesi ve maddi destek başvurusu."],
+            ["KTR & Kadro Kilidi", "Mart", "26 Mar", "≤30 sayfa KTR + simülasyon videosu yüklemesi ve resmi kadro kilidi."],
+            ["Video & Final Lojistiği", "Mayıs–Temmuz", "31 May", "Yetkinlik Videosu teslimi, sponsorluk çıktıları ve Temmuz 2027 final organizasyonu."]
           ],
           en: [
-            ["Apply", "Late Dec", "10 Jan", "Collect wet-signed student certificates, assign Communication Officer & complete T3 KYS registration."],
-            ["TQR", "Mid–Late Jan", "05 Feb", "Compile all Technical Qualification Report sections, format-check, submit financial support & upload to T3 KYS."],
-            ["CDR", "Early March", "26 Mar", "Enforce ≤30-page CDR cap, verify Gazebo 1–2 min sim video, submit on T3 KYS & lock final team roster."],
-            ["Video", "Mid May", "31 May", "Edit 3-pane Autonomy Demo Video (GCS + synced plots + external shot), upload YouTube Unlisted & verify link."],
-            ["Finals", "July 2027", "Jul 27", "Finalist paperwork, travel/lodging, field kit (spare USBs, tripod, power) & 3-min tech inspection arrival tracking."]
+            ["Official Registration", "Dec–Jan", "10 Jan", "Complete T3 KYS team registration and 3 active student certificates."],
+            ["TQR & Grant Request", "Jan–Feb", "05 Feb", "Final TQR formatting QA, PDF upload, and financial support submission."],
+            ["CDR & Roster Lock", "Mar", "26 Mar", "Upload ≤30p CDR + simulation video and lock official roster."],
+            ["Video & Finals Logistics", "May–Jul", "31 May", "Submit Autonomy Demo Video, sponsor deliverables, and July 2027 finals logistics."]
           ]
         },
         defaultNote: {
-          tr: "Öncelik: 10 Ocak başvurusu için 3 aktif öğrenci belgesini topla, T3 KYS kaydını aç ve Mart öncesi +1 yedek öğrenci arayışını takip et.",
-          en: "Priority: Collect all 3 wet-signed student certificates for Jan 10 T3 KYS registration and track recruiting +1 backup student before Mar 26."
+          tr: "Güncel odak: 10 Ocak T3 KYS resmi başvurusu için 3 öğrenci belgesini tamamlamak ve TYR rapor iskeletini açmak.",
+          en: "Current focus: Complete 3 student certificates for 10 Jan T3 KYS registration and open the TQR report skeleton."
         }
       }
     ];
@@ -3174,71 +3175,15 @@
         nick: "0s1",
         primaryDept: "01",
         logo: LOGO_01_TINT,
-        classTag: { tr: "KAPTAN", en: "CAPTAIN" },
-        shortSub: { tr: "01 İDA Tasarım · 03 Simülasyon", en: "01 USV Design · 03 Simulation" },
-        status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
-        stats: [
-          { key: "hull_cad", tr: "HULL & CAD",   en: "HULL & CAD",     val: 4 },
-          { key: "cfd",      tr: "CFD / ANALİZ", en: "CFD / ANALYSIS", val: 4 },
-          { key: "hardware", tr: "SİSTEM & GÜÇ", en: "POWER & SYS",    val: 3 },
-          { key: "sim",      tr: "SİMÜLASYON",   en: "SIMULATION",     val: 2 }
-        ],
-        focus: {
-          tr: "Gövdeyle ilgili her şey (tasarım, Rhino modelleme, CFD/hidrodinamik analiz, üretim), 02 güç bütçesine göre ana donanım & batarya seçimi ve simülasyonda model yükleme + Sea State 2 deniz koşullarını kurma.",
-          en: "End-to-end hull work (design, Rhino CAD, CFD/hydrodynamics, fabrication), main hardware & battery selection from 02 power budget, plus simulation model import & Sea State 2 sea-state setup."
-        },
-        depts: [
-          { code: "01", label: { tr: "01 · İDA Tasarım (Lider)", en: "01 · USV Design (Lead)" } },
-          { code: "03", label: { tr: "03 · Simülasyon", en: "03 · Simulation" } }
-        ]
+        deptLabel: { tr: "01 // Tasarım & Mekanik", en: "01 // Design & Mechanics" }
       },
       {
         id: "pasa",
-        serial: "HuRV-02A",
+        serial: "HuRV-02",
         nick: "paşa",
         primaryDept: "02",
         logo: LOGO_02_TINT,
-        classTag: { tr: "ELEKTRONİK", en: "ELECTRONICS" },
-        shortSub: { tr: "02 Haberleşme & Otonomi · 03 Simülasyon", en: "02 Comms & Autonomy · 03 Simulation" },
-        status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
-        stats: [
-          { key: "elec", tr: "ELEKTRONİK",   en: "ELECTRONICS", val: 4 },
-          { key: "rf",   tr: "RF / KUMANDA", en: "RF / RADIO",  val: 3 },
-          { key: "sim",  tr: "SİMÜLASYON",   en: "SIMULATION",  val: 2 },
-          { key: "saha", tr: "SAHA",         en: "FIELD",       val: 4 }
-        ],
-        focus: {
-          tr: "DALGA-0 ve HuRV-1 elektronik kablolama, devreler, güç dağıtımı, 01 için güç bütçesi (V/A/W), sub-GHz RF kumanda & çift güç kesici, 02 içi Toad koordinasyonu, ortak simülasyon kurulumu ve saha/kör çadır operasyonu.",
-          en: "DALGA-0 & HuRV-1 wiring, circuits, power distribution, power budget (V/A/W) for 01, sub-GHz RF radio & dual kill-switch, in-dept coordination with Toad, co-simulation setup & blind-tent field operations."
-        },
-        depts: [
-          { code: "02", label: { tr: "02 · Haberleşme & Otonomi", en: "02 · Comms & Autonomy" } },
-          { code: "03", label: { tr: "03 · Simülasyon", en: "03 · Simulation" } }
-        ]
-      },
-      {
-        id: "toad",
-        serial: "HuRV-02B",
-        nick: "Toad",
-        primaryDept: "02",
-        logo: LOGO_02_TINT,
-        classTag: { tr: "OTONOMİ", en: "AUTONOMY" },
-        shortSub: { tr: "02 Haberleşme & Otonomi · 03 Simülasyon", en: "02 Comms & Autonomy · 03 Simulation" },
-        status: { tr: "ARKA PLAN", en: "BEHIND SCENES", muted: true },
-        stats: [
-          { key: "vision",   tr: "AI / VISION",  en: "AI / VISION",  val: 4 },
-          { key: "autonomy", tr: "OTONOMİ",      en: "AUTONOMY",     val: 3 },
-          { key: "sim",      tr: "SİMÜLASYON",   en: "SIMULATION",   val: 3 },
-          { key: "gcs_log",  tr: "GCS & LOGGER", en: "GCS & LOGGER", val: 3 }
-        ],
-        focus: {
-          tr: "AI model eğitimi ve RAL şamandıra/hedef tespiti, otonom karar/rota & engel haritası (Parkur 1–3 otomatik geçiş), simülasyonda AI entegrasyonu, jüri USB koordinat yükleyici, 3-dosya otomatik kayıtçı ve kör çadır GCS arayüzü.",
-          en: "AI training & RAL buoy/target detection, autonomous navigation/costmap (Courses 1–3 auto-transitions), AI integration in simulation, jury USB coordinate loader, 3-file automated logger & blind-tent GCS UI."
-        },
-        depts: [
-          { code: "02", label: { tr: "02 · Haberleşme & Otonomi", en: "02 · Comms & Autonomy" } },
-          { code: "03", label: { tr: "03 · Simülasyon", en: "03 · Simulation" } }
-        ]
+        deptLabel: { tr: "02 // Haberleşme & Enerji", en: "02 // Comms & Energy" }
       },
       {
         id: "zeros",
@@ -3246,51 +3191,37 @@
         nick: "Zeros",
         primaryDept: "04",
         logo: LOGO_04_TINT,
-        classTag: { tr: "OPERASYON", en: "OPERATIONS" },
-        shortSub: { tr: "04 Operasyon", en: "04 Operations" },
-        status: { tr: "T3 KYS AKTİF", en: "T3 KYS ACTIVE", muted: false },
-        stats: [
-          { key: "spec",    tr: "ŞARTNAME",      en: "SPEC & RULES",   val: 4 },
-          { key: "reports", tr: "RAPORLAMA",     en: "REPORTING",      val: 4 },
-          { key: "sponsor", tr: "SPONSOR & PR",  en: "SPONSOR & PR",   val: 4 },
-          { key: "ops",     tr: "TAKİP & OPS",   en: "TRACKING & OPS", val: 4 }
-        ],
-        focus: {
-          tr: "İletişim sorumlusu, takım ilerleme takibi, yarışma şartnamesine tam hâkimiyet ve kural bazlı yönlendirme, raporlamaya destek + final raporun son kontrolü/yüklemesi, sponsorluk görüşmeleri ve marketing.",
-          en: "Communication officer, team progress tracking, full competition rulebook mastery & compliance guidance, reporting support + final report QA/upload, sponsorship outreach & marketing."
-        },
-        depts: [
-          { code: "04", label: { tr: "04 · Operasyon (Lider)", en: "04 · Operations (Lead)" } }
-        ]
+        deptLabel: { tr: "04 // Operasyon", en: "04 // Operations" }
       }
     ];
 
     const NET_NODES = [
-      { id: "01",     type: "dept", dept: "01", label: "01 // GÖVDE",    labelEn: "01 // HULL",     sub: { tr: "0s1", en: "0s1" },                    x: 130, y: 235 },
-      { id: "02",     type: "dept", dept: "02", label: "02 // OTONOMİ",  labelEn: "02 // AUTONOMY", sub: { tr: "paşa · Toad", en: "paşa · Toad" },    x: 425, y: 125 },
-      { id: "03",     type: "dept", dept: "03", label: "03 // GAZEBO",   labelEn: "03 // GAZEBO",   sub: { tr: "0s1 · paşa · Toad", en: "0s1 · paşa · Toad" }, x: 425, y: 345 },
-      { id: "04",     type: "dept", dept: "04", label: "04 // OPERASYON",labelEn: "04 // OPS",      sub: { tr: "Zeros", en: "Zeros" },                x: 725, y: 235 },
-      { id: "ms_tyr", type: "gate", dept: "MS", label: "TYR",            labelEn: "TQR",            sub: { tr: "05 Şub", en: "05 Feb" },              x: 995, y: 75,  stageIdx: 1 },
-      { id: "ms_ktr", type: "gate", dept: "MS", label: "KTR",            labelEn: "CDR",            sub: { tr: "26 Mar", en: "26 Mar" },              x: 995, y: 185, stageIdx: 2 },
-      { id: "ms_vid", type: "gate", dept: "MS", label: "VİDEO",          labelEn: "VIDEO",          sub: { tr: "31 May", en: "31 May" },              x: 995, y: 295, stageIdx: 3 },
-      { id: "ms_fin", type: "gate", dept: "MS", label: "FİNAL",          labelEn: "FINAL",          sub: { tr: "Tem 27", en: "Jul 27" },              x: 995, y: 405, stageIdx: 4 }
+      { id: "01",     type: "dept", dept: "01", label: "01 // TASARIM & MEK.",   labelEn: "01 // DESIGN & MECH",  sub: { tr: "Gövde · CAD · Üretim", en: "Hull · CAD · Fab" },          x: 130, y: 235 },
+      { id: "02",     type: "dept", dept: "02", label: "02 // HABERLEŞME & EN.", labelEn: "02 // COMMS & ENERGY", sub: { tr: "Güç · RF · Kill-Switch", en: "Power · RF · Kill-Switch" }, x: 425, y: 125 },
+      { id: "03",     type: "dept", dept: "03", label: "03 // SİM. & OTONOMİ",   labelEn: "03 // SIM & AUTONOMY", sub: { tr: "Gazebo · AI · Logger", en: "Gazebo · AI · Logger" },       x: 425, y: 345 },
+      { id: "04",     type: "dept", dept: "04", label: "04 // OPERASYON",        labelEn: "04 // OPERATIONS",     sub: { tr: "Şartname · Rapor · PR", en: "Rules · Reports · PR" },      x: 725, y: 235 },
+      { id: "ms_tyr", type: "gate", dept: "MS", label: "TYR",                    labelEn: "TQR",                  sub: { tr: "05 Şub", en: "05 Feb" },                                  x: 995, y: 75,  stageIdx: 1 },
+      { id: "ms_ktr", type: "gate", dept: "MS", label: "KTR",                    labelEn: "CDR",                  sub: { tr: "26 Mar", en: "26 Mar" },                                  x: 995, y: 185, stageIdx: 2 },
+      { id: "ms_vid", type: "gate", dept: "MS", label: "VİDEO",                  labelEn: "VIDEO",                sub: { tr: "31 May", en: "31 May" },                                  x: 995, y: 295, stageIdx: 3 },
+      { id: "ms_fin", type: "gate", dept: "MS", label: "FİNAL",                  labelEn: "FINAL",                sub: { tr: "Tem 27", en: "Jul 27" },                                  x: 995, y: 405, stageIdx: 4 }
     ];
 
     const NET_EDGES = [
-      { from: "01", to: "02",     stageIdx: 1, tr: "Su geçirmez bölme ölçüleri, seçilen ana donanım/batarya & kill-switch montaj yeri", en: "Watertight bay dimensions, selected main hardware/battery & kill-switch mount" },
-      { from: "02", to: "01",     stageIdx: 1, tr: "Toplam güç bütçesi (V/A/W) + elektronik ağırlık/hacim (batarya ve donanım seçimi için)", en: "Total power budget (V/A/W) + electronics weight/volume (for battery & hardware selection)" },
-      { from: "01", to: "03",     stageIdx: 2, tr: "HuRV-1 Rhino CAD mesh, URDF/atalet & Sea State 2 deniz/parkur ortamı", en: "HuRV-1 Rhino CAD mesh, URDF/inertia & Sea State 2 sea/course environment" },
-      { from: "03", to: "02",     stageIdx: 2, tr: "Sea State 2 & RAL şamandıralı simülasyon sensör/kamera akışı", en: "Sea State 2 & RAL buoy simulation sensor/camera streams" },
-      { from: "02", to: "03",     stageIdx: 2, tr: "paşa kontrol köprüsü + Toad AI/otonomi düğümleri (Parkur 1–3 testi)", en: "paşa control bridge + Toad AI/autonomy nodes (Courses 1–3 testing)" },
-      { from: "01", to: "04",     stageIdx: 1, tr: "TYR/KTR gövde, stabilite, CFD, donanım seçimi ve 3 görünüş bölümleri", en: "TQR/CDR hull, stability, CFD, hardware selection & 3-view sections" },
-      { from: "02", to: "04",     stageIdx: 1, tr: "TYR/KTR elektronik, RF planı, çift güç kesici, AI/otonomi & GCS bölümleri", en: "TQR/CDR electronics, RF plan, dual kill-switch, AI/autonomy & GCS sections" },
-      { from: "03", to: "04",     stageIdx: 2, tr: "1–2 dk zorunlu KTR simülasyon videosu", en: "Mandatory 1–2 min CDR simulation video" },
+      { from: "01", to: "02",     stageIdx: 1, tr: "Su geçirmez bölme ölçüleri, batarya yuvası & fiziksel kill-switch montaj yeri", en: "Watertight bay dimensions, battery tray & physical kill-switch mount" },
+      { from: "02", to: "01",     stageIdx: 1, tr: "Toplam güç bütçesi (V/A/W) + batarya/elektronik ağırlık & hacim zarfı", en: "Total power budget (V/A/W) + battery/electronics weight & volume envelope" },
+      { from: "01", to: "03",     stageIdx: 2, tr: "HuRV-1 Rhino CAD mesh, URDF/atalet & hidrodinamik parametreler", en: "HuRV-1 Rhino CAD mesh, URDF/inertia & hydrodynamic parameters" },
+      { from: "03", to: "02",     stageIdx: 2, tr: "Onboard bilgisayar güç tüketimi, telemetri paketi & YKİ komut arayüzü", en: "Onboard compute power draw, telemetry schema & GCS command interface" },
+      { from: "02", to: "03",     stageIdx: 2, tr: "Sub-GHz RF kontrol köprüsü, ESC sürüş arayüzü & acil durdurma sinyali", en: "Sub-GHz RF control bridge, ESC drive interface & kill-switch interlock" },
+      { from: "01", to: "04",     stageIdx: 1, tr: "TYR/KTR gövde, stabilite, CFD, üretim ve 3 görünüş teknik bölümleri", en: "TQR/CDR hull, stability, CFD, fabrication & 3-view technical sections" },
+      { from: "02", to: "04",     stageIdx: 1, tr: "TYR/KTR güç bütçesi, RF frekans uyumu & çift güç kesici bölümleri", en: "TQR/CDR power budget, RF compliance & dual kill-switch sections" },
+      { from: "03", to: "04",     stageIdx: 2, tr: "Otonomi mimarisi & 1–2 dk zorunlu KTR simülasyon videosu", en: "Autonomy architecture & mandatory 1–2 min CDR simulation video" },
       { from: "04", to: "ms_tyr", stageIdx: 1, tr: "TYR son kontrolü, T3 KYS yüklemesi & maddi destek başvurusu (05.02)", en: "TQR final QA, T3 KYS upload & financial support request (05 Feb)" },
       { from: "04", to: "ms_ktr", stageIdx: 2, tr: "KTR (≤30 sayfa) son kontrol + simülasyon videosu & kadro kilidi (26.03)", en: "CDR (≤30p) final QA + simulation video & roster lock (26 Mar)" },
-      { from: "02", to: "ms_vid", stageIdx: 3, tr: "Canlı YKİ/logger, otonom sürüş ve uzaktan güç kesme su testi", en: "Live GCS/logger, autonomous run & remote power cut-off water trial" },
+      { from: "03", to: "ms_vid", stageIdx: 3, tr: "Canlı otonom sürüş, 3-dosya logger ve su üstü yetkinlik testi", en: "Live autonomous run, 3-file logger & on-water autonomy trial" },
+      { from: "02", to: "ms_vid", stageIdx: 3, tr: "Su üstünde uzaktan RF güç kesme & kapalı çadır YKİ doğrulaması", en: "On-water remote RF power cut-off & blind-tent GCS verification" },
       { from: "04", to: "ms_vid", stageIdx: 3, tr: "3 bölmeli YouTube Liste Dışı Yetkinlik Videosu son kontrol & teslimi (31.05)", en: "3-pane YouTube Unlisted Autonomy Demo Video QA & submission (31 May)" },
-      { from: "01", to: "ms_fin", stageIdx: 4, tr: "Teknik kontrol itki testi, gövde işaretleme & 15 dk sunum", en: "Tech inspection thrust test, hull markings & 15-min pitch" },
-      { from: "02", to: "ms_fin", stageIdx: 4, tr: "Kapalı çadır YKİ operasyonu (paşa) & 20 dk 3-dosya USB teslimi (Toad logger)", en: "Blind-tent GCS operation (paşa) & 20-min 3-file USB handover (Toad logger)" },
+      { from: "01", to: "ms_fin", stageIdx: 4, tr: "Teknik kontrol itki testi, sızdırmazlık, gövde işaretleme & 15 dk sunum", en: "Tech inspection thrust test, waterproofing, hull markings & 15-min pitch" },
+      { from: "03", to: "ms_fin", stageIdx: 4, tr: "Parkur 1–3 otonom görev icrası & 20 dk içinde 3-dosya USB teslimi", en: "Courses 1–3 autonomous execution & 20-min 3-file USB handover" },
       { from: "04", to: "ms_fin", stageIdx: 4, tr: "Final lojistiği, şartname/sponsorluk yönetimi & saha organizasyonu", en: "Finals logistics, rulebook/sponsorship management & field organization" }
     ];
 
@@ -3505,7 +3436,7 @@
       const root = document.getElementById("root");
 
       const specsHtml = dept.specs[state.lang].map(s => `<span class="spec-pill">${s}</span>`).join("");
-      const crewPillsHtml = dept.crew.map(c => `<button class="crew-mini-pill" data-go-crew="1">${c.nick} · ${c.role[state.lang]}</button>`).join("");
+      const crewPillsHtml = dept.crew.map(c => `<button class="crew-mini-pill" data-go-crew="1">${c.nick}</button>`).join("");
       const tasksHtml = dept.tasks[state.lang].map(([k, v]) => `<li><span class="mark">—</span><span><strong>${k}:</strong> ${v}</span></li>`).join("");
       const redlinesHtml = dept.redlines[state.lang].map(([k, v]) => `<li><span class="mark">!</span><span><strong>${k}:</strong> ${v}</span></li>`).join("");
 
@@ -3601,80 +3532,29 @@
     function renderCrewView() {
       const t = UI[state.lang];
       const root = document.getElementById("root");
-      const flipCue = state.lang === "tr" ? "ÇEVİR ↻" : "FLIP ↻";
-      const backCue = state.lang === "tr" ? "ÖN YÜZ ↺" : "FRONT ↺";
-      const scopeLbl = state.lang === "tr" ? "GÖREV & ODAK" : "MISSION FOCUS";
-      const deptLbl = state.lang === "tr" ? "BAĞLI DEPARTMANLAR" : "ASSIGNED DEPARTMENTS";
-      const editHint = state.lang === "tr" ? "BARLARI GÜNCELLEMEK İÇİN DİLİMİ TIKLA (SADECE 0s1)" : "CLICK ANY BAR SEGMENT TO UPDATE (0s1 ONLY)";
-      const canEditStats = isCaptain();
 
       const cardsHtml = CREW_MEMBERS.map(m => {
         const accent = DEPT_COLORS[m.primaryDept] || "#ffffff";
-        const statsHtml = m.stats.map(s => {
-          const statId = `${m.id}_${s.key}`;
-          const curVal = savedCrewStats[statId] !== undefined ? Number(savedCrewStats[statId]) : s.val;
-          const pips = [1, 2, 3, 4, 5].map(i => `
-            <button type="button" class="tcg-pip ${i <= curVal ? "on" : ""} ${canEditStats ? "editable" : ""}"
-              data-stat-id="${statId}" data-stat-val="${i}" ${canEditStats ? "" : "disabled"}
-              aria-label="${s[state.lang]} ${i}/5"></button>
-          `).join("");
-          return `<div class="tcg-stat-row"><span>${s[state.lang]}</span><span class="tcg-pips">${pips}</span></div>`;
-        }).join("");
-
-        const deptBtns = m.depts.map(d => `
-          <button type="button" class="crew-dept-btn" data-open-dept="${d.code}">
-            <span class="crew-dept-btn-left">
-              <span>${d.label[state.lang]}</span>
-            </span>
-            <span>→</span>
-          </button>
-        `).join("");
-
         return `
           <div class="tcg-scene" style="--card-accent:${accent};">
-            <div class="tcg-card">
-              <div class="tcg-face tcg-front">
-                <div>
-                  <div class="tcg-top">
-                    <span>${m.serial}</span>
-                    <span>${m.classTag[state.lang]}</span>
-                  </div>
-                  <div class="tcg-art">
-                    <img src="${m.logo}" alt="${m.nick}" />
-                  </div>
-                  <div class="tcg-id">
-                    <div class="tcg-nick">${m.nick}</div>
-                    <div class="tcg-sub">${m.shortSub[state.lang]}</div>
-                  </div>
-                  <div class="tcg-stats">${statsHtml}</div>
-                </div>
-                <div class="tcg-foot" style="justify-content:flex-end;">
-                  <span>${flipCue}</span>
-                </div>
-              </div>
-
-              <div class="tcg-face tcg-back">
+            <div class="tcg-card static-card">
+              <div class="tcg-face tcg-front static-face">
                 <div class="tcg-top">
-                  <span>${m.nick} // ${m.serial}</span>
-                  <span>${backCue}</span>
+                  <span>${m.serial}</span>
+                  <span>DEPT ${m.primaryDept}</span>
                 </div>
-                <div class="tcg-back-body">
-                  <div>
-                    <div class="tcg-back-label">${scopeLbl}</div>
-                    <div class="tcg-back-text">${m.focus[state.lang]}</div>
-                  </div>
-                  <div>
-                    <div class="tcg-back-label">${deptLbl}</div>
-                    <div class="tcg-dept-list">${deptBtns}</div>
-                  </div>
+                <div class="tcg-art">
+                  <img src="${m.logo}" alt="${m.nick}" />
                 </div>
-                <div>
-                  <div class="tcg-barcode"></div>
-                  <div class="tcg-foot">
-                    <span>HuRV // 2027</span>
-                    <span>${m.classTag[state.lang]}</span>
-                  </div>
+                <div class="tcg-id">
+                  <div class="tcg-nick">${m.nick}</div>
                 </div>
+                <button type="button" class="crew-dept-btn" data-open-dept="${m.primaryDept}">
+                  <span class="crew-dept-btn-left">
+                    <span>${m.deptLabel[state.lang]}</span>
+                  </span>
+                  <span>→</span>
+                </button>
               </div>
             </div>
           </div>
@@ -3687,32 +3567,12 @@
             <h1>${t.crewTitle}</h1>
             <p>${t.crewSub}</p>
           </div>
-          ${canEditStats ? `<span class="hint" style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--muted);">${editHint}</span>` : ""}
         </section>
         <section class="crew-grid">${cardsHtml}</section>
       `;
 
-      root.querySelectorAll(".tcg-pip.editable").forEach(pip => {
-        pip.onclick = (e) => {
-          e.stopPropagation();
-          const sid = pip.dataset.statId;
-          const val = Number(pip.dataset.statVal);
-          const prev = savedCrewStats[sid];
-          savedCrewStats[sid] = (prev === 1 && val === 1) ? 0 : val;
-          renderCrewView();
-          persistCrewStats();
-        };
-      });
-
-      root.querySelectorAll(".tcg-scene").forEach(scene => {
-        scene.onclick = () => {
-          scene.querySelector(".tcg-card").classList.toggle("flipped");
-        };
-      });
-
       root.querySelectorAll("[data-open-dept]").forEach(btn => {
-        btn.onclick = (e) => {
-          e.stopPropagation();
+        btn.onclick = () => {
           state.view = "dept";
           state.activeDeptCode = btn.dataset.openDept;
           renderSidebar();
@@ -3723,7 +3583,6 @@
     const UPLOADER_LABELS = {
       "0s1": "0s1",
       "pasa": "paşa",
-      "toad": "Toad",
       "zeros": "Zeros"
     };
 
@@ -4523,7 +4382,6 @@
       "0s1": "#9D7BFF",
       "paşa": "#C6F116",
       "pasa": "#C6F116",
-      "toad": "#C6F116",
       "zeros": "#D27D7B"
     };
 
@@ -4847,7 +4705,6 @@
           <select id="evTag">
             <option value="0s1">0s1</option>
             <option value="paşa">paşa</option>
-            <option value="Toad">Toad</option>
             <option value="Zeros">Zeros</option>
             <option value="01">01</option>
             <option value="02">02</option>
