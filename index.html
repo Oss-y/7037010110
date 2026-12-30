@@ -2560,7 +2560,7 @@
         infoBoxEmpty: "Şu an aktif duyuru yok.",
         infoBoxPlaceholder: "Yeni duyuru yaz...",
         infoBoxAdd: "YAYINLA",
-        infoBoxHint: "0s1 & ZEROS",
+        infoBoxHint: "0s1 & zeros",
         chatTitle: "TAKIM SOHBETİ // CHAT",
         chatHint: "CANLI",
         chatEmpty: "Henüz mesaj yok. İlk mesajı sen yaz.",
@@ -2608,14 +2608,14 @@
         netLegDone: "TAMAMLANDI",
         netLegAct: "DEVAM EDİYOR",
         netLegPend: "BEKLİYOR",
-        netLayers: ["01 · GÖVDE", "02 · DONANIM & SİM", "03 · OPERASYON", "04 · TESLİMAT"],
+        netLayers: ["01 · GÖVDE", "02 · DONANIM & SİM", "03 · OPERASYON & MEDYA", "04 · TESLİMAT"],
         infoHead: "INFO",
         infoIntro: "Kimse diğerinin işinin bitmesini beklemez — herkes kendi bloğunu aynı anda geliştirmeye başlar. Takıldığın veya yardıma ihtiyacın olan her noktada ilgili takım arkadaşından doğrudan destek al.",
         infoBlocks: [
           ["01", "Blok 1 · Tasarım & Mekanik", "Ana boyut zarfı, hidrodinamik/CFD, su geçirmez bölme arayüzü, mekanik montaj ve gövde üretimini yürütür."],
           ["02", "Blok 2 · Haberleşme & Enerji", "V/A/W güç bütçesi, batarya/ESC dağıtımı, çift güç kesici ve yasaksız sub-GHz RF + YKİ hattını kurar."],
           ["03", "Blok 3 · Simülasyon & Otonomi", "ROS2 + Gazebo Sea State 2 parkuru, 26 Mart simülasyon videosu, otonom sürüş ve 3-dosya USB logger hattını geliştirir."],
-          ["04", "Blok 4 · Operasyon & Teslim Kapıları", "Tüm çıktıları 2 hafta erken TYR → KTR → Yetkinlik Videosu → Final kapılarında denetler ve birleştirir."]
+          ["04", "Blok 4 · Operasyon & Medya", "Tüm çıktıları 2 hafta erken TYR → KTR → Yetkinlik Videosu → Final kapılarında denetler ve birleştirir."]
         ],
         netPickHint: "DETAY İÇİN HARİTADAN BİR DEPARTMANA VEYA TESLİMAT KAPISINA TIKLA — KİMİ BEKLEDİĞİNİ VE KİME TESLİM ETTİĞİNİ GÖR"
       },
@@ -2659,7 +2659,7 @@
         infoBoxEmpty: "No announcements right now.",
         infoBoxPlaceholder: "Write a team announcement...",
         infoBoxAdd: "POST",
-        infoBoxHint: "0s1 & ZEROS",
+        infoBoxHint: "0s1 & zeros",
         chatTitle: "TEAM CHAT // LIVE",
         chatHint: "LIVE",
         chatEmpty: "No messages yet. Say hello to the team.",
@@ -2707,14 +2707,14 @@
         netLegDone: "DONE",
         netLegAct: "ACTIVE",
         netLegPend: "PENDING",
-        netLayers: ["01 · HULL", "02 · HW & SIM", "03 · OPS", "04 · GATES"],
+        netLayers: ["01 · HULL", "02 · HW & SIM", "03 · OPS & MEDIA", "04 · GATES"],
         infoHead: "INFO",
         infoIntro: "Nobody waits for someone else to finish first — everyone starts building their block in parallel. Whenever you need help or input, reach out directly to your teammates.",
         infoBlocks: [
           ["01", "Block 1 · Design & Mechanics", "Owns the hull envelope, hydrodynamics/CFD, watertight bay interfaces, mechanical mounts, and fabrication."],
           ["02", "Block 2 · Communication & Energy", "Builds the V/A/W power budget, battery/ESC distribution, dual kill-switch, and sub-GHz RF + GCS link."],
           ["03", "Block 3 · Simulation & Autonomy", "Delivers the ROS2 + Gazebo Sea State 2 world, 26 Mar sim video, onboard autonomy, and 3-file USB logger."],
-          ["04", "Block 4 · Operations & Gates", "Audits and merges all outputs 2 weeks early at the TQR → CDR → Demo Video → Finals gates."]
+          ["04", "Block 4 · Operations & Media", "Audits and merges all outputs 2 weeks early at the TQR → CDR → Demo Video → Finals gates."]
         ],
         netPickHint: "CLICK ANY DEPARTMENT OR GATE NODE ABOVE TO INSPECT WHO THEY WAIT ON & WHO THEY DELIVER TO"
       }
@@ -3109,40 +3109,40 @@
       {
         code: "04",
         logo: LOGO_04,
-        name: { tr: "Operasyon", en: "Operations" },
+        name: { tr: "Operasyon & Medya", en: "Operations & Media" },
         sub: {
-          tr: "Şartname Uyumluluğu, T3 KYS, Raporlama & Teslimat Kalite Kontrolü, Sponsorluk & PR",
-          en: "Rulebook Compliance, T3 KYS, Reporting & Submission QA, Sponsorship & PR"
+          tr: "Şartname Uyumluluğu, T3 KYS, Raporlama & QA, Sponsorluk, Sosyal Medya & Tasarım",
+          en: "Rulebook Compliance, T3 KYS, Reporting & QA, Sponsorship, Social Media & Visual Design"
         },
         crew: [
-          { nick: "Zeros" }
+          { nick: "zeros" }
         ],
         specs: {
-          tr: ["T3 KYS (3 ÖĞRENCİ)", "KTR ≤ 30 SAYFA", "SPONSOR & PR"],
-          en: ["T3 KYS (3 STUDENTS)", "CDR ≤ 30 PAGES", "SPONSOR & PR"]
+          tr: ["T3 KYS (3 ÖĞRENCİ)", "KTR ≤ 30 SAYFA", "MEDYA & TASARIM"],
+          en: ["T3 KYS (3 STUDENTS)", "CDR ≤ 30 PAGES", "MEDIA & DESIGN"]
         },
         tasks: {
           tr: [
-            ["T3 KYS & Şartname Takibi", "10 Ocak resmi başvuru, 3 aktif yükseköğretim öğrencisi (0s1, paşa, Zeros) belge kontrolü ve V1.0 şartname uyum denetimi."],
+            ["T3 KYS & Şartname Takibi", "10 Ocak resmi başvuru, 3 aktif yükseköğretim öğrencisi (0s1, paşa, zeros) belge kontrolü ve V1.0 şartname uyum denetimi."],
             ["Raporlama & Teslimat QA", "Portal Raporlar ve Galeri'deki teknik çıktıları toplayıp TYR, KTR (≤30 sayfa) ve 31 Mayıs videosunu son tarihten önce paketleyip yüklemek."],
-            ["Sponsorluk & İletişim", "Sponsorluk dosyası, malzeme/atölye/bütçe görüşmeleri, dış yazışmalar ve HuRV web sitesi / sosyal medya görünürlüğü."],
+            ["Sponsorluk, Sosyal Medya & Tasarım", "Sponsorluk dosyası, bütçe görüşmeleri, sosyal medya içerik üretimi ve takım tişört/görsel kimlik tasarımları."],
             ["İlerleme & Takvim Takibi", "Takım içi 2 hafta erken iç teslim kapılarını ve kritik tarihleri güncel tutmak."]
           ],
           en: [
-            ["T3 KYS & Rulebook Compliance", "10 Jan official registration, 3 active higher-ed student verification (0s1, paşa, Zeros), and V1.0 rulebook compliance checks."],
+            ["T3 KYS & Rulebook Compliance", "10 Jan official registration, 3 active higher-ed student verification (0s1, paşa, zeros), and V1.0 rulebook compliance checks."],
             ["Reporting & Submission QA", "Compile technical briefs/photos from Portal Reports & Gallery into final TQR, CDR (≤30p), and 31 May video packages."],
-            ["Sponsorship & Outreach", "Sponsorship deck, hardware/workshop outreach, external communications, and HuRV website / social visibility."],
+            ["Sponsorship, Social Media & Design", "Sponsorship deck, budget outreach, social media content creation, and team apparel / visual identity design."],
             ["Schedule & Progress Tracking", "Maintain internal 2-week-early delivery gates and official competition deadlines."]
           ]
         },
         redlines: {
           tr: [
-            ["Minimum Kadro Sınırı", "T3 KYS'de en az 3 aktif öğrenci zorunlu (0s1, paşa, Zeros = tam sınırda). Kadro/kaptan değişikliği son gün 26.03.2027."],
+            ["Minimum Kadro Sınırı", "T3 KYS'de en az 3 aktif öğrenci zorunlu (0s1, paşa, zeros = tam sınırda). Kadro/kaptan değişikliği son gün 26.03.2027."],
             ["KTR Sayfa & Format Limiti", "KTR kesinlikle 30 sayfayı geçmemeli; 17:00 sonrası T3 KYS yükleme kabul etmez."],
             ["Yetkinlik Videosu Kuralları", "31 Mayıs 17:00'ye kadar YouTube Liste Dışı (Unlisted), 2–5 dk, ≥720p ve 3 bölmeli ekran zorunlu."]
           ],
           en: [
-            ["Minimum Roster Floor", "Min 3 active students required on T3 KYS (0s1, paşa, Zeros = exact floor). Roster/captain lock: 26.03.2027."],
+            ["Minimum Roster Floor", "Min 3 active students required on T3 KYS (0s1, paşa, zeros = exact floor). Roster/captain lock: 26.03.2027."],
             ["CDR Page & Deadline Cap", "CDR strictly ≤30 pages; T3 KYS hard-locks at 17:00 sharp."],
             ["Autonomy Video Rules", "YouTube Unlisted, 2–5 min, ≥720p, 3-pane split screen due 31 May 17:00."]
           ]
@@ -3188,10 +3188,10 @@
       {
         id: "zeros",
         serial: "HuRV-04",
-        nick: "Zeros",
+        nick: "zeros",
         primaryDept: "04",
         logo: LOGO_04_TINT,
-        deptLabel: { tr: "04 // Operasyon", en: "04 // Operations" }
+        deptLabel: { tr: "04 // Operasyon & Medya", en: "04 // Operations & Media" }
       }
     ];
 
@@ -3199,7 +3199,7 @@
       { id: "01",     type: "dept", dept: "01", label: "01 // TASARIM & MEK.",   labelEn: "01 // DESIGN & MECH",  sub: { tr: "Gövde · CAD · Üretim", en: "Hull · CAD · Fab" },          x: 130, y: 235 },
       { id: "02",     type: "dept", dept: "02", label: "02 // HABERLEŞME & EN.", labelEn: "02 // COMMUNICATION & ENERGY", sub: { tr: "Güç · RF · Kill-Switch", en: "Power · RF · Kill-Switch" }, x: 425, y: 125 },
       { id: "03",     type: "dept", dept: "03", label: "03 // SİM. & OTONOMİ",   labelEn: "03 // SIM & AUTONOMY", sub: { tr: "Gazebo · AI · Logger", en: "Gazebo · AI · Logger" },       x: 425, y: 345 },
-      { id: "04",     type: "dept", dept: "04", label: "04 // OPERASYON",        labelEn: "04 // OPERATIONS",     sub: { tr: "Şartname · Rapor · PR", en: "Rules · Reports · PR" },      x: 725, y: 235 },
+      { id: "04",     type: "dept", dept: "04", label: "04 // OPERASYON & MEDYA", labelEn: "04 // OPERATIONS & MEDIA", sub: { tr: "Şartname · Rapor · Medya", en: "Rules · Reports · Media" },      x: 725, y: 235 },
       { id: "ms_tyr", type: "gate", dept: "MS", label: "TYR",                    labelEn: "TQR",                  sub: { tr: "05 Şub", en: "05 Feb" },                                  x: 995, y: 75,  stageIdx: 1 },
       { id: "ms_ktr", type: "gate", dept: "MS", label: "KTR",                    labelEn: "CDR",                  sub: { tr: "26 Mar", en: "26 Mar" },                                  x: 995, y: 185, stageIdx: 2 },
       { id: "ms_vid", type: "gate", dept: "MS", label: "VİDEO",                  labelEn: "VIDEO",                sub: { tr: "31 May", en: "31 May" },                                  x: 995, y: 295, stageIdx: 3 },
@@ -3227,7 +3227,7 @@
 
     const DEFAULT_EVENTS = [
       { id: "e1",  date: "2026-12-28", tag: "0s1",   official: false, tr: "HuRV-1 ana boyut & gövde tipi kilidi", en: "Lock HuRV-1 hull type & dimensions" },
-      { id: "e2",  date: "2026-12-30", tag: "Zeros", official: false, tr: "T3 KYS takım kaydı & 3 öğrenci belgesi", en: "T3 KYS registration & 3 student certificates" },
+      { id: "e2",  date: "2026-12-30", tag: "zeros", official: false, tr: "T3 KYS takım kaydı & 3 öğrenci belgesi", en: "T3 KYS registration & 3 student certificates" },
       { id: "e3",  date: "2027-01-10", tag: "Tümü",  official: true,  tr: "RESMİ: Yarışma Başvuru Son Günü", en: "OFFICIAL: Application Deadline" },
       { id: "e4",  date: "2027-01-22", tag: "Tümü",  official: false, tr: "İç Teslim: TYR — Teknik Yeterlilik Raporu (-2 hf)", en: "Internal: TQR — Technical Qualification Report (-2w)" },
       { id: "e5",  date: "2027-02-05", tag: "Tümü",  official: true,  tr: "RESMİ: TYR — Teknik Yeterlilik Raporu (17:00)", en: "OFFICIAL: TQR — Technical Qualification Report (17:00)" },
@@ -3583,7 +3583,7 @@
     const UPLOADER_LABELS = {
       "0s1": "0s1",
       "pasa": "paşa",
-      "zeros": "Zeros"
+      "zeros": "zeros"
     };
 
     function getDisplayUploader(email) {
@@ -4705,7 +4705,7 @@
           <select id="evTag">
             <option value="0s1">0s1</option>
             <option value="paşa">paşa</option>
-            <option value="Zeros">Zeros</option>
+            <option value="zeros">zeros</option>
             <option value="01">01</option>
             <option value="02">02</option>
             <option value="03">03</option>
